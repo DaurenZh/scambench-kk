@@ -1,0 +1,195 @@
+{
+  "training": {
+    "actual_epochs": 6.0,
+    "maximum_epochs": 8,
+    "selected_epoch": 4.0,
+    "selected_step": 1844,
+    "validation_macro_f1": 0.9190295473179538
+  },
+  "metrics": [
+    {
+      "language": "test_en",
+      "model": "Round2 XLM-R",
+      "macro_f1": 0.6735930735930736,
+      "binary_macro_f1": 0.956043956043956,
+      "accuracy": 0.7166666666666667,
+      "scam_recall": 0.24,
+      "legitimate_recall": 0.99
+    },
+    {
+      "language": "test_en",
+      "model": "Previous XLM-R",
+      "macro_f1": 0.6872626737130553,
+      "binary_macro_f1": 0.9337715855572999,
+      "accuracy": 0.7233333333333334,
+      "scam_recall": 0.28,
+      "legitimate_recall": 0.95
+    },
+    {
+      "language": "test_en",
+      "model": "Clean word TF-IDF",
+      "macro_f1": 0.6899656613395667,
+      "binary_macro_f1": 0.9491550046002615,
+      "accuracy": 0.7333333333333333,
+      "scam_recall": 0.26,
+      "legitimate_recall": 1.0
+    },
+    {
+      "language": "test_kk",
+      "model": "Round2 XLM-R",
+      "macro_f1": 0.636739087884126,
+      "binary_macro_f1": 0.9116954474097332,
+      "accuracy": 0.6766666666666666,
+      "scam_recall": 0.23,
+      "legitimate_recall": 0.92
+    },
+    {
+      "language": "test_kk",
+      "model": "Previous XLM-R",
+      "macro_f1": 0.6341344967105617,
+      "binary_macro_f1": 0.8771574989763125,
+      "accuracy": 0.67,
+      "scam_recall": 0.25,
+      "legitimate_recall": 0.85
+    },
+    {
+      "language": "test_kk",
+      "model": "Clean word TF-IDF",
+      "macro_f1": 0.6674999694299806,
+      "binary_macro_f1": 0.898310009200523,
+      "accuracy": 0.6966666666666667,
+      "scam_recall": 0.31,
+      "legitimate_recall": 0.93
+    }
+  ],
+  "comparisons": {
+    "test_en/Previous XLM-R/three_class": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Round2 XLM-R minus Previous XLM-R",
+      "ci95": [
+        -0.051333812224488476,
+        0.021980105719830126
+      ],
+      "interval_includes_zero": true
+    },
+    "test_en/Previous XLM-R/binary": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Round2 XLM-R minus Previous XLM-R",
+      "ci95": [
+        0.0038033976056418366,
+        0.043458139115827535
+      ],
+      "interval_includes_zero": false
+    },
+    "test_en/Clean word TF-IDF/three_class": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Round2 XLM-R minus Clean word TF-IDF",
+      "ci95": [
+        -0.06967024146416953,
+        0.036868359143510894
+      ],
+      "interval_includes_zero": true
+    },
+    "test_en/Clean word TF-IDF/binary": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Round2 XLM-R minus Clean word TF-IDF",
+      "ci95": [
+        -0.014605688064116787,
+        0.031056233310247122
+      ],
+      "interval_includes_zero": true
+    },
+    "test_kk/Previous XLM-R/three_class": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Round2 XLM-R minus Previous XLM-R",
+      "ci95": [
+        -0.04150842832908784,
+        0.0466105893806233
+      ],
+      "interval_includes_zero": true
+    },
+    "test_kk/Previous XLM-R/binary": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Round2 XLM-R minus Previous XLM-R",
+      "ci95": [
+        0.00529816120911015,
+        0.0631417749432124
+      ],
+      "interval_includes_zero": false
+    },
+    "test_kk/Clean word TF-IDF/three_class": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Round2 XLM-R minus Clean word TF-IDF",
+      "ci95": [
+        -0.09515501050135752,
+        0.028963529831882027
+      ],
+      "interval_includes_zero": true
+    },
+    "test_kk/Clean word TF-IDF/binary": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Round2 XLM-R minus Clean word TF-IDF",
+      "ci95": [
+        -0.032016046386629304,
+        0.056818705616730726
+      ],
+      "interval_includes_zero": true
+    }
+  },
+  "changes": {
+    "test_en": {
+      "corrected": 8,
+      "regressed": 10,
+      "changed": 21
+    },
+    "test_kk": {
+      "corrected": 14,
+      "regressed": 12,
+      "changed": 34
+    }
+  },
+  "protocol_caveats": [
+    "Round 2 uses cleaned training, epoch-based selection, a different training budget/schedule and different library versions.",
+    "Do not attribute differences to epoch count alone.",
+    "Single seed; historical paired test has influenced project development.",
+    "No model weights were supplied in this result folder; verification recomputes metrics and checks metadata/log consistency, not local weight replay."
+  ],
+  "packages": {
+    "previous": {
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "accelerate": "1.16.0",
+      "scikit-learn": "1.7.2"
+    },
+    "round2": {
+      "torch": "2.5.1+cu121",
+      "transformers": "4.46.3",
+      "accelerate": "1.1.1",
+      "scikit-learn": "1.9.1"
+    }
+  }
+}

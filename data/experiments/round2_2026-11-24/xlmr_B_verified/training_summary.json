@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "configured_epochs": 8,
+  "actual_epoch": 6.998380465927495,
+  "global_step": 3511,
+  "best_metric": 0.9268972823786332,
+  "best_model_checkpoint": "round2_results\\risk_mixed_expanded_budget8_seed42\\checkpoint-2508",
+  "early_stopping_patience": 2,
+  "stopped_before_budget": true
+}

@@ -1,0 +1,23 @@
+GUIDELINE COVERAGE — 28 November 2026
+
+13 main slides: budgets sum to 600 s, including live demo. Five backup slides.
+Exact spoken duration must be rehearsed; the script does not guarantee human timing.
+Problem/input/outputs/intended users: slides 1–3 and dataset/model card.
+Source/labels/distribution/splits/cleaning/tokenization: slides 2–3 and card.
+Architecture/head/loss/parameters/fine-tuning: slides 4–5; full study guide.
+Optimizer/LR/batch/epochs/schedule/regularization/seed: slide 6 and run/runner.
+Loss and validation curves: slides 7–8; static PNG/PDF and source CSV included.
+Held-out accuracy, macro P/R/F1, baseline, class-wise results: slide 9 and evidence CSVs.
+Confusion/errors/limits: slides 10–11; replay and class-wise table.
+ROC-AUC/AP for score-based binary ranking: backup; definition and positive class explicit.
+Runtime/device/resource limits: slide 6 and efficiency backup; training peak is NOT MEASURED.
+Live unseen/instructor input: prepared CLI/notebook; CPU fallback exercised locally.
+B GPU benchmark: reported Windows measurements received; identity/input/scope checks passed.
+Unseen instructor-input demo rehearsal is separate and remains a manual check.
+Raw timing samples absent; quantile arithmetic not independently recomputed. Training peak remains unmeasured.
+Dependency versions and train/eval/inference instructions: requirements/ and docs.
+Report/dataset card/ethics/licensing/source attribution: report update and technical docs.
+Repository visibility/link sharing: NOT VERIFIED / NOT SHARED by assistant.
+Individual preparation: full study guide and Q&A; every member covers all pipeline stages.
+Historical-test reuse is disclosed; a fresh independent confirmatory holdout is NOT AVAILABLE.
+No new architecture superiority claim or test-guided threshold search was introduced.

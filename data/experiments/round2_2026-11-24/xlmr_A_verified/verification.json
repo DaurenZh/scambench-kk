@@ -1,0 +1,9 @@
+{
+  "status": "verified completed run; metrics recomputed",
+  "manifest_sha256": "5e24d942e6d47970d5cb4e8e29a35dc2dcac899fa426a833081ed7e1ffbcd51f",
+  "configured_epochs": 8,
+  "observed_final_epoch": 6.0,
+  "test_rows_per_language": 300,
+  "families": 273,
+  "caveat": "Historical benchmark, one seed. These checks verify alignment and metric arithmetic, not source annotation correctness."
+}

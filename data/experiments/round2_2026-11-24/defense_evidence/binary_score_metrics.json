@@ -1,0 +1,22 @@
+{
+  "test_en": {
+    "roc_auc": 0.9946499999999999,
+    "average_precision": 0.9974973870981436,
+    "positive_label": "ATTACK: SUSPICIOUS or SCAM",
+    "ranking_score": "sum of normalized SUSPICIOUS and SCAM scores",
+    "pr_auc_definition": "average_precision_score; stepwise AP, not trapezoidal PR area",
+    "primary_binary_decision": "merge three-class argmax labels; NOT a separately selected 0.5 aggregate-score threshold",
+    "calibration": "not measured; scores are uncalibrated",
+    "test_n": 300
+  },
+  "test_kk": {
+    "roc_auc": 0.9724,
+    "average_precision": 0.9828842702194034,
+    "positive_label": "ATTACK: SUSPICIOUS or SCAM",
+    "ranking_score": "sum of normalized SUSPICIOUS and SCAM scores",
+    "pr_auc_definition": "average_precision_score; stepwise AP, not trapezoidal PR area",
+    "primary_binary_decision": "merge three-class argmax labels; NOT a separately selected 0.5 aggregate-score threshold",
+    "calibration": "not measured; scores are uncalibrated",
+    "test_n": 300
+  }
+}

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import zipfile
 
-from import_gpu_results import REQUIRED, align_predictions, source_files, verify_metrics
+from import_gpu_results import REQUIRED, align_predictions, source_files, verify_metrics, verify_completion
 from train_transformer import score
 
 
@@ -44,6 +44,19 @@ class ImportTests(unittest.TestCase):
             files=source_files(path)
             self.assertEqual(set(files),set(REQUIRED))
             self.assertFalse((path.parent/"not_extracted.txt").exists())
+
+    def test_early_stopping_requires_completion_record_and_matching_validation_history(self):
+        payload={'run.json':dict(epochs=8,early_stopping_patience=2),
+                 'training_log.json':[dict(epoch=i,eval_macro_f1=f) for i,f in [(1,.7),(2,.6),(3,.5)]]}
+        with self.assertRaisesRegex(ValueError,'completion'): verify_completion(payload)
+        payload['training_summary.json']=dict(completed=True,configured_epochs=8,actual_epoch=3,
+            early_stopping_patience=2,stopped_before_budget=True,best_metric=.7)
+        self.assertEqual(verify_completion(payload),3)
+        payload['training_log.json']=[dict(epoch=1,eval_macro_f1=.7),dict(epoch=3,eval_macro_f1=.6),dict(epoch=3,eval_macro_f1=.6)]
+        with self.assertRaisesRegex(ValueError,'history'): verify_completion(payload)
+        payload['training_log.json']=[dict(epoch=i,eval_macro_f1=f) for i,f in [(1,.7),(2,.6),(3,.5)]]
+        payload['training_log.json'][-1]['eval_macro_f1']=.8
+        with self.assertRaisesRegex(ValueError,'history'): verify_completion(payload)
 
 
 if __name__=="__main__": unittest.main()

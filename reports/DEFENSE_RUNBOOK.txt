@@ -1,0 +1,61 @@
+DEFENSE RUNBOOK — 28 November 2026
+
+1. USE THE TIMED SUBMISSION
+Folder: data/experiments/round2_2026-11-24/submission_10min/
+Main deck: ScamBench_KK_10min.pptx. Main speech: defense_speech.txt.
+13 main slides, planned total 600 seconds including live operation; five backup slides.
+Rehearse with a stopwatch. The main script is deliberately shorter than a continuous
+10-minute monologue to leave time for pointing, switching windows and live input.
+If questioned during the slot, shorten narration rather than overrun the team limit.
+
+2. PREPARE MODEL B ON WINDOWS BEFORE CLASS
+Extract data/live_defense_bundle.zip into the original expanded-data training folder.
+Open 14_live_defense.ipynb and select the existing B CUDA kernel.
+Initialize the model once. Verify checkpoint-2508 and the weight fingerprint.
+The B inference benchmark has been received from the existing benchmark script. No benchmark rerun is required for the current report. The notebook timing/environment export remains available for future measurements.
+No training or package reinstall is needed. Do not restart the kernel before the demo.
+
+3. LIVE OPERATION
+At slide 12, switch to the already initialized notebook.
+Enter the instructor's example in MESSAGES; run only the prediction cell.
+Show input tokens/IDs, attention mask, original/retained/padded length, truncation,
+class and uncalibrated scores. The model predicts risk and executes no action.
+If wrong, identify the error; do not retrain, edit expected labels or conceal output.
+
+4. CPU FALLBACK
+data/live_defense_cpu.zip contains the expanded word TF-IDF baseline and pinned
+CPU inference requirements. It needs no original training dataset for inference.
+Open live_cpu_demo.ipynb or use the documented interactive CLI.
+Identify it as the CPU BASELINE, not XLM-R B. Frozen replay is a qualitative backup,
+not an unseen-input demo. Do not substitute CPU latency for B GPU latency.
+
+5. ALL MEMBERS PREPARE THE COMPLETE PIPELINE
+Assign timed speaking sections among actual team members; every member practices
+explaining input/targets, labels/splits, token IDs/masks, architecture/loss,
+optimizer/batch/epochs, checkpoint selection, metrics and failure cases.
+Use MODEL_STUDY_GUIDE.txt and defense_questions.txt for round-robin questions.
+
+6. QUICK CODE NAVIGATION
+Input and training config: scripts/train_transformer.py (EncodedRows and train).
+Label rules: scripts/label_3class.py.
+Learning curves: scripts/build_defense_evidence.py and defense_evidence/.
+Metric arithmetic: scripts/train_transformer.py (score), import_gpu_results.py.
+B checkpoint/logs: xlmr_B_verified/ under the current experiment folder.
+Live processing and timing: scripts/live_risk_demo.py (predict and benchmark).
+Diffusion: scripts/run_label_diffusion.py (Guidance, Denoiser, Schedule).
+Frozen replay: model_B_diagnostics/comparison_replay.html.
+
+7. TRACEABLE CLAIMS
+KK B macro-F1 .7175 versus A .6367: positive paired-family interval.
+KK B versus expanded TF-IDF .7051: interval includes zero.
+B SCAM recall .43; merged binary F1 .9052; trade-offs remain.
+Reference test is historical and has influenced development.
+Human translation/label review and fresh confirmation remain pending.
+
+8. FINAL MANUAL CHECKS
+Ensure the instructor can access the repository link; share it in the required group.
+This assistant has not changed repository visibility or sent messages to the group.
+Bring the report, technical docs, artifacts and tested live environment.
+GPU training peak memory was not recorded; state NOT MEASURED.
+B GPU inference timing/memory are now reported from Windows: approximately 14 ms for 24-token short inputs and 62 ms for the 256-token longer input; peak allocation 1,070–1,077 MiB. An unseen-input rehearsal is still separate from these three benchmark cases.
+Do not estimate missing measurements or claim that the entire rubric has been verified.

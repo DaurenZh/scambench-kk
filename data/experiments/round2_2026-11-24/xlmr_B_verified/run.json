@@ -1,0 +1,37 @@
+{
+  "command": "train",
+  "data": ".",
+  "output": "round2_results/risk_mixed_expanded_budget8_seed42",
+  "variant": "mixed",
+  "target": "risk",
+  "model": "FacebookAI/xlm-roberta-base",
+  "seed": 42,
+  "epochs": 8,
+  "max_length": 256,
+  "batch_size": 1,
+  "accumulation": 32,
+  "optimizer": "adafactor",
+  "save_steps": 50,
+  "eval_strategy": "epoch",
+  "early_stopping_patience": 2,
+  "smoke": false,
+  "resume": null,
+  "classes": [
+    "LEGITIMATE",
+    "SUSPICIOUS",
+    "SCAM"
+  ],
+  "train_rows": 16054,
+  "dev_rows": 1607,
+  "train_truncated": 8785,
+  "dev_truncated": 974,
+  "truncation_policy": "head+tail",
+  "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "manifest_sha256": "7c23fa4dbf934b7b50354dd7ea131feadc8f60360d634922daa54b9f73412865",
+  "packages": {
+    "torch": "2.5.1+cu121",
+    "transformers": "4.46.3",
+    "accelerate": "1.1.1",
+    "scikit-learn": "1.9.1"
+  }
+}

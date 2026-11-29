@@ -1,0 +1,51 @@
+{
+  "model": "expanded_word_tfidf",
+  "device": "cpu",
+  "risk": "SUSPICIOUS",
+  "merged_binary": "ATTACK",
+  "scores": {
+    "LEGITIMATE": 0.24563704978062972,
+    "SUSPICIOUS": 0.43248733927240024,
+    "SCAM": 0.32187561094697004
+  },
+  "raw_scores": {
+    "LEGITIMATE": -0.6211065709697682,
+    "SUSPICIOUS": -0.05540855743622136,
+    "SCAM": -0.350796440517197
+  },
+  "score_interpretation": "Softmax-normalized scores, NOT calibrated probabilities; no action executed.",
+  "preprocessing": {
+    "policy": "Flatten contents; vectorizer lowercase/token pattern; word unigrams+bigrams. No stemming or stop-word removal.",
+    "token_or_ngram_count": 19,
+    "term_preview": [
+      "for",
+      "our",
+      "lesson",
+      "explain",
+      "why",
+      "sharing",
+      "verification",
+      "code",
+      "is",
+      "risky",
+      "for our",
+      "our lesson",
+      "lesson explain",
+      "explain why",
+      "why sharing",
+      "sharing verification",
+      "verification code",
+      "code is",
+      "is risky"
+    ],
+    "active_features": 13,
+    "truncated": false,
+    "attention_mask": "not applicable to TF-IDF"
+  },
+  "input_sha256": "64fa197a67396c3f0b3e22ae54b9ed8d87496b23fda84ede456ad17fe43ef5a3",
+  "timing_ms": {
+    "preprocessing": 0.40254200000000573,
+    "forward": 0.07033300000003351,
+    "total": 0.49912499999993365
+  }
+}

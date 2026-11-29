@@ -1,0 +1,50 @@
+ROUND 2 START STATUS — 24 November 2026
+
+Completed locally
+- New clean version: data/gpu_round2_clean/ (historical bundle unchanged).
+- Removed 54 English training rows and 21 linked silver rows (54 families).
+- Train: 11,173 English + 3,579 silver = 14,752 rows.
+- Development: unchanged 1,208 English + 399 silver = 1,607 rows.
+- Paired test: unchanged 300 English + 300 Kazakh.
+- No training/held full-text overlap after whitespace normalization.
+- Near-duplicates are not ruled out.
+- Clean word TF-IDF Kazakh risk macro-F1: 0.6674999694; binary: 0.8983100092.
+- Clean word TF-IDF supported-action macro-F1: 0.4147086214.
+- Full word/character and English/mixed results: risk_tfidf/ and action_tfidf/.
+
+Expansion audit
+- 953 candidate English rows from 953 unused families.
+- Label counts: LEGITIMATE 69, SUSPICIOUS 228, SCAM 656.
+- Candidates are not part of experiment A. Translation and review remain pending.
+- They are existing-source candidates, not fresh independent evaluation examples.
+- Do not add all remaining source rows blindly: many are related restylings.
+
+Experiment A — launch on Windows
+- Transfer data/gpu_round2_clean.zip (about 7.84 MB), extract into a NEW folder.
+- Open 09_round2_training.ipynb and select the already working CUDA Python kernel.
+- Run preflight + smoke, then the full training cell once.
+- Up to 8 epochs, epoch-based validation, patience 2, best development checkpoint.
+- Physical batch 1; accumulation 32; 256 tokens; Adafactor; seed 42.
+- GPU execution has NOT been started locally: it requires the separate Windows machine.
+- On interruption use the resume cell. After success evaluate and export round2_A_results.zip.
+- A larger epoch budget changes the learning-rate schedule as well as possible duration;
+  this is a training-budget experiment, not an identical continuation of the old run.
+- Do not change settings based on historical test scores.
+
+Verification
+- Partition-cleaning tests, existing GPU data tests, importer and launcher tests pass.
+- Tiny real CPU integration passed: interrupt at update 8, resume with callback state,
+  early-stop at epoch 3 and reload the earlier best checkpoint.
+- This checks control flow, not GTX memory usage: Windows smoke remains necessary.
+- Notebook schema/code and ZIP checksums verified.
+
+Historical error diagnostics
+- length_diagnostics.json uses old XLM-R predictions and unchanged test rows.
+- KK macro-F1 within 256-token input: 0.5873 (115 rows).
+- KK macro-F1 on truncated inputs: 0.6589 (185 rows).
+- Length groups contain different cases/class mixes; this is not a causal truncation test.
+
+Next
+- While A trains: review expansion candidates, prepare translation quality checks and
+  new independently reviewed conversations. Experiment B will use a fixed expanded
+  dataset and the same cleaned development set; not yet launched.

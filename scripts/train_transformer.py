@@ -86,7 +86,7 @@ def gpu():
 def train(args):
     torch = gpu()
     from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
-                              DataCollatorWithPadding, Trainer, TrainerCallback, TrainingArguments, set_seed)
+                              DataCollatorWithPadding, EarlyStoppingCallback, Trainer, TrainerCallback, TrainingArguments, set_seed)
     set_seed(args.seed)
     root, output = pathlib.Path(args.data), pathlib.Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
@@ -95,8 +95,10 @@ def train(args):
     if args.resume:
         previous = json.loads((output / "run.json").read_text(encoding="utf-8"))
         keys = ["variant", "model", "seed", "max_length", "batch_size", "accumulation", "epochs", "smoke", "target",
-                "optimizer", "save_steps"]
-        if any(previous.get(k, {"optimizer": "adamw_torch", "save_steps": None}.get(k)) != getattr(args, k) for k in keys):
+                "optimizer", "save_steps", "eval_strategy", "early_stopping_patience"]
+        defaults={"optimizer": "adamw_torch", "save_steps": None,
+                  "eval_strategy": "steps", "early_stopping_patience": 0}
+        if any(previous.get(k, defaults.get(k)) != getattr(args, k) for k in keys):
             raise ValueError("Resume settings must match the interrupted run")
         if previous["manifest_sha256"] != hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest():
             raise ValueError("Resume data differs from the interrupted run")
@@ -128,11 +130,13 @@ def train(args):
         per_device_eval_batch_size=args.batch_size,
         gradient_accumulation_steps=args.accumulation,
         gradient_checkpointing=True,
-        eval_strategy="steps", save_strategy="steps",
+        eval_strategy="steps" if args.smoke else args.eval_strategy,
+        save_strategy="steps" if args.smoke else args.eval_strategy,
         eval_steps=1 if args.smoke else args.save_steps,
         save_steps=1 if args.smoke else args.save_steps, save_total_limit=2,
         eval_accumulation_steps=1,
         load_best_model_at_end=True, metric_for_best_model="macro_f1",
+        restore_callback_states_from_checkpoint=bool(args.early_stopping_patience),
         greater_is_better=True, bf16=use_bf16, fp16=not use_bf16,
         seed=args.seed, data_seed=args.seed, report_to="none", logging_steps=5,
         disable_tqdm=True, dataloader_num_workers=0, optim=args.optimizer,
@@ -143,6 +147,9 @@ def train(args):
             # Save a resumable checkpoint immediately after the first update.
             # Later checkpoints follow the regular save/evaluation interval.
             if state.global_step == 1:
+                control.should_save = True
+            # Epoch evaluation can still retain frequent recovery checkpoints.
+            if args.save_strategy == "epoch" and state.global_step % args.save_steps == 0:
                 control.should_save = True
             return control
 
@@ -157,10 +164,13 @@ def train(args):
         values = score(labels.tolist(), logits.argmax(axis=-1).tolist(), classes)
         return {k: values[k] for k in ["macro_f1", "binary_macro_f1", "accuracy"] if k in values}
 
+    callbacks=[FirstCheckpoint()]
+    if args.early_stopping_patience and not args.smoke:
+        callbacks.append(EarlyStoppingCallback(early_stopping_patience=args.early_stopping_patience))
     trainer = Trainer(model=model, args=settings, train_dataset=training,
                       eval_dataset=development, processing_class=tokenizer,
                       data_collator=DataCollatorWithPadding(tokenizer, pad_to_multiple_of=8),
-                      callbacks=[FirstCheckpoint()],
+                      callbacks=callbacks,
                       compute_metrics=metrics)
     print(f"Train: {len(training)}; dev: {len(development)}; gold test unused.", flush=True)
     run = vars(args).copy()
@@ -175,6 +185,12 @@ def train(args):
     tokenizer.save_pretrained(str(output))
     write(output / "validation_metrics.json", trainer.evaluate())
     write(output / "training_log.json", trainer.state.log_history)
+    write(output / "training_summary.json", dict(
+        completed=True, configured_epochs=args.epochs, actual_epoch=trainer.state.epoch,
+        global_step=trainer.state.global_step, best_metric=trainer.state.best_metric,
+        best_model_checkpoint=trainer.state.best_model_checkpoint,
+        early_stopping_patience=args.early_stopping_patience,
+        stopped_before_budget=bool(trainer.state.epoch < args.epochs)))
     print(f"Saved best validation checkpoint to {output}. Gold test remains unused.")
 
 
@@ -257,6 +273,9 @@ def main():
     parser.add_argument("--accumulation", type=int, default=16)
     parser.add_argument("--optimizer", choices=["adamw_torch", "adafactor"], default="adamw_torch")
     parser.add_argument("--save-steps", type=int, default=50, help="Checkpoint/evaluation interval in optimizer updates")
+    parser.add_argument("--eval-strategy", choices=["steps", "epoch"], default="steps")
+    parser.add_argument("--early-stopping-patience", type=int, default=0,
+                        help="Stop after this many non-improving evaluations; 0 disables. Prefer epoch evaluation.")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--resume", help="Path to an interrupted run's checkpoint directory")
     args = parser.parse_args()
@@ -264,6 +283,8 @@ def main():
         parser.error("batch-size, accumulation, and epochs must be positive")
     if not 4 <= args.max_length <= 512:
         parser.error("max-length must be between 4 and 512")
+    if args.early_stopping_patience < 0:
+        parser.error("early-stopping-patience must be nonnegative")
     {"train": train, "evaluate": evaluate, "baselines": baselines}[args.command](args)
 
 

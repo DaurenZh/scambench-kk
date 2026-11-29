@@ -28,7 +28,8 @@ def source_files(source):
             if all((folder/name).is_file() for name in REQUIRED): candidates.append(folder)
         if len(candidates)!=1:
             raise ValueError("Point to one completed run folder; expected exactly one complete result set")
-        return {name:(candidates[0]/name).read_bytes() for name in REQUIRED}
+        optional=["training_summary.json"] if (candidates[0]/"training_summary.json").is_file() else []
+        return {name:(candidates[0]/name).read_bytes() for name in REQUIRED+optional}
     with zipfile.ZipFile(source) as archive:
         names={}
         for info in archive.infolist():
@@ -43,7 +44,8 @@ def source_files(source):
         if len(candidates)!=1:
             raise ValueError("ZIP must contain exactly one completed result set; omit smoke and other runs")
         result={}
-        for name in REQUIRED:
+        optional=["training_summary.json"] if candidates[0]+"training_summary.json" in names else []
+        for name in REQUIRED+optional:
             info=names[candidates[0]+name]
             if info.file_size>20_000_000: raise ValueError("Unexpectedly large result JSON")
             result[name]=archive.read(info)
@@ -75,6 +77,39 @@ def verify_metrics(rows, reported):
     return recomputed
 
 
+def verify_completion(payload):
+    run=payload["run.json"]; logs=payload["training_log.json"]
+    epochs=[r.get("epoch",0) for r in logs]
+    if not epochs: raise ValueError("Training log is empty")
+    observed=max(epochs)
+    if observed>=float(run["epochs"])-.01: return observed
+    summary=payload.get("training_summary.json",{})
+    patience=run.get("early_stopping_patience",0)
+    if not (summary.get("completed") is True and patience>0 and
+            summary.get("stopped_before_budget") is True and
+            summary.get("configured_epochs")==run["epochs"] and
+            summary.get("early_stopping_patience")==patience and
+            abs(summary.get("actual_epoch",-1)-observed)<.01):
+        raise ValueError("Logs do not confirm full-budget completion or documented early stopping")
+    # The explicit final evaluation reloads the best model at the same logged
+    # step/epoch. It must not count as another failed training evaluation.
+    evaluations=[]; seen=set()
+    for row in logs:
+        if "eval_macro_f1" not in row: continue
+        identity=(row.get("step"),row.get("epoch"))
+        if identity in seen: continue
+        seen.add(identity); evaluations.append(row)
+    best=-math.inf; misses=0
+    for row in evaluations:
+        value=row["eval_macro_f1"]
+        if not math.isfinite(value): raise ValueError("Nonfinite validation metric")
+        if value>best: best=value; misses=0
+        else: misses+=1
+    if misses<patience or abs(summary.get("best_metric",-1)-best)>1e-8:
+        raise ValueError("Validation history does not support the reported early stopping")
+    return observed
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source",type=pathlib.Path)
@@ -93,8 +128,7 @@ def main():
     if run.get("manifest_sha256")!=digest: raise ValueError("Data bundle differs from the local comparison")
     if run.get("train_rows")!=len(read(args.data,"train_en"))+len(read(args.data,"train_silver")):
         raise ValueError("Training row count differs")
-    epochs=[r.get("epoch",0) for r in payload["training_log.json"]]
-    if not epochs or max(epochs)<float(run["epochs"])-.01: raise ValueError("Logs do not confirm completion of the configured epochs")
+    observed_epoch=verify_completion(payload)
     verified,comparisons,aligned={}, {}, {}
     for language in ["test_en","test_kk"]:
         expected=read(args.data,language)
@@ -117,7 +151,7 @@ def main():
     write(args.output/"verified_metrics.json",verified)
     write(args.output/"paired_comparisons.json",comparisons)
     write(args.output/"verification.json",dict(status="verified completed run; metrics recomputed",manifest_sha256=digest,
-        configured_epochs=run["epochs"],observed_final_epoch=max(epochs),test_rows_per_language=300,
+        configured_epochs=run["epochs"],observed_final_epoch=observed_epoch,test_rows_per_language=300,
         families=len({r["family"] for r in aligned["test_kk"]}),
         caveat="Historical benchmark, one seed. These checks verify alignment and metric arithmetic, not source annotation correctness."))
     for language,rows in aligned.items():

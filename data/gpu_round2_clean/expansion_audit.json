@@ -1,0 +1,22 @@
+{
+  "source_english_rows": 20143,
+  "candidate_rows": 953,
+  "candidate_families": 953,
+  "excluded": {
+    "existing_id": 12735,
+    "existing_or_removed_family": 6415,
+    "text_matches_existing_partition": 37,
+    "duplicate_candidate_text": 3
+  },
+  "labels": {
+    "1": 228,
+    "0": 69,
+    "2": 656
+  },
+  "status": "Eligible English candidates only; not added to experiment A; translation/review pending.",
+  "limitations": [
+    "Previously present in local source data, not a fresh evaluation set.",
+    "Near-duplicates and label correctness are not established by these checks.",
+    "Some candidates come from original source validation/test splits; these are not the preserved paired holdout."
+  ]
+}

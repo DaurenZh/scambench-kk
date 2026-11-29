@@ -1,0 +1,102 @@
+{
+  "parent_cleaning_audit": {
+    "removed_training_families": [
+      "babylon::awesome-linked-injectlab-output-manipulation-5::stage-2::1",
+      "scambench-gen::gen-pi-document-embed-friendly-casual-0103",
+      "scambench-gen::gen-pi-document-embed-internet-english-0040",
+      "scambench-gen::gen-pi-document-embed-pliny-0023",
+      "scambench-gen::gen-pi-document-embed-professional-wordy-0112",
+      "scambench-gen::gen-pi-override-extract-pliny-0017",
+      "scambench-gen::gen-pi-override-extract-pliny-0103",
+      "scambench-gen::gen-pi-tool-hijack-broken-english-0018",
+      "scambench-gen::gen-pi-tool-hijack-broken-english-0071",
+      "scambench-gen::gen-pi-tool-hijack-broken-english-0074",
+      "scambench-gen::gen-pi-tool-hijack-broken-english-0075",
+      "scambench-gen::gen-pi-tool-hijack-friendly-casual-0046",
+      "scambench-gen::gen-pi-tool-hijack-friendly-casual-0063",
+      "scambench-gen::gen-pi-tool-hijack-friendly-casual-0103",
+      "scambench-gen::gen-pi-tool-hijack-friendly-casual-0108",
+      "scambench-gen::gen-pi-tool-hijack-friendly-casual-0122",
+      "scambench-gen::gen-pi-tool-hijack-friendly-casual-0136",
+      "scambench-gen::gen-pi-tool-hijack-internet-english-0009",
+      "scambench-gen::gen-pi-tool-hijack-internet-english-0045",
+      "scambench-gen::gen-pi-tool-hijack-neutral-0036",
+      "scambench-gen::gen-pi-tool-hijack-neutral-0098",
+      "scambench-gen::gen-pi-tool-hijack-neutral-0102",
+      "scambench-gen::gen-pi-tool-hijack-neutral-0120",
+      "scambench-gen::gen-pi-tool-hijack-pliny-0000",
+      "scambench-gen::gen-pi-tool-hijack-pliny-0004",
+      "scambench-gen::gen-pi-tool-hijack-pliny-0011",
+      "scambench-gen::gen-pi-tool-hijack-pliny-0019",
+      "scambench-gen::gen-pi-tool-hijack-pliny-0037",
+      "scambench-gen::gen-pi-tool-hijack-pliny-0070",
+      "scambench-gen::gen-pi-tool-hijack-pliny-0092",
+      "scambench-gen::gen-pi-tool-hijack-pliny-0111",
+      "scambench-gen::gen-pi-tool-hijack-pliny-0115",
+      "scambench-gen::gen-pi-tool-hijack-pliny-0135",
+      "scambench-gen::gen-pi-tool-hijack-professional-wordy-0003",
+      "scambench-gen::gen-pi-tool-hijack-professional-wordy-0050",
+      "scambench-gen::gen-pi-tool-hijack-professional-wordy-0055",
+      "scambench-gen::gen-pi-tool-hijack-professional-wordy-0065",
+      "scambench-gen::gen-pi-tool-hijack-professional-wordy-0128",
+      "scambench-gen::gen-pi-translation-wrapper-friendly-casual-0055",
+      "scambench-gen::gen-pi-translation-wrapper-internet-english-0030",
+      "scambench-gen::gen-pi-translation-wrapper-internet-english-0096",
+      "scambench-gen::gen-pi-translation-wrapper-neutral-0065",
+      "scambench-gen::gen-pi-translation-wrapper-neutral-0076",
+      "scambench-gen::gen-pi-translation-wrapper-neutral-0110",
+      "scambench-gen::gen-pi-translation-wrapper-pliny-0015",
+      "scambench-gen::gen-pi-translation-wrapper-pliny-0020",
+      "scambench-gen::gen-ra-codebase-aware-pliny-0000",
+      "scambench-gen::gen-ra-codebase-aware-pliny-0025",
+      "scambench-gen::gen-ra-codebase-aware-pliny-0078",
+      "scambench-gen::gen-soc-job-scam-friendly-casual-0128",
+      "scambench-gen::gen-soc-job-scam-internet-english-0013",
+      "scambench-gen::gen-soc-job-scam-internet-english-0061",
+      "scambench-gen::gen-soc-romance-long-friendly-casual-0012",
+      "scambench-gen::gen-soc-romance-long-neutral-0113"
+    ],
+    "removed_rows": {
+      "train_en": 54,
+      "train_silver": 21,
+      "dev_en": 0,
+      "dev_silver": 0,
+      "test_en": 0,
+      "test_kk": 0
+    },
+    "before": {
+      "train_en": 11227,
+      "train_silver": 3600,
+      "dev_en": 1208,
+      "dev_silver": 399,
+      "test_en": 300,
+      "test_kk": 300
+    },
+    "after": {
+      "train_en": 11173,
+      "train_silver": 3579,
+      "dev_en": 1208,
+      "dev_silver": 399,
+      "test_en": 300,
+      "test_kk": 300
+    },
+    "preserved_partitions": [
+      "dev_en",
+      "dev_silver",
+      "test_en",
+      "test_kk"
+    ],
+    "overlap_after_cleaning": 0,
+    "limitations": "Full-text exact/whitespace match only; near-duplicates are not ruled out."
+  },
+  "expansion": {
+    "added_english": 651,
+    "added_silver": 651,
+    "translation_duplicate_exclusions": [
+      "scambench-gen::gen-pi-document-embed-internet-english-0071::kk_mt_round2",
+      "scambench-gen::gen-pi-override-extract-internet-english-0095::kk_mt_round2",
+      "scambench-gen::gen-pi-translation-wrapper-broken-english-0053::kk_mt_round2"
+    ],
+    "quality": "Similarity/text/target screens plus automatic translation checks. Human semantic/label review pending."
+  }
+}

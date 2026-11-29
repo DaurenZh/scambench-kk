@@ -1,0 +1,43 @@
+ROUND 2 B — VERIFIED EXPANSION EXPERIMENT
+
+Selected epoch: 4.9991 (approximately 5); checkpoint-2508.
+Stopped epoch: 6.9984; maximum budget 8.
+Best development macro-F1: 0.9269.
+
+test_en | XLM-R B | macro-F1 0.7690 | binary 0.9525 | SCAM recall 0.47
+test_en | XLM-R A | macro-F1 0.6736 | binary 0.9560 | SCAM recall 0.24
+test_en | Expanded word TF-IDF | macro-F1 0.6947 | binary 0.9456 | SCAM recall 0.27
+test_en | Clean word TF-IDF | macro-F1 0.6900 | binary 0.9492 | SCAM recall 0.26
+test_kk | XLM-R B | macro-F1 0.7175 | binary 0.9052 | SCAM recall 0.43
+test_kk | XLM-R A | macro-F1 0.6367 | binary 0.9117 | SCAM recall 0.23
+test_kk | Expanded word TF-IDF | macro-F1 0.7051 | binary 0.9121 | SCAM recall 0.45
+test_kk | Clean word TF-IDF | macro-F1 0.6675 | binary 0.8983 | SCAM recall 0.31
+
+PAIRED FAMILY-BOOTSTRAP INTERVALS (2,000 rounds, B minus comparison)
+test_en/XLM-R A/three_class: [+0.0521, +0.1399]
+test_en/XLM-R A/binary: [-0.0109, +0.0000]
+test_en/Expanded word TF-IDF/three_class: [+0.0240, +0.1236]
+test_en/Expanded word TF-IDF/binary: [-0.0148, +0.0314]
+test_en/Clean word TF-IDF/three_class: [+0.0266, +0.1300]
+test_en/Clean word TF-IDF/binary: [-0.0179, +0.0273]
+test_kk/XLM-R A/three_class: [+0.0345, +0.1266]
+test_kk/XLM-R A/binary: [-0.0323, +0.0189]
+test_kk/Expanded word TF-IDF/three_class: [-0.0489, +0.0769]
+test_kk/Expanded word TF-IDF/binary: [-0.0502, +0.0351]
+test_kk/Clean word TF-IDF/three_class: [-0.0107, +0.1107]
+test_kk/Clean word TF-IDF/binary: [-0.0386, +0.0521]
+
+INTERPRETATION
+The Kazakh three-class gain over A is +0.0807, with paired-family 95% interval [+0.0345, +0.1266]. This supports an improvement for these runs on the historical test, not a universal or multi-seed result. The expanded TF-IDF baseline also increases in point estimate (0.6675 to 0.7051). B exceeds that matched baseline by 0.0123, but its interval includes zero, so Kazakh superiority over expanded TF-IDF is not established. English B versus expanded TF-IDF has a positive three-class interval. Binary results do not improve over A.
+
+KAZAKH ERROR CHANGES
+A SCAM row: 8 LEGITIMATE / 69 SUSPICIOUS / 23 SCAM.
+B SCAM row: 10 LEGITIMATE / 47 SUSPICIOUS / 43 SCAM.
+B improves strict SCAM identification, while merged attacks missed as legitimate increase from 16 to 19 of 200. Legitimate false alarms decrease from 8 to 7 of 100.
+
+LIMITATIONS
+One seed and a historical benchmark reused throughout development.
+Expansion combines additional source families with machine-translated Kazakh; effects of English and silver additions are not isolated.
+Same A/B hyperparameters and package versions verified. Added data changes optimizer updates and the budget-based learning-rate schedule.
+Automatic translation checks are not independent semantic/label review.
+No B weights supplied: verification covers data, logs and prediction arithmetic, not local weight replay.

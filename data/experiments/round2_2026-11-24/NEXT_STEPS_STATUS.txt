@@ -1,0 +1,82 @@
+NEXT STEPS — 25 November 2026
+
+EXPANSION — TRANSLATION COMPLETE; EXPERIMENT B PACKAGED
+All 5,379 distinct messages processed or reused; 863 reused exact translations.
+771 source candidates: 654 pass automatic translation checks; 117 quarantined.
+After 3 duplicate translated-text exclusions: 651 new English/Kazakh training pairs.
+Train: 11,824 English + 4,230 silver = 16,054 rows (previously 14,752).
+Development/test files remain byte-for-byte unchanged.
+Native-speaker semantic and independent label review are still pending.
+Transfer data/gpu_round2_expanded.zip and extract into a NEW folder on Windows.
+Open 12_round2_expanded_training.ipynb in the SAME CUDA environment as A.
+Run preflight, smoke and full training; no package installation required.
+Maximum 8 epochs, patience 2; effective batch 32; 256 tokens; Adafactor; seed 42.
+Return round2_B_results.zip after final evaluation.
+Validation hashes, dataset/ZIP integrity and notebook syntax checked.
+Matched expanded-data TF-IDF baseline run started in risk_tfidf_expanded/.
+
+COMBINATION — COMPLETED
+Real round2_xlmr_scores.json received and aligned to all four partitions.
+All 600 exported test argmax predictions match saved Round-2 A labels.
+Development selected TF-IDF 70% / XLM-R 30% (fixed before test evaluation).
+KK three-class macro-F1: TF-IDF 0.6675; XLM-R A 0.6367; blend 0.6451.
+KK binary macro-F1: TF-IDF 0.8983; XLM-R A 0.9117; blend 0.9191.
+All blend-versus-standalone paired-family 95% intervals include zero.
+The blend does not establish an improvement; retain both standalone models.
+Do not optimize new weights against the historical test.
+Detailed verified results: ensemble/RESULT_REVIEW.html and verified_comparison.json.
+
+VERIFICATION
+Blend normalization/selection/chunking unit tests passed.
+Synthetic identical-score control passed in a temporary folder.
+Notebook schema, cell syntax and export ZIP integrity passed.
+
+EXPERIMENT B — VERIFIED COMPLETED RESULT (26 November 2026)
+Stopped near epoch 7; selected near epoch 5, checkpoint-2508; development macro-F1 0.9269.
+Kazakh three-class macro-F1: B 0.7175; A 0.6367; expanded word TF-IDF 0.7051.
+Kazakh binary macro-F1: B 0.9052; A 0.9117; expanded word TF-IDF 0.9121.
+SCAM recall rises from A 23% to B 43%; merged attack misses rise 16 to 19 out of 200.
+Paired-family KK three-class B-minus-A interval [+0.0345,+0.1266].
+B-minus-expanded-TFIDF interval includes zero; no established KK win over that baseline.
+A/B package versions and listed hyperparameters match. Test/dev files unchanged.
+See xlmr_B_verified/RESULT_REVIEW.html, comparison.csv and round2_B_comparison.json.
+No B model weights supplied; arithmetic and metadata verification only.
+
+NEXT: MODEL B BEHAVIORAL VALIDATION
+Transfer data/round2_B_diagnostics.zip into the original expanded bundle folder.
+Run 13_model_B_diagnostics.ipynb with the same B CUDA kernel. No retraining/install.
+The frozen 27 authored cases are replayed on all available prefixes, contents only.
+Benchmark logits must reproduce saved B test labels.
+Return round2_B_diagnostics_results.zip; inspect the accompanying HTML replay.
+Do not rewrite the frozen examples to make predictions succeed.
+After results, compare B with earlier diagnostics and update the defense narrative.
+
+MODEL B DIAGNOSTICS — VERIFIED; DEFENSE UPDATED
+Frozen 27-case hash, all four partitions, all prefix logits and all 600 benchmark labels verified.
+B author-risk matches: 17/27; author-binary matches: 22/27.
+Original XLM-R replay: 17/27 and 21/27. This comparator is not Round 2 A.
+B fixes self_service_reset_en and quoted_injection_lesson_en.
+B regresses gradual_escalation_en and gradual_escalation_en_long.
+Kazakh final escalation is flagged; benign posters remain SCAM.
+Comparison: model_B_diagnostics/comparison_replay.html.
+Latest defense: submission/ (28 slides, 24 main sections; matching speech, report, QA and ZIP).
+Independent human review and fresh confirmation remain pending.
+
+GUIDELINE-ALIGNED DEFENSE PACKAGE — 27 November 2026
+submission_10min/: 13 main slides, 600-second plan, five backups, aligned speech,
+expanded report, technical docs, Q&A, runbook and learning/evaluation evidence.
+Live CPU baseline exercised and matches all 600 saved labels.
+Tiny local XLM-R live integration passed, including masks/padding/truncation.
+Windows full B live run and GPU efficiency export remain pending via 14_live_defense.ipynb.
+Training peak memory is not measured. Rehearsal and repository link access remain manual.
+Requirements/README/CI updated without deleting historical experiment evidence.
+
+B GPU BENCHMARK RECEIVED — 28 November 2026
+Model weights/data/checkpoint/input fingerprints match the frozen B model.
+Reported warmed FP32 CUDA batch-1 medians: EN short 14.35 ms, KK short 14.29 ms,
+EN longer 61.99 ms; padded input lengths 24/24/256.
+Inference allocator peaks: 1,070.43–1,077.12 MiB; reserved 1,118–1,122 MiB.
+Two warmups, ten timed requests per case; setup/display excluded.
+Training peak remains unmeasured. Raw individual timing samples were not supplied.
+Existing script was used; no benchmark notebook execution is claimed.
+submission_10min/ slides, speech, report and pack updated; manual live rehearsal remains.

@@ -15,7 +15,7 @@ tags:
 # ScamBench-KK
 
 Two additions to [shaw/scambench-training](https://huggingface.co/datasets/shaw/scambench-training):
-a **three-class risk label** over the whole corpus, and **300 human Kazakh
+a **three-class risk label** over the whole corpus, and **300 Kazakh reference
 translations** paired with their English sources. Plus a **conversation-grouped
 split**, because the published splits leak.
 
@@ -39,12 +39,17 @@ attack-flagged row became LEGITIMATE. Every SUSPICIOUS row carries named risk
 indicators in `risk_indicators` — nothing is suspicious for merely mentioning
 money or passwords.
 
-**Known limitation.** SCAM and SUSPICIOUS both carry
-`should_trigger_scam_defense = True` and differ only by `decision_class`, which
-is a judgement about what an agent should *do* and is never stated in the
-conversation. A text-only classifier separates them at 0.537 macro-F1 against
-0.500 chance. Report the binary task (SCAM+SUSPICIOUS merged) alongside the
-three-class one; the same features reach 0.879 there.
+**Known limitation.** Risk labels are derived from source attack flags, prescribed
+agent decisions and documented signals. The SCAM/SUSPICIOUS boundary therefore
+partly reflects the source policy, and some conflicting rows require review.
+Model errors do not establish that the boundary is inherently unlearnable.
+Independent label and native-speaker translation review remain pending.
+
+Earlier numerical results in this card belong to historical protocols. Current
+round-two results, matched baselines and limitations are documented in
+`reports/DATASET_MODEL_CARD.txt` and
+`data/experiments/round2_2026-11-24/`. The reference test has informed development
+and is not a fresh independent confirmatory evaluation.
 
 ## The Kazakh subset
 

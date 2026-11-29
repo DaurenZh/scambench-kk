@@ -1,0 +1,53 @@
+{
+  "status": "validated B identity, declared protocol, input fingerprints and summary consistency",
+  "source_sha256": "e39d5817328fafad343e3cbd9ad26a4fbc67329a2c0a3b2447b693c2fbba8623",
+  "canonical_sha256": "ab64a0e240d957a18fd369dfe5a98ef2d284792431a56ba39fe47bfee543c332",
+  "source_file": "data/B_live_measurements.json",
+  "raw_timing_samples_present": false,
+  "timing_arithmetic": "median/p95/throughput supplied as summaries; raw-sample arithmetic cannot be recomputed",
+  "local_GPU_rerun": false,
+  "model_weights_sha256": "842a7542da824dad24af7baeeeebf92aca8dc4ab9266dbd2fcd99e9de385827f",
+  "manifest_sha256": "7c23fa4dbf934b7b50354dd7ea131feadc8f60360d634922daa54b9f73412865",
+  "measurements": [
+    {
+      "case": "English short",
+      "used_tokens": 24,
+      "median_ms": 14.348349999636412,
+      "p95_ms": 16.583850005554265,
+      "allocated_MiB": 1070.427734375,
+      "reserved_MiB": 1118.0,
+      "repeats": 10,
+      "warmup": 2,
+      "serial_requests_per_second": 70.3461452338156
+    },
+    {
+      "case": "Kazakh short",
+      "used_tokens": 24,
+      "median_ms": 14.285950004705228,
+      "p95_ms": 15.422025010047944,
+      "allocated_MiB": 1070.427734375,
+      "reserved_MiB": 1118.0,
+      "repeats": 10,
+      "warmup": 2,
+      "serial_requests_per_second": 73.47770719974275
+    },
+    {
+      "case": "English longer",
+      "used_tokens": 256,
+      "median_ms": 61.98910000239266,
+      "p95_ms": 62.55472500342876,
+      "allocated_MiB": 1077.11572265625,
+      "reserved_MiB": 1122.0,
+      "repeats": 10,
+      "warmup": 2,
+      "serial_requests_per_second": 16.257476813385175
+    }
+  ],
+  "limits": [
+    "Reported Windows measurements, not an independent local CUDA rerun.",
+    "Ten samples per case; warmed serial batch-1 pipeline timing, not server-load or maximum-batch throughput.",
+    "Allocated/reserved are PyTorch inference allocator peaks including the loaded model, not full-process GPU use.",
+    "Training peak GPU memory remains unmeasured.",
+    "Benchmark execution does not by itself establish that an unseen instructor example was demonstrated."
+  ]
+}

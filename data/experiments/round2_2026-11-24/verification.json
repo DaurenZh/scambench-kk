@@ -1,0 +1,9 @@
+{
+  "cleaning_tests": 3,
+  "gpu_bundle_tests": 6,
+  "import_tests": 6,
+  "launcher_tests": 3,
+  "tiny_cpu_integration": "passed: interruption/resume preserves early stopping and best checkpoint",
+  "notebook_and_archive": "passed",
+  "windows_gpu_run": "not started; launch on separate machine"
+}

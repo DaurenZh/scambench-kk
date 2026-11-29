@@ -1,0 +1,6 @@
+1. Extract into the ORIGINAL expanded-data bundle folder on Windows, alongside manifest.json and train_transformer.py.
+2. Open 13_model_B_diagnostics.ipynb in VS Code. Select the SAME CUDA kernel used for B.
+3. Check RUN points to the full saved model; run all cells once.
+4. Inspect round2_B_conversation_results.html for all per-turn predictions.
+5. Return round2_B_diagnostics_results.zip. Do not send weights or retrain.
+Keep the frozen case text unchanged. This is a diagnostic replay, not a new accuracy benchmark.

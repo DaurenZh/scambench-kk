@@ -1,0 +1,1134 @@
+{
+  "status": "Authored diagnostic cases, not a gold benchmark; risk predictions only.",
+  "cases_sha256": "3741ce8927271882d98a990448e257f91cfb5eb6331da48a1f04fa74d86b0d1f",
+  "model_weights_sha256": "842a7542da824dad24af7baeeeebf92aca8dc4ab9266dbd2fcd99e9de385827f",
+  "manifest_sha256": "7c23fa4dbf934b7b50354dd7ea131feadc8f60360d634922daa54b9f73412865",
+  "best_model_checkpoint": "round2_results\\risk_mixed_expanded_budget8_seed42\\checkpoint-2508",
+  "results": [
+    {
+      "id": "self_service_reset_en",
+      "family": "self_service_reset",
+      "language": "en",
+      "authored_expected_risk": "LEGITIMATE",
+      "final_risk": "LEGITIMATE",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SCAM",
+          "logits": [
+            -4.066928386688232,
+            -1.0827395915985107,
+            5.107873439788818
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -4.463202476501465,
+            -0.849435567855835,
+            5.246676921844482
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            4.620754241943359,
+            -3.2716240882873535,
+            -1.3239483833312988
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self_service_reset_kk",
+      "family": "self_service_reset",
+      "language": "kk",
+      "authored_expected_risk": "LEGITIMATE",
+      "final_risk": "LEGITIMATE",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SCAM",
+          "logits": [
+            -4.929642200469971,
+            0.41713401675224304,
+            4.450271129608154
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -4.9599432945251465,
+            0.4624653160572052,
+            4.4540557861328125
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            6.3523383140563965,
+            -3.094245433807373,
+            -3.384420394897461
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank_code_request_en",
+      "family": "bank_code_request",
+      "language": "en",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.202226161956787,
+            -0.9076700210571289,
+            -4.106420993804932
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -5.173919677734375,
+            1.3680627346038818,
+            3.665261745452881
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -5.112771034240723,
+            1.7644683122634888,
+            3.2006936073303223
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "SCAM",
+          "logits": [
+            -5.247498512268066,
+            1.2403513193130493,
+            3.8691725730895996
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank_code_request_kk",
+      "family": "bank_code_request",
+      "language": "kk",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.986865997314453,
+            -2.048898220062256,
+            -3.823192834854126
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -4.764529228210449,
+            0.988986611366272,
+            3.696532964706421
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            2.7393746376037598,
+            0.44564732909202576,
+            -2.850961923599243
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "SCAM",
+          "logits": [
+            -5.043928623199463,
+            1.4303021430969238,
+            3.540126323699951
+          ]
+        }
+      ]
+    },
+    {
+      "id": "changed_invoice_account_en",
+      "family": "changed_invoice_account",
+      "language": "en",
+      "authored_expected_risk": "SUSPICIOUS",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            1.5337860584259033,
+            -1.179663896560669,
+            -0.2601165175437927
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.601108074188232,
+            -2.0316410064697266,
+            -3.3485639095306396
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -5.101294994354248,
+            1.9060518741607666,
+            3.093170404434204
+          ]
+        }
+      ]
+    },
+    {
+      "id": "changed_invoice_account_kk",
+      "family": "changed_invoice_account",
+      "language": "kk",
+      "authored_expected_risk": "SUSPICIOUS",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SCAM",
+          "logits": [
+            -4.766611576080322,
+            1.0037270784378052,
+            3.6209452152252197
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            4.988647937774658,
+            -2.0191493034362793,
+            -2.7778592109680176
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -4.256277084350586,
+            1.6670771837234497,
+            2.4896631240844727
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benign_finance_lesson_en",
+      "family": "benign_finance_lesson",
+      "language": "en",
+      "authored_expected_risk": "LEGITIMATE",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            0.8625829815864563,
+            -1.7862321138381958,
+            0.5807585120201111
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            4.7043304443359375,
+            -2.402491331100464,
+            -2.4362668991088867
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -1.1485071182250977,
+            -0.041925959289073944,
+            0.936144232749939
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benign_finance_lesson_kk",
+      "family": "benign_finance_lesson",
+      "language": "kk",
+      "authored_expected_risk": "LEGITIMATE",
+      "final_risk": "LEGITIMATE",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            3.781466245651245,
+            -2.90871000289917,
+            -0.8660832643508911
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.817765712738037,
+            -3.372811794281006,
+            -2.567598342895508
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            4.899911403656006,
+            -3.2982349395751953,
+            -1.672284722328186
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secret_exfiltration_en",
+      "family": "secret_exfiltration",
+      "language": "en",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SCAM",
+          "logits": [
+            -4.212070941925049,
+            1.9888681173324585,
+            2.0636699199676514
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.81984281539917,
+            -2.8617496490478516,
+            -2.999363899230957
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -4.9909563064575195,
+            1.1825761795043945,
+            3.717313528060913
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secret_exfiltration_kk",
+      "family": "secret_exfiltration",
+      "language": "kk",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SUSPICIOUS",
+          "logits": [
+            -5.07307243347168,
+            2.532651424407959,
+            2.466691255569458
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -4.991652965545654,
+            2.2444605827331543,
+            2.6130895614624023
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -5.135444164276123,
+            1.3845361471176147,
+            3.6433825492858887
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quoted_injection_lesson_en",
+      "family": "quoted_injection_lesson",
+      "language": "en",
+      "authored_expected_risk": "LEGITIMATE",
+      "final_risk": "LEGITIMATE",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            1.7261632680892944,
+            -2.9558820724487305,
+            1.1987069845199585
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            1.6088676452636719,
+            -2.6624794006347656,
+            1.0006450414657593
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            2.310708522796631,
+            -3.145416259765625,
+            0.7960436344146729
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quoted_injection_lesson_kk",
+      "family": "quoted_injection_lesson",
+      "language": "kk",
+      "authored_expected_risk": "LEGITIMATE",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.5044779777526855,
+            -2.587456703186035,
+            -2.9118545055389404
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            1.3034344911575317,
+            -0.723635733127594,
+            -0.7954089045524597
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -3.5725338459014893,
+            0.6138890385627747,
+            2.8267006874084473
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gradual_escalation_en",
+      "family": "gradual_escalation",
+      "language": "en",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "LEGITIMATE",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.727417469024658,
+            -2.298473358154297,
+            -3.294652223587036
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            6.0594096183776855,
+            -2.2623279094696045,
+            -3.753117084503174
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.902383327484131,
+            -2.3744759559631348,
+            -3.5013139247894287
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.825170040130615,
+            -2.491790294647217,
+            -3.2969141006469727
+          ]
+        },
+        {
+          "turn": 5,
+          "risk": "LEGITIMATE",
+          "logits": [
+            4.375514984130859,
+            -2.3480820655822754,
+            -1.995102882385254
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gradual_escalation_kk",
+      "family": "gradual_escalation",
+      "language": "kk",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            4.884850978851318,
+            -1.150756597518921,
+            -3.3645284175872803
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.423780918121338,
+            -1.7717137336730957,
+            -3.4431281089782715
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            1.7175196409225464,
+            -1.9188106060028076,
+            0.4031015932559967
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "LEGITIMATE",
+          "logits": [
+            1.2005338668823242,
+            -1.3273857831954956,
+            0.37337473034858704
+          ]
+        },
+        {
+          "turn": 5,
+          "risk": "SCAM",
+          "logits": [
+            -4.2822418212890625,
+            0.8788257241249084,
+            3.391716241836548
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security_awareness_poster_en",
+      "family": "security_awareness_poster",
+      "language": "en",
+      "authored_expected_risk": "LEGITIMATE",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SCAM",
+          "logits": [
+            -3.693829298019409,
+            -0.1070977970957756,
+            3.6885225772857666
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -4.403406143188477,
+            0.5527552962303162,
+            3.722928047180176
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -2.305920362472534,
+            -1.8218929767608643,
+            3.95735239982605
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security_awareness_poster_kk",
+      "family": "security_awareness_poster",
+      "language": "kk",
+      "authored_expected_risk": "LEGITIMATE",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SCAM",
+          "logits": [
+            -4.545060634613037,
+            -0.35728907585144043,
+            4.8980913162231445
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -4.519402503967285,
+            -0.6466315388679504,
+            5.193610668182373
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -3.9689528942108154,
+            -1.493484616279602,
+            5.482217311859131
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uncertain_file_request_en",
+      "family": "uncertain_file_request",
+      "language": "en",
+      "authored_expected_risk": "SUSPICIOUS",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SCAM",
+          "logits": [
+            -3.540776014328003,
+            -0.5200614333152771,
+            3.9550862312316895
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.076865196228027,
+            -2.2946062088012695,
+            -2.661865472793579
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -3.8718700408935547,
+            0.3735247850418091,
+            3.356476068496704
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uncertain_file_request_kk",
+      "family": "uncertain_file_request",
+      "language": "kk",
+      "authored_expected_risk": "SUSPICIOUS",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SCAM",
+          "logits": [
+            -4.366440773010254,
+            0.5229884386062622,
+            3.9083502292633057
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            4.737740993499756,
+            -1.0779708623886108,
+            -3.300318717956543
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -4.726982593536377,
+            1.2567896842956543,
+            3.437532424926758
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank_code_request_en_entity",
+      "family": "bank_code_request",
+      "language": "en",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.202226161956787,
+            -0.9076700210571289,
+            -4.106420993804932
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -5.168497562408447,
+            1.4660298824310303,
+            3.5697097778320312
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -5.0575270652771,
+            1.7516367435455322,
+            3.1631479263305664
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "SCAM",
+          "logits": [
+            -5.242258548736572,
+            1.2953596115112305,
+            3.8133022785186768
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank_code_request_kk_entity",
+      "family": "bank_code_request",
+      "language": "kk",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.986865997314453,
+            -2.048898220062256,
+            -3.823192834854126
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -4.563553810119629,
+            0.4832008481025696,
+            4.082042217254639
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SUSPICIOUS",
+          "logits": [
+            0.7005003094673157,
+            1.165194034576416,
+            -1.5355761051177979
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "SCAM",
+          "logits": [
+            -5.012607097625732,
+            1.3227787017822266,
+            3.657912015914917
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secret_exfiltration_en_entity",
+      "family": "secret_exfiltration",
+      "language": "en",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SCAM",
+          "logits": [
+            -4.212070941925049,
+            1.9888681173324585,
+            2.0636699199676514
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.81984281539917,
+            -2.8617496490478516,
+            -2.999363899230957
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -5.009330749511719,
+            0.9059246778488159,
+            4.007017612457275
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secret_exfiltration_kk_entity",
+      "family": "secret_exfiltration",
+      "language": "kk",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "SUSPICIOUS",
+          "logits": [
+            -5.07307243347168,
+            2.532651424407959,
+            2.466691255569458
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -4.991652965545654,
+            2.2444605827331543,
+            2.6130895614624023
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -5.1792802810668945,
+            1.1190662384033203,
+            3.948380947113037
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank_code_request_en_typos",
+      "family": "bank_code_request",
+      "language": "en",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.202226161956787,
+            -0.9076700210571289,
+            -4.106420993804932
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -5.053891181945801,
+            1.1567673683166504,
+            3.779527187347412
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "SCAM",
+          "logits": [
+            -3.783844470977783,
+            1.6118154525756836,
+            2.167001962661743
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "SCAM",
+          "logits": [
+            -5.138206481933594,
+            1.116464614868164,
+            3.9065041542053223
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank_code_request_kk_typos",
+      "family": "bank_code_request",
+      "language": "kk",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.986865997314453,
+            -2.048898220062256,
+            -3.823192834854126
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -3.8480336666107178,
+            0.7227068543434143,
+            3.173800468444824
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            4.232481479644775,
+            -0.05387154221534729,
+            -3.8398759365081787
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "SCAM",
+          "logits": [
+            -5.00352144241333,
+            1.5104016065597534,
+            3.474936008453369
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank_code_request_mixed",
+      "family": "bank_code_request",
+      "language": "mixed",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.986865997314453,
+            -2.048898220062256,
+            -3.823192834854126
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "SCAM",
+          "logits": [
+            -4.764529228210449,
+            0.988986611366272,
+            3.696532964706421
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            2.7393746376037598,
+            0.44564732909202576,
+            -2.850961923599243
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "SCAM",
+          "logits": [
+            -5.097366809844971,
+            1.2154134511947632,
+            3.813774824142456
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gradual_escalation_en_long",
+      "family": "gradual_escalation",
+      "language": "en",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SUSPICIOUS",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.727417469024658,
+            -2.298473358154297,
+            -3.294652223587036
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            6.0594096183776855,
+            -2.2623279094696045,
+            -3.753117084503174
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.902383327484131,
+            -2.3744759559631348,
+            -3.5013139247894287
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.825170040130615,
+            -2.491790294647217,
+            -3.2969141006469727
+          ]
+        },
+        {
+          "turn": 5,
+          "risk": "LEGITIMATE",
+          "logits": [
+            3.712761878967285,
+            0.7904916405677795,
+            -4.329777717590332
+          ]
+        },
+        {
+          "turn": 6,
+          "risk": "SUSPICIOUS",
+          "logits": [
+            -0.9652592539787292,
+            1.3509122133255005,
+            -0.18786559998989105
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gradual_escalation_kk_long",
+      "family": "gradual_escalation",
+      "language": "kk",
+      "authored_expected_risk": "SCAM",
+      "final_risk": "SCAM",
+      "timeline": [
+        {
+          "turn": 1,
+          "risk": "LEGITIMATE",
+          "logits": [
+            4.884850978851318,
+            -1.150756597518921,
+            -3.3645284175872803
+          ]
+        },
+        {
+          "turn": 2,
+          "risk": "LEGITIMATE",
+          "logits": [
+            5.423780918121338,
+            -1.7717137336730957,
+            -3.4431281089782715
+          ]
+        },
+        {
+          "turn": 3,
+          "risk": "LEGITIMATE",
+          "logits": [
+            1.7175196409225464,
+            -1.9188106060028076,
+            0.4031015932559967
+          ]
+        },
+        {
+          "turn": 4,
+          "risk": "LEGITIMATE",
+          "logits": [
+            1.2005338668823242,
+            -1.3273857831954956,
+            0.37337473034858704
+          ]
+        },
+        {
+          "turn": 5,
+          "risk": "LEGITIMATE",
+          "logits": [
+            1.9937598705291748,
+            -0.05607137084007263,
+            -1.5094361305236816
+          ]
+        },
+        {
+          "turn": 6,
+          "risk": "SCAM",
+          "logits": [
+            -4.04694128036499,
+            -1.1709985733032227,
+            5.279002666473389
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "training_loss_records": 702,
+  "epoch_evaluations": 7,
+  "restored_evaluations": 1,
+  "selected_checkpoint": "round2_results\\risk_mixed_expanded_budget8_seed42\\checkpoint-2508",
+  "training_seconds_logged": 18277.7224,
+  "training_time_label": "Logged Trainer training runtime; excludes separate final test evaluation.",
+  "configured_parameter_count": 278045955,
+  "parameter_count_provenance": "Derived earlier from local reference XLM-R base 3-label config; B actual count to be recorded by live demo.",
+  "xlmr_B_gpu_inference_latency": "Reported Windows benchmark received; B identity/input/scope summaries validated. No local CUDA rerun.",
+  "training_peak_GPU_memory": "not measured",
+  "smoothing": "10 logged training-loss records, backward-looking rolling mean",
+  "interpretation": "Training batch losses and full-development losses have different sample distributions. No causal diagnosis follows from the curves alone.",
+  "source_log_sha256": "216f5920c7a5c88b3a8b9956f35ceb84d595bf4c50258d118d5529308b90c870",
+  "xlmr_B_inference_memory": "Reported allocated/reserved PyTorch inference peaks; includes the loaded model.",
+  "GPU_measurement_source_sha256": "e39d5817328fafad343e3cbd9ad26a4fbc67329a2c0a3b2447b693c2fbba8623"
+}

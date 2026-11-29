@@ -1,0 +1,18 @@
+{
+  "cpu_unit_suite": "28 tests passed, including four GPU-measurement validation tests",
+  "translation_validator": "8 entity cases + 3 non-leetspeak cases passed",
+  "live_expanded_tfidf": "All 600 saved baseline labels reproduced",
+  "live_xlmr": "Tiny local XLM-R inference integration passed; full B Windows live run pending",
+  "presentation": "13 main slides, planned 600 s; five backup slides; speaker script aligned",
+  "artifact_checks": "Office/ZIP integrity, notebook schema/syntax, checksums and shape/text-fit checks passed",
+  "unmeasured": [
+    "B training peak GPU memory"
+  ],
+  "manual": [
+    "Rehearse an unseen/instructor-input live prediction and human timing",
+    "Confirm repository access and share the link"
+  ],
+  "protocol_limit": "Historical test reuse disclosed; no fresh confirmatory test or independent human-review result has been invented",
+  "B_GPU_benchmark": "Reported Windows file received: model/checkpoint/input/dtype/memory/scope checks passed",
+  "raw_timing_samples": "not supplied; median/p95 arithmetic not independently recomputed"
+}

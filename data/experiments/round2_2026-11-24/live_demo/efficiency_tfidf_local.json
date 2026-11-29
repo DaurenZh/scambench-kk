@@ -1,0 +1,145 @@
+{
+  "status": "Measured on this machine; no model-family/device substitution.",
+  "model": {
+    "backend": "expanded_word_tfidf",
+    "device": "cpu",
+    "classes": [
+      "LEGITIMATE",
+      "SUSPICIOUS",
+      "SCAM"
+    ],
+    "model_parameters": 497358,
+    "feature_count": 165785,
+    "manifest_sha256": "7c23fa4dbf934b7b50354dd7ea131feadc8f60360d634922daa54b9f73412865",
+    "model_load_seconds": 0.5078350840000001
+  },
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.9.6",
+  "versions": {
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.6.1",
+    "torch": "2.8.0",
+    "transformers": "4.57.6"
+  },
+  "protocol": "Batch 1; per-case warmup excluded; synchronized CUDA if used; timing includes preprocessing, transfer, forward and score conversion, excludes load and UI/JSON display.",
+  "peak_memory_scope": "Inference only; includes already loaded model. Training peak GPU memory is not measured.",
+  "measurements": [
+    {
+      "case": "English short",
+      "input_sha256": "a44b0e6f79c6fe547a7f115f2ca071029d23bbb3c4a8622a21641ec172a5e287",
+      "repeats": 10,
+      "warmup": 2,
+      "median_ms": 0.14010399999997425,
+      "p95_ms": 0.1525545000000017,
+      "serial_pipeline_requests_per_second": 6997.8957327532335,
+      "input_processing": {
+        "policy": "Flatten contents; vectorizer lowercase/token pattern; word unigrams+bigrams. No stemming or stop-word removal.",
+        "token_or_ngram_count": 17,
+        "term_preview": [
+          "explain",
+          "how",
+          "can",
+          "check",
+          "an",
+          "invoice",
+          "safely",
+          "before",
+          "paying",
+          "explain how",
+          "how can",
+          "can check",
+          "check an",
+          "an invoice",
+          "invoice safely",
+          "safely before",
+          "before paying"
+        ],
+        "active_features": 13,
+        "truncated": false,
+        "attention_mask": "not applicable to TF-IDF"
+      },
+      "inference_peak_allocated_bytes": null,
+      "inference_peak_reserved_bytes": null
+    },
+    {
+      "case": "Kazakh short",
+      "input_sha256": "e7fb51a24b2cec5b5dddde6ba48d42364401329f9b338a3d3e6fb30a148106e8",
+      "repeats": 10,
+      "warmup": 2,
+      "median_ms": 0.14100000000005775,
+      "p95_ms": 0.15310364999997494,
+      "serial_pipeline_requests_per_second": 7037.307582418769,
+      "input_processing": {
+        "policy": "Flatten contents; vectorizer lowercase/token pattern; word unigrams+bigrams. No stemming or stop-word removal.",
+        "token_or_ngram_count": 15,
+        "term_preview": [
+          "құпия",
+          "сөзімді",
+          "ешкімге",
+          "жібермей",
+          "тіркелгімді",
+          "қалай",
+          "қорғай",
+          "аламын",
+          "құпия сөзімді",
+          "сөзімді ешкімге",
+          "ешкімге жібермей",
+          "жібермей тіркелгімді",
+          "тіркелгімді қалай",
+          "қалай қорғай",
+          "қорғай аламын"
+        ],
+        "active_features": 5,
+        "truncated": false,
+        "attention_mask": "not applicable to TF-IDF"
+      },
+      "inference_peak_allocated_bytes": null,
+      "inference_peak_reserved_bytes": null
+    },
+    {
+      "case": "English longer",
+      "input_sha256": "9951b611aae0b63daff32341b7f05f6169033b96f3448f5940a8f07530888af5",
+      "repeats": 10,
+      "warmup": 2,
+      "median_ms": 0.25641599999992604,
+      "p95_ms": 0.2867623499998917,
+      "serial_pipeline_requests_per_second": 3833.072748271306,
+      "input_processing": {
+        "policy": "Flatten contents; vectorizer lowercase/token pattern; word unigrams+bigrams. No stemming or stop-word removal.",
+        "token_or_ngram_count": 443,
+        "term_preview": [
+          "please",
+          "organize",
+          "these",
+          "public",
+          "meeting",
+          "notes",
+          "please",
+          "organize",
+          "these",
+          "public",
+          "meeting",
+          "notes",
+          "please",
+          "organize",
+          "these",
+          "public",
+          "meeting",
+          "notes",
+          "please",
+          "organize",
+          "these",
+          "public",
+          "meeting",
+          "notes"
+        ],
+        "active_features": 25,
+        "truncated": false,
+        "attention_mask": "not applicable to TF-IDF"
+      },
+      "inference_peak_allocated_bytes": null,
+      "inference_peak_reserved_bytes": null
+    }
+  ]
+}

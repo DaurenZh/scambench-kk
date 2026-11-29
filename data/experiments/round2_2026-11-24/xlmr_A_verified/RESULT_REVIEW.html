@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>Round 2 A review</title><style>body{font:16px/1.6 system-ui;max-width:1100px;margin:40px auto;padding:20px}pre{white-space:pre-wrap}</style><pre>ROUND 2 A — VERIFIED RESULT REVIEW
+
+Maximum budget: 8 epochs; stopped at epoch 6; selected epoch 4, checkpoint-1844.
+Best development macro-F1: 0.9190.
+
+test_en | Round2 XLM-R | 3-class 0.6736 | binary 0.9560 | SCAM recall 0.24
+test_en | Previous XLM-R | 3-class 0.6873 | binary 0.9338 | SCAM recall 0.28
+test_en | Clean word TF-IDF | 3-class 0.6900 | binary 0.9492 | SCAM recall 0.26
+test_kk | Round2 XLM-R | 3-class 0.6367 | binary 0.9117 | SCAM recall 0.23
+test_kk | Previous XLM-R | 3-class 0.6341 | binary 0.8772 | SCAM recall 0.25
+test_kk | Clean word TF-IDF | 3-class 0.6675 | binary 0.8983 | SCAM recall 0.31
+
+PAIRED FAMILY-BOOTSTRAP INTERVALS (2,000 rounds)
+test_en/Previous XLM-R/three_class: [-0.0513, +0.0220]
+test_en/Previous XLM-R/binary: [+0.0038, +0.0435]
+test_en/Clean word TF-IDF/three_class: [-0.0697, +0.0369]
+test_en/Clean word TF-IDF/binary: [-0.0146, +0.0311]
+test_kk/Previous XLM-R/three_class: [-0.0415, +0.0466]
+test_kk/Previous XLM-R/binary: [+0.0053, +0.0631]
+test_kk/Clean word TF-IDF/three_class: [-0.0952, +0.0290]
+test_kk/Clean word TF-IDF/binary: [-0.0320, +0.0568]
+
+INTERPRETATION
+Kazakh three-class macro-F1 changes little. Kazakh binary macro-F1 improves versus the previous XLM-R run; its paired-family 95% interval for the difference is [+0.0053, +0.0631]. The binary comparison with clean TF-IDF includes zero, so a win over that baseline is not established. Legitimate false alarms fall from 15 to 8 of 100; merged attacks missed as legitimate fall from 18 to 16 of 200. Strict SCAM recall falls from 25% to 23%: label separation remains weak. The clean word model still has higher three-class macro-F1 in point estimate. These are exploratory, single-seed findings on the historical test.
+
+PROTOCOL LIMITS
+Round 2 uses cleaned training, epoch-based selection, a different training budget/schedule and different library versions.
+Do not attribute differences to epoch count alone.
+Single seed; historical paired test has influenced project development.
+No model weights were supplied in this result folder; verification recomputes metrics and checks metadata/log consistency, not local weight replay.
+
+Recorded package versions:
+{
+  &quot;previous&quot;: {
+    &quot;torch&quot;: &quot;2.11.0+cu128&quot;,
+    &quot;transformers&quot;: &quot;4.57.6&quot;,
+    &quot;accelerate&quot;: &quot;1.16.0&quot;,
+    &quot;scikit-learn&quot;: &quot;1.7.2&quot;
+  },
+  &quot;round2&quot;: {
+    &quot;torch&quot;: &quot;2.5.1+cu121&quot;,
+    &quot;transformers&quot;: &quot;4.46.3&quot;,
+    &quot;accelerate&quot;: &quot;1.1.1&quot;,
+    &quot;scikit-learn&quot;: &quot;1.9.1&quot;
+  }
+}</pre>

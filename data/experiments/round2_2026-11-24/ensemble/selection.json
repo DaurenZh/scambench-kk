@@ -1,0 +1,68 @@
+{
+  "selected": {
+    "xlmr_weight": 0.30000000000000004,
+    "kk_macro_f1": 0.9124039381093351,
+    "pooled_macro_f1": 0.9232890415438657
+  },
+  "search": [
+    {
+      "xlmr_weight": 0.0,
+      "kk_macro_f1": 0.8484581436539762,
+      "pooled_macro_f1": 0.8748641556184258
+    },
+    {
+      "xlmr_weight": 0.1,
+      "kk_macro_f1": 0.8694373688576587,
+      "pooled_macro_f1": 0.8940331235296121
+    },
+    {
+      "xlmr_weight": 0.2,
+      "kk_macro_f1": 0.9052905078992035,
+      "pooled_macro_f1": 0.9195546952753899
+    },
+    {
+      "xlmr_weight": 0.30000000000000004,
+      "kk_macro_f1": 0.9124039381093351,
+      "pooled_macro_f1": 0.9232890415438657
+    },
+    {
+      "xlmr_weight": 0.4,
+      "kk_macro_f1": 0.9096752061148345,
+      "pooled_macro_f1": 0.9228934959949534
+    },
+    {
+      "xlmr_weight": 0.5,
+      "kk_macro_f1": 0.9088275485422455,
+      "pooled_macro_f1": 0.9229214229327911
+    },
+    {
+      "xlmr_weight": 0.6000000000000001,
+      "kk_macro_f1": 0.9111684535317712,
+      "pooled_macro_f1": 0.9222730428816407
+    },
+    {
+      "xlmr_weight": 0.7000000000000001,
+      "kk_macro_f1": 0.9111684535317712,
+      "pooled_macro_f1": 0.921624697579202
+    },
+    {
+      "xlmr_weight": 0.8,
+      "kk_macro_f1": 0.9111684535317712,
+      "pooled_macro_f1": 0.9209598439773893
+    },
+    {
+      "xlmr_weight": 0.9,
+      "kk_macro_f1": 0.9111684535317712,
+      "pooled_macro_f1": 0.9202946725706472
+    },
+    {
+      "xlmr_weight": 1.0,
+      "kk_macro_f1": 0.9085083198455292,
+      "pooled_macro_f1": 0.9190295473179538
+    }
+  ],
+  "manifest_sha256": "5e24d942e6d47970d5cb4e8e29a35dc2dcac899fa426a833081ed7e1ffbcd51f",
+  "rule": "11 fixed weights; silver-KK dev macro-F1, pooled tie-break, then lower XLM-R weight. No test selection.",
+  "score_transform": "Softmax at fixed temperature 1 on each model. These are normalized scores, not calibrated probabilities.",
+  "model_weights_sha256": "0bb666c61523287d2f7244d54e4cf9a69d51708176035afeb6650684165c6c7d"
+}

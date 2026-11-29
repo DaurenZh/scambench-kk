@@ -1,3 +1,72 @@
+# ScamBench-KK — current defense and reproducibility
+
+**Latest model:** expanded-data XLM-R B. Kazakh test macro-F1 **0.7175**;
+matched expanded word TF-IDF **0.7051**. The Kazakh difference against that
+baseline remains uncertain. A/B results use the historical reference test;
+independent confirmation and translation/label review are pending.
+
+- **10-minute defense:** [slides](data/experiments/round2_2026-11-24/submission_10min/ScamBench_KK_10min.pptx), [speech](data/experiments/round2_2026-11-24/submission_10min/defense_speech.txt), and [runbook](reports/DEFENSE_RUNBOOK.txt)
+- **Technical setup, data preparation, train/evaluate and checkpoint loading:**
+  [reports/REPRODUCIBILITY.txt](reports/REPRODUCIBILITY.txt)
+- **Dataset/model card, usage, ethics and limitations:**
+  [reports/DATASET_MODEL_CARD.txt](reports/DATASET_MODEL_CARD.txt)
+- **Detailed model study guide:** [reports/MODEL_STUDY_GUIDE.txt](reports/MODEL_STUDY_GUIDE.txt)
+- **Learning curves and class-wise metrics:** `data/experiments/round2_2026-11-24/defense_evidence/`
+- **Live B demo:** extract the generated `data/live_defense_bundle.zip` into the
+  original expanded training folder on Windows, then run `14_live_defense.ipynb`
+  using the existing B CUDA kernel. No retraining or reinstall is required.
+
+## Quick CPU fallback
+
+```sh
+python -m venv .venv
+# Activate the environment using your operating system's normal command.
+python -m pip install -r requirements.txt
+python scripts/live_risk_demo.py prepare-tfidf
+python scripts/live_risk_demo.py predict --interactive
+```
+
+A generated `data/live_defense_cpu.zip` also packages the CPU model for inference without the original training files. Use the matching pinned CPU environment.
+
+This is the **expanded word TF-IDF baseline**, not XLM-R B. Data inputs must
+already exist in `data/gpu_round2_expanded/`; ignored data/model files are not
+included automatically in a fresh clone. Training/inference paths and external
+model dependencies are documented in `reports/REPRODUCIBILITY.txt`.
+
+For figures and presentation building, install `requirements/analysis.txt` and
+`requirements/presentation.txt`, then run:
+
+```sh
+python scripts/build_defense_evidence.py
+python scripts/build_10min_defense.py
+```
+
+Core versions recorded on Windows are in `requirements/windows-b-recorded.txt`;
+this is not a complete lock file. Keep the original working CUDA environment.
+The live notebook can export its complete installed package-version manifest.
+
+The upstream dataset card declares **CC BY-SA 4.0**:
+[shaw/scambench-training](https://huggingface.co/datasets/shaw/scambench-training).
+Our changes and current review limitations are documented in the dataset/model card.
+
+## Reported model-B inference efficiency
+
+The received GTX 1650 Ti benchmark uses FP32, batch 1, two warmups and ten
+measurements per case. Median latency: **14.35 ms** English short, **14.29 ms**
+Kazakh short (24 tokens each), **61.99 ms** English longer (256 tokens).
+Peak allocated inference memory: **1,070–1,077 MiB**, including the loaded model.
+Training peak GPU memory remains unmeasured. These are small warmed measurements;
+model setup and display are excluded, and raw timing samples were not supplied.
+
+Canonical evidence: `data/experiments/round2_2026-11-24/live_demo/`.
+Validate/import with `python scripts/import_live_measurements.py data/B_live_measurements.json`,
+then rebuild with `python scripts/build_10min_defense.py`.
+
+## Earlier project notes — historical protocols and results
+
+The material below records the original workflow. Older numbers and training
+pools are not substitutes for the latest matched A/B experiment artifacts.
+
 # ScamBench: Kazakh extension and a third class
 
 Two additions to the [ScamBench training corpus](https://huggingface.co/datasets/shaw/scambench-training):

@@ -1,0 +1,29 @@
+FROZEN TF-IDF / XLM-R BLEND
+
+Development-selected weights: TF-IDF 70%, XLM-R 30%.
+Silver-KK development macro-F1: 0.9124.
+
+test_en | tfidf | macro-F1 0.6900 | binary 0.9492 | SCAM recall 0.26
+test_en | xlmr | macro-F1 0.6736 | binary 0.9560 | SCAM recall 0.24
+test_en | blend | macro-F1 0.6677 | binary 0.9562 | SCAM recall 0.22
+test_kk | tfidf | macro-F1 0.6675 | binary 0.8983 | SCAM recall 0.31
+test_kk | xlmr | macro-F1 0.6367 | binary 0.9117 | SCAM recall 0.23
+test_kk | blend | macro-F1 0.6451 | binary 0.9191 | SCAM recall 0.23
+
+PAIRED FAMILY-BOOTSTRAP INTERVALS (2,000 rounds; blend minus standalone model)
+test_en/tfidf/three_class: [-0.0688, +0.0268]
+test_en/tfidf/binary: [-0.0112, +0.0302]
+test_en/xlmr/three_class: [-0.0417, +0.0266]
+test_en/xlmr/binary: [-0.0102, +0.0110]
+test_kk/tfidf/three_class: [-0.0810, +0.0325]
+test_kk/tfidf/binary: [-0.0190, +0.0612]
+test_kk/xlmr/three_class: [-0.0149, +0.0334]
+test_kk/xlmr/binary: [-0.0044, +0.0224]
+
+INTERPRETATION
+The selected blend does not improve the three-class point estimate over TF-IDF in either language. Do not search test weights to reverse this outcome. Inspect binary trade-offs and retain the standalone models. Development-selection gains did not establish a generalization improvement.
+
+LIMITATIONS
+Single seed; reused historical benchmark.
+Softmax-normalized SVM margins and transformer logits are not calibrated probabilities.
+Selected for silver-KK three-class development macro-F1; binary scores are secondary reporting, not another weight-selection objective.

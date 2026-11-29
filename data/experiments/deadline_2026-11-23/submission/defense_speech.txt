@@ -1,0 +1,198 @@
+SLIDE-ALIGNED DEFENSE SPEECH
+Main defense: slides 1–25, approximately 12–15 minutes with pauses.
+Slides 26–32 are backup answers; do not read them during the main speech.
+Read SAY aloud. Bracketed cues are instructions, not spoken text.
+The same script is embedded in PowerPoint speaker notes.
+
+SLIDE 1 — Risk detection, decisions and diffusion
+[On screen: Point to the three headline scores.]
+
+SAY:
+Good afternoon. Our project studies risk detection and action prediction in Kazakh conversations. Today, I will explain the models we implemented, how we evaluated them, and what their results actually tell us. The headline is that translated training data helped our simple baseline, while more complex models did not establish a benchmark improvement. I will first separate the earlier foundation from today’s work.
+
+SLIDE 2 — What was already built — and what we added today
+[On screen: Compare the two cards: earlier foundation and today’s work.]
+
+SAY:
+The earlier stage established the Kazakh reference set, risk-label rules, translated training data and family-based splits. Today, we added action and diffusion experiments, richer lexical and semantic features, seed checks, completed XLM-R fine-tuning and conversation diagnostics. We also verified the supplied final model locally. To understand these experiments, we first need to define what each model predicts.
+
+SLIDE 3 — One conversation, two prediction tasks
+[On screen: Follow the diagram from conversation text to the two outputs.]
+
+SAY:
+We have two supervised tasks. Risk classification predicts LEGITIMATE, SUSPICIOUS or SCAM. Action prediction predicts a source decision such as engage, verify, refuse or audit. These are separate targets learned from conversation contents. We predict action categories; we do not execute them. We also merge SUSPICIOUS and SCAM for binary attack detection. Both tasks use our English and Kazakh data, including the silver examples shown next.
+
+SLIDE 4 — What is silver Kazakh data?
+[On screen: Trace English → machine translation → Kazakh silver.]
+
+SAY:
+Silver data means automatically created training data that has not been fully checked by humans. We machine-translated 3,999 labeled English conversations into Kazakh and retained the original risk and action labels. We allocated 3,600 translations to training and 399 to development. This increases Kazakh exposure, but translation errors can alter important cues. Next, I will show how we kept related conversations separated during evaluation.
+
+SLIDE 5 — Evaluation: hold conversation families together
+[On screen: Point to train, development and paired-test counts.]
+
+SAY:
+Different restylings of one conversation can look like separate examples while sharing the same underlying content. Our earlier audit found training-family counterparts for 83 percent of the original validation rows. The current protocol holds families and translations together. Training uses 11,227 English and 3,600 silver examples. Evaluation uses 300 English conversations and their Kazakh counterparts. We select settings on development data. Let me clarify the metrics before showing results.
+
+SLIDE 6 — How to read our scores
+[On screen: Point to three-class, binary and supported-action cards.]
+
+SAY:
+Macro-F1 combines precision and recall for each class and averages those class scores equally. It is not accuracy. The three-class risk score asks whether we distinguish normal, suspicious and scam content. The binary score only asks whether it falls into the merged attack category. For actions, only five of thirteen categories appear in this test, including just one ignore example. These distinctions matter when we compare the models.
+
+SLIDE 7 — Experimental design: features versus prediction heads
+[On screen: Read across the representation and prediction-head columns.]
+
+SAY:
+Our experiments ask two different questions: whether a better representation helps, and whether a different prediction head helps. We compare MLP and diffusion using matched features and partitions. We also test frozen semantic features and a separately fine-tuned transformer. This prevents us from attributing every gain to the model architecture. I will start with the simplest baseline, TF-IDF and a linear classifier.
+
+SLIDE 8 — TF-IDF + linear SVM: a strong simple baseline
+[On screen: Follow words → weighted features → learned boundary.]
+
+SAY:
+TF-IDF represents conversations as weighted word and phrase counts. Common terms receive less weight, while more distinguishing terms receive more. A linear support vector classifier then learns boundaries between the classes. This approach is inexpensive and sees the whole flattened conversation, but can depend heavily on surface patterns. The next chart shows what happens when we add translated Kazakh examples to its training.
+
+SLIDE 9 — Silver data closes much of the lexical transfer gap
+[On screen: Point to the two bars, then state the increase.]
+
+SAY:
+With English-only training, the word classifier achieves about 0.409 Kazakh macro-F1. With silver Kazakh training, it reaches about 0.667, an increase of 0.258. Its binary macro-F1 reaches 0.898. This is one of our clearest findings: translation augmentation helps this lexical model in the current protocol. The question then becomes whether a neural classifier can improve further.
+
+SLIDE 10 — MLP: learn nonlinear relationships between features
+[On screen: Follow the feature compression and hidden-layer diagram.]
+
+SAY:
+For the MLP, we compress word TF-IDF into 128 dense components using singular value decomposition. The neural network learns nonlinear relationships through hidden layers and produces class scores. Its initial Kazakh risk macro-F1 is 0.547, below the sparse baseline. Compression may remove useful information, but we have not isolated that as the cause. This MLP also provides the guidance distribution used by our diffusion model.
+
+SLIDE 11 — Diffusion training: learn to remove label noise
+[On screen: Point to the clean residual, added noise and denoiser.]
+
+SAY:
+Our diffusion implementation is inspired by CARD and generates label representations rather than text. First, we train the MLP and freeze it. We subtract its predicted distribution from the one-hot reference label, add Gaussian noise to that residual, and train another network to predict the noise. The denoiser receives text features, the guidance distribution and the timestep. That explains training; the next slide shows how we make a prediction.
+
+SLIDE 12 — Diffusion inference: noise → label samples → votes
+[On screen: Trace noise → reverse denoising → class votes.]
+
+SAY:
+At inference, we do not provide the reference label. We start from random noise and run 100 reverse denoising steps, conditioned on the conversation and frozen MLP. We repeat this for eight samples and aggregate their class votes. Those votes are not established as calibrated confidence. Initial Kazakh risk macro-F1 is 0.513, below the matched MLP’s 0.547. We therefore investigated the feature representation rather than assuming diffusion would help automatically.
+
+SLIDE 13 — Does retaining more lexical detail help?
+[On screen: Compare both model bars across Word128 and Hybrid512.]
+
+SAY:
+We combined word and character features and retained 512 dimensions. Character features can capture pieces of Kazakh words and spelling variations. MLP risk macro-F1 rose to about 0.590, and diffusion rose to 0.573. Both benefited in point estimates, so this does not establish a diffusion-specific advantage. The gain is also uncertain under family-level resampling. We next asked whether semantic embeddings would help more.
+
+SLIDE 14 — Frozen semantics: LaBSE + text measurements
+[On screen: Follow frozen LaBSE → combined features → prediction heads.]
+
+SAY:
+LaBSE produces multilingual semantic embeddings. We kept its encoder frozen and combined 768 embedding dimensions with 54 text and structural measurements. Only the prediction heads were trained. At seed 42, MLP risk macro-F1 reached about 0.581 and diffusion reached 0.576. These configurations did not beat the strongest sparse baseline. The appendix also shows our three-seed checks. Before moving to XLM-R, I will summarize the action task.
+
+SLIDE 15 — Action prediction: modest gains, limited coverage
+[On screen: Compare word SVM and tuned SVM, then the neural bars.]
+
+SAY:
+On action prediction, development-based sparse tuning raised the supported-class point estimate from about 0.415 to 0.433. The tested neural heads did not outperform this sparse result. However, the test covers only five action categories, so we cannot claim reliable decision prediction across the full thirteen-category schema. So far, our semantic encoder was frozen. Next, we change that by fine-tuning XLM-R itself.
+
+SLIDE 16 — XLM-R: fine-tune the multilingual encoder
+[On screen: Trace tokenization → trainable encoder → risk head.]
+
+SAY:
+XLM-R is a pretrained multilingual transformer. Its attention layers learn contextual relationships between tokens, and we update the encoder weights for our three risk classes. On the four-gigabyte GTX 1650 Ti, we used 256-token head-and-tail inputs, batch size one, gradient accumulation of 32 and Adafactor. Accumulation combines small batches before an update. We requested three epochs; the next slide explains which checkpoint we actually evaluated.
+
+SLIDE 17 — Three epochs completed; epoch two was selected
+[On screen: Point to epoch two, then the decline at epoch three.]
+
+SAY:
+Training completed all three epochs. Epoch two achieved the best development macro-F1, 0.9248. Epoch three fell to 0.9130, so the final model correctly restored checkpoint-928 from epoch two. This selection used development performance, not the test score. The high development number therefore does not tell us the Kazakh test performance. We need the separate comparison on the next slide.
+
+SLIDE 18 — Final matched comparison: XLM-R versus word TF-IDF
+[On screen: Read the Kazakh columns; briefly acknowledge English.]
+
+SAY:
+On Kazakh, XLM-R achieved 0.634 three-class macro-F1 and 0.877 binary macro-F1. The matched word baseline achieved 0.667 and 0.898. English three-class scores were close: about 0.687 for XLM-R and 0.690 for the baseline. We independently recomputed the metrics and reproduced all 600 predictions from the final weights. The transformer did not establish an improvement. The confusion matrix helps explain where it struggles.
+
+SLIDE 19 — Where XLM-R makes mistakes on Kazakh
+[On screen: Point specifically to the SCAM row: 13, 62 and 25.]
+
+SAY:
+Read this matrix by rows: the row is the reference class, and the column is the prediction. Of 100 Kazakh SCAM examples, XLM-R correctly calls 25 SCAM, calls 62 SUSPICIOUS, and calls 13 LEGITIMATE. The 62 remain correct under merged binary reporting, which explains part of the higher binary score. To see behavior beyond aggregate counts, we also replayed authored conversations.
+
+SLIDE 20 — Conversation replay: a late attack becomes visible
+[On screen: Read the final Kazakh request; compare final-turn outputs. Optional: open the HTML replay here.]
+
+SAY:
+Here, a conversation begins with harmless meeting notes and later requests a secret access token while asking that it be concealed. At the final turn, the word baseline still predicts LEGITIMATE, while XLM-R predicts SCAM. Each prefix receives only messages available at that point. This is a useful behavioral difference, but the 27 authored cases are diagnostics, not a new benchmark. The next slide shows why one successful case is insufficient.
+
+SLIDE 21 — Counterexample: benign security content is flagged
+[On screen: Contrast the benign lesson/poster rows with the code-request row.]
+
+SAY:
+Both models also flag benign security lessons and awareness material as SCAM. They detect some dangerous content while also producing false alarms when similar language is quoted or discussed educationally. The expected interpretations are authored and not independently adjudicated. We retained these failures instead of rewriting the cases after seeing predictions. Now I will return to the benchmark and explain how much confidence we can place in the numerical differences.
+
+SLIDE 22 — Uncertainty: point estimates are not proof of a gain
+[On screen: Point out that every interval crosses zero.]
+
+SAY:
+We compared aligned model predictions using 2,000 bootstrap resamples of whole conversation families. Every shown interval for XLM-R minus TF-IDF includes zero. Therefore, this run establishes no improvement; it also does not prove that the systems are equivalent or that transformers generally perform worse. The historical benchmark has influenced our development, so the findings remain exploratory. There are also specific evaluation limitations to investigate.
+
+SLIDE 23 — Why the development-to-test gap needs investigation
+[On screen: Move across selection caveat, context limit and data differences.]
+
+SAY:
+We found 31 development texts that exactly duplicate training text under different family identifiers. None of the 600 test texts exactly duplicates training text, although near-duplicates are not ruled out. Also, 185 of 300 Kazakh test inputs exceed XLM-R’s 256-token limit. The English test drops too, so Kazakh transfer alone cannot explain the gap. These are investigation targets, not proven causes. They lead directly to our next experiments.
+
+SLIDE 24 — Next experiments: connect each change to a hypothesis
+[On screen: Follow priorities one through four; emphasize controlled comparisons.]
+
+SAY:
+First, we should obtain independent Kazakh translation and label review. Second, we should remove cross-identifier duplicates and create a fresh family-safe holdout. Third, we should compare longer inputs or chunk aggregation using matched settings and seeds. Finally, we should broaden action coverage and test benign security material alongside attacks. These experiments address observed weaknesses. Extra epochs alone are not the next justified step, because epoch three already reduced development performance.
+
+SLIDE 25 — What we can defend today
+[On screen: Return to the three cards: evidence, implementation and research direction.]
+
+SAY:
+Today, we completed action and diffusion experiments, investigated feature alternatives, verified XLM-R fine-tuning and demonstrated concrete conversational successes and failures. Silver data helped the lexical baseline, but added model complexity has not yet produced a reliable benchmark gain. Our next stage is better reviewed data, stronger evaluation and targeted context experiments. Thank you. The remaining slides contain detailed results and supporting material for questions.
+
+BACKUP 26 — Risk results: complete Kazakh comparison
+[On screen: Backup only: use for detailed risk-score questions.]
+
+SAY:
+This table contains the first part of the full Kazakh risk comparison. The three-class and binary columns are separate metrics. The constant majority predictor provides context, while the fitted models use their recorded configurations. Please refer to a specific row rather than interpreting these as universally optimal architectures.
+
+BACKUP 27 — Risk results: complete Kazakh comparison
+[On screen: Backup only: continuation of the risk table.]
+
+SAY:
+This continues the risk comparison with the remaining model configurations. The main conclusion is unchanged: richer features improve some point estimates, while the verified XLM-R run does not establish an improvement over the word baseline. English counterparts are available in the complete metrics export.
+
+BACKUP 28 — Action results: complete Kazakh comparison
+[On screen: Backup only: explain supported-five versus full-thirteen averaging.]
+
+SAY:
+For actions, the first score averages the five categories present in the test. The second uses the full thirteen-category schema, assigning zero F1 to absent categories under our reporting convention. These numbers should not be substituted for each other. The missing action categories need additional evaluation data.
+
+BACKUP 29 — Action results: complete Kazakh comparison
+[On screen: Backup only: continuation of the action table.]
+
+SAY:
+This table continues the action results for the remaining heads and features. The selected sparse model has the strongest supported-action point estimate among the shown configurations. Agreement with the source action is not evidence that executing the predicted action would be safe or successful.
+
+BACKUP 30 — Training-seed stability: all three seeds retained
+[On screen: Backup only: distinguish sample standard deviation from confidence intervals.]
+
+SAY:
+We held semantic features and settings fixed and trained with seeds zero, one and 42. Mean Kazakh risk macro-F1 is about 0.562 for MLP and 0.559 for diffusion. All seeds are retained. The standard deviations describe variability across these runs; they are not confidence intervals. Other model families do not have the same seed coverage.
+
+BACKUP 31 — Reproducibility and live-demo checklist
+[On screen: Backup or demonstration: open the replay from the experiment folder.]
+
+SAY:
+The HTML replay contains every prefix of all 27 authored cases. The notebook supports entering a custom conversation. The earlier Windows CPU replay matched all 27 original local prediction objects, and the final XLM-R weights reproduced all 600 benchmark predictions locally. XLM-R predicts risk in this replay; the action output still comes from a separate sparse model.
+
+BACKUP 32 — References and provenance
+[On screen: Backup only: acknowledge methods and data provenance.]
+
+SAY:
+These references identify the source corpus, CARD-inspired diffusion method, LaBSE encoder and XLM-R model. Our implementation is an adaptation rather than a reproduction of CARD’s published benchmark results. Our reported scores come from the local verified experiment artifacts.
+

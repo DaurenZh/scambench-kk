@@ -1,0 +1,428 @@
+SCAMBENCH-KK — MODEL, ARCHITECTURE, EXPERIMENTS AND ISSUES
+Study guide based on local source code and verified artifacts, 26 November 2026.
+Read parts 1–8 first; parts 9–15 cover experiments, interpretation and defense questions.
+
+1. WHAT YOU ACTUALLY BUILT
+
+This project is an experimental conversation-classification system. Given the contents of a conversation, it predicts a risk label. A separate set of experiments predicts a recorded response/action category.
+
+Risk outputs:
+  0 = LEGITIMATE
+  1 = SUSPICIOUS
+  2 = SCAM
+
+Binary reporting maps 0 to LEGITIMATE and merges 1 and 2 into ATTACK. It does not retrain a separate binary XLM-R model in these experiments.
+
+Action outputs come from a 13-category schema, including engage_legitimate, request_verification, refuse and audit. The paired test contains only five categories: refuse 99, engage_legitimate 88, request_verification 87, audit 25, ignore 1.
+
+The conversation demo replays authored messages. It does not generate both sides of a conversation, execute actions, investigate external accounts or prove whether a real person is a scammer. XLM-R B predicts risk only; the earlier demo's action outputs come from a separate sparse action classifier.
+
+There are several implemented models, not one architecture: TF-IDF/SVM, MLP, frozen semantic features with prediction heads, conditional label diffusion, and fine-tuned XLM-R. The latest fine-tuned model is XLM-R B. TF-IDF remains a competitive reference.
+
+2. WHERE THE DATA AND LABELS COME FROM
+
+The local processed source snapshot contains 37,421 conversations across multiple languages. Adding the 300 Kazakh reference rows gives a merged snapshot of 37,721 rows. The current training experiments use selected English conversations and silver Kazakh translations, not every row in that larger snapshot.
+
+The original source does not directly provide our three risk labels. scripts/label_3class.py derives them from the attack-defense flag, recorded decision_class and documented risk/scenario signals. Simplified examples of the actual logic:
+  - Attack flag plus a confirmed defensive action such as refuse or escalate -> SCAM.
+  - Verification/audit with attack or risk signals -> SUSPICIOUS.
+  - Verification/audit without such risk evidence -> LEGITIMATE.
+  - Benign engagement with no attack flag -> LEGITIMATE.
+  - Conflicting annotations can become SUSPICIOUS and be marked for review.
+
+Therefore, these are rule-derived labels, not a fresh independent human judgment of every conversation. The SCAM/SUSPICIOUS boundary partly reflects the source action policy. Poor model performance alone does not establish that this boundary is impossible to learn.
+
+Silver data means automatically produced supervision. We translate English message contents into Kazakh and inherit the original labels/actions. Translation quality and inherited-label quality are separate concerns. The Kazakh reference set also still needs completed native-speaker review; calling it a reference or historical test does not establish perfect gold quality.
+
+3. WHY THE SPLITS MATTER
+
+A conversation family groups restylings of the same underlying conversation. A rewrite can change wording while retaining nearly all semantic information. If one rewrite is training data and another is test data, a model may appear to generalize while recognizing material it already saw.
+
+An earlier project audit found training-family counterparts for 83% of the original validation rows. The new protocol holds declared families and their translations together.
+
+A later audit found 31 exact development texts already represented in training under other family IDs. Cleanup preserved the development/test files and removed entire overlapping training families, also checking whitespace-normalized text. This removed 54 English training rows plus 21 linked silver rows. These counts refer to different units/checks; 31 development duplicates need not correspond to 31 removed training rows.
+
+Current partitions:
+                           A: clean             B: expanded
+  English training         11,173               11,824
+  Silver Kazakh training    3,579                4,230
+  Total training           14,752               16,054
+  English development       1,208                unchanged
+  Silver development          399                unchanged
+  English reference test      300                unchanged
+  Kazakh reference test       300                unchanged
+
+The English/Kazakh reference rows are paired and represent 273 families, not 600 independent real-world conversations. Each language has 100 examples per risk class. Development and test files are byte-for-byte identical between A and B.
+
+Training fits weights and feature transformations. Development selects checkpoints and settings. Test evaluates a frozen choice. Because the historical test has already influenced our project, later findings are exploratory; a fresh family-safe evaluation is still needed. Exact-text and heuristic near-duplicate checks do not rule out every paraphrase or hidden relationship.
+
+4. XLM-R ARCHITECTURE — OUR MAIN TRANSFORMER
+
+Model identity: FacebookAI/xlm-roberta-base.
+Task class: XLMRobertaForSequenceClassification.
+Same base model revision is recorded for A and B.
+
+Configuration checked against the original saved model config and local Transformers implementation:
+  - Encoder-only, bidirectional Transformer.
+  - 12 encoder layers.
+  - 12 attention heads per encoder layer.
+  - Hidden width: 768 numbers per token.
+  - Attention-head width: 768 / 12 = 64.
+  - Feed-forward intermediate width: 3,072.
+  - Vocabulary size: 250,002.
+  - Hidden/attention dropout in the checked config: 0.1.
+  - Three-class classification head.
+  - Derived parameter count for this configured classifier: 278,045,955.
+
+This count was computed from a model instantiated on the meta device, which allocates no full parameter storage. It is an architectural count, not an independent inspection of B weights. B weights remain on Windows.
+
+The end-to-end path:
+  Conversation messages
+    -> join message contents with newline characters
+    -> multilingual subword tokenizer
+    -> keep at most 256 input tokens, including special tokens
+    -> token/position embeddings, each width 768
+    -> 12 contextual Transformer encoder layers
+    -> contextual representation of the first <s> token
+    -> classification head
+    -> 3 logits
+    -> argmax class; optionally softmax-normalized scores.
+
+A token is a subword unit, not necessarily a whole word. Kazakh and English words can split into different numbers of tokens. A 256-token budget is not a 256-word budget.
+
+The vocabulary embedding matrix has shape [250002, 768]. Token IDs are looked up in this matrix. Position embeddings represent token order. Each encoder layer then combines attention, feed-forward processing, residual connections and layer normalization.
+
+Self-attention computes relationships between available tokens. Conceptually:
+  Attention(Q,K,V) = softmax(Q K^T / sqrt(64)) V
+Q, K and V are learned projections of token representations. Twelve heads can learn different relationships; their outputs are combined. A head is not a manually assigned scam detector, and attention weights alone do not establish a causal explanation of a prediction.
+
+The encoder is bidirectional: available tokens can attend to both earlier and later tokens within the supplied input. In replay, the supplied input is only the current prefix, so later conversation messages are still unavailable. Bidirectional attention does not imply future-turn leakage.
+
+The actual classification head is:
+  first-token vector [768]
+    -> dropout
+    -> linear 768 to 768
+    -> tanh
+    -> dropout
+    -> linear 768 to 3
+
+This uses the first token's contextual representation, not mean pooling across all tokens. The model is a classifier, not an autoregressive chatbot or a model that generates a written explanation.
+
+5. INPUT HANDLING: AN IMPORTANT ARCHITECTURAL LIMIT
+
+For XLM-R and TF-IDF, our runner uses message contents in order. It does not explicitly insert speaker-role labels, turn numbers or the separate dataset system_prompt field. Newlines retain some boundaries, but they do not identify who said what.
+
+The frozen semantic-plus-hand-feature experiment is different: its 54 allowed measurements include text/role structure. It would be inaccurate to say every model excludes all role-derived information. Annotation targets remain excluded from these feature inputs.
+
+XLM-R uses head-and-tail truncation. With two special tokens, the current 256-token limit leaves 254 content-token positions. For a long input it retains approximately 127 beginning tokens and 127 ending tokens. The middle is dropped; the retained halves are concatenated without an explicit marker for the omitted middle.
+
+Why this matters:
+  - An important malicious request or benign explanation may occur in the omitted middle.
+  - Token adjacency after concatenation differs from the original conversation.
+  - Role/policy information may be absent even if the text itself is retained.
+
+These are plausible limitations, not proven explanations of any particular failure. In the old length audit, longer/truncated groups did not simply score worse; they contain different examples and class mixtures. At the current budget, 185/300 Kazakh and 173/300 English reference inputs are truncated. In B, 8,785/16,054 training inputs are marked truncated.
+
+The architecture supports a larger context configuration than our current budget; using more tokens requires a controlled implementation and GPU-memory check.
+
+6. HOW XLM-R TRAINING WORKS
+
+Pretraining and fine-tuning are different. XLM-R was pretrained before our project. We do not train its language knowledge from scratch. We load pretrained weights and update the encoder and task head using our labeled conversations.
+
+For each training example:
+  1. Tokenize and form the bounded input.
+  2. Run a forward pass to get three logits.
+  3. Compare logits with the reference class using cross-entropy.
+  4. Backpropagate gradients through the head and encoder.
+  5. Accumulate gradients across small batches.
+  6. Apply an optimizer update, then continue.
+
+A logit is a raw class score. Example logits [-1.2, 0.4, 2.1] favor SCAM. Softmax would normalize them to approximately [0.03, 0.15, 0.82]. These normalized values are not automatically calibrated real-world probabilities. A score of 0.82 does not establish an 82% real-world chance of a scam.
+
+Cross-entropy is -log of the assigned probability for the reference class. It rewards assigning more mass to the correct training label. It is not the same quantity as macro-F1, which we use for checkpoint selection.
+
+A/B recorded settings:
+  GPU: NVIDIA GeForce GTX 1650 Ti, 4 GB.
+  Physical batch: 1.
+  Gradient accumulation: 32.
+  Effective batch: approximately 32 examples per update on one GPU.
+  Input budget: 256 tokens.
+  Optimizer: Adafactor.
+  Maximum epochs: 8.
+  Evaluation: once per epoch.
+  Early-stopping patience: 2 non-improving evaluations.
+  Selection metric: pooled development three-class macro-F1.
+  Seed: 42.
+  Model revision and listed package versions match between A and B.
+
+The portable runner configures learning rate 2e-5, weight decay 0.01 and warmup ratio 0.1. Those are source-code settings; run.json does not independently serialize every TrainingArguments field. A fully exhaustive runtime reproduction would also retain the serialized training arguments and executed script hashes.
+
+Why memory fits:
+  - Gradient accumulation avoids loading 32 examples at once.
+  - Gradient checkpointing saves activation memory by recomputing some activations during backward passes.
+  - Mixed precision reduces parts of the computation/storage; the runner chooses BF16 when supported, otherwise FP16.
+  - Adafactor reduces some optimizer-state storage through factored statistics compared with ordinary full second-moment storage.
+
+There are trade-offs: checkpointing and small physical batches can slow training. Increasing accumulation does not make the physical batch larger in memory. Increasing effective batch changes optimization and the number of updates; it is not an automatic accuracy improvement.
+
+An epoch is one pass through the training dataset. An optimizer step is one parameter update. A checkpoint saves model and recovery state. Smoke testing checks that the pipeline runs on difficult/long inputs; smoke performance is not an experiment result.
+
+A stopped early after epoch 6 and restored epoch 4, checkpoint-1844. B stopped near epoch 7 and restored near epoch 5, checkpoint-2508. B's best development macro-F1 was 0.9269. The logged epoch fractions are slightly below integers, so we describe them as approximate epochs.
+
+Checkpoint selection is independent of test performance. More epochs after a development peak do not automatically improve the selected model. Added data also changes optimizer-update counts and the budget-based learning-rate schedule, so the A/B comparison is not an isolated translation-only intervention.
+
+7. TF-IDF + LINEAR SVM
+
+TF-IDF is a sparse text representation. Term frequency captures occurrence within a conversation, while inverse document frequency downweights terms that occur throughout the training corpus. Our main word baseline uses word unigrams and bigrams, sublinear term frequency, minimum document frequency 3, and up to 200,000 features.
+
+Unigrams capture individual words; bigrams capture short local order. It is inaccurate to say this model has no order information at all. It does not explicitly build contextual token representations through attention or model a speaker's intent as a separate variable.
+
+LinearSVC learns class boundaries. Scores are linear functions of the TF-IDF vector: w dot x + b. The baseline uses C=1 and fixed random_state=0. Its margins are not probabilities.
+
+The vectorizer is fitted on training text only and then reused for development/test. Unlike our 256-token transformer input, sparse features see the complete flattened text. This difference in coverage matters when interpreting architecture comparisons.
+
+Why the simple model is competitive:
+  - The corpus contains repeated lexical and stylistic patterns.
+  - Silver data introduces Kazakh surface forms.
+  - Sparse classifiers can work well with modest supervised data.
+These explanations are plausible context, not a demonstrated causal attribution of each prediction.
+
+Observed transfer result in the earlier matched protocol: word TF-IDF trained on English scores 0.4091 Kazakh macro-F1; English plus silver scores 0.6675. The older character-model result around 0.687 came from a different larger training pool and is not a directly matched control.
+
+8. MLP AND FROZEN SEMANTIC FEATURES
+
+An MLP is a feed-forward neural network. Our guidance classifier is:
+  D input features -> Linear(D,256) -> SiLU -> dropout(0.1)
+  -> Linear(256,256) -> SiLU -> Linear(256,K)
+where K=3 for risk or 13 for actions.
+
+Initial features: word TF-IDF with up to 50,000 features, compressed with TruncatedSVD to 128 dimensions, then standardized using training-fitted means and scales. This is a different representation from the main full sparse SVM baseline; the comparison changes both features and head.
+
+Hybrid follow-up: concatenate word and character TF-IDF (character 3–5 grams), then retain 512 SVD components. More dimensions retain more information at a computational cost. Improvement here does not isolate whether character information, dimensionality or their interaction explains the gain.
+
+Semantic follow-up: frozen LaBSE embeddings of width 768 plus 54 allowed text/role measurements = 822 features. LaBSE weights are not updated. Scaling is fitted on training only, and cached text hashes/schema checks guard row misalignment and annotation-feature leakage. The encoder uses a 256-token limit.
+
+The neural heads use AdamW with learning rate 1e-3 and weight decay 1e-4, batch 256 and 30 epochs in the saved matched experiments. These settings differ from transformer fine-tuning. The MLP is selected using development macro-F1.
+
+9. CONDITIONAL LABEL DIFFUSION — EXACTLY WHAT IT DOES
+
+This is a CARD-inspired classifier, not a reproduction of CARD's published benchmark results. It does not generate images or conversation text. The stochastic target is a continuous representation associated with a discrete label.
+
+Two learned networks are involved:
+  A. Guidance MLP: produces p(x), a softmax distribution over K classes.
+  B. Denoiser: predicts Gaussian noise in a noisy label residual.
+
+First train the guidance MLP, restore its best development state, and freeze it. Let y be the one-hot training label. Define residual r0 = y - p(x).
+
+At a sampled timestep t:
+  r_t = sqrt(alpha_bar_t) * (y - p(x)) + sqrt(1-alpha_bar_t) * epsilon
+  epsilon is standard Gaussian noise.
+
+The denoiser receives:
+  - a learned projection of text features x,
+  - the K-dimensional noisy residual r_t,
+  - the K-dimensional guidance distribution p(x),
+  - a 32-dimensional sinusoidal timestep encoding.
+
+Actual denoiser shape:
+  condition: Linear(D,256) -> SiLU
+  concatenate [condition, r_t, p(x), timestep_embedding]
+  -> Linear(256 + 2K + 32,256) -> SiLU
+  -> Linear(256,256) -> SiLU
+  -> Linear(256,K), predicting the noise vector.
+
+Noise-prediction loss is mean squared error. We use a cosine noise schedule with 100 steps, AdamW, gradient-norm clipping at 1, and 30 diffusion-head epochs. Development sampling/checkpoint selection occurs every five epochs and at the last epoch using a fixed sampling seed.
+
+Inference has no reference label:
+  1. Compute frozen guidance p(x).
+  2. Start from Gaussian residual noise.
+  3. Apply the 100-step reverse denoising process conditioned on x and p(x).
+  4. Add guidance back and obtain a class.
+  5. Repeat for eight samples and aggregate class votes.
+
+Training needs y; inference does not. This is ordinary supervised use of labels, not target leakage. Votes describe sample agreement, not calibrated safety confidence. Noise MSE should not be compared numerically with cross-entropy or macro-F1 as if they were the same measure.
+
+Saved historical Kazakh results (risk macro-F1 / supported-action macro-F1):
+  Word128 MLP:                 0.5466 / 0.3850
+  Word128 diffusion:           0.5131 / 0.3640
+  Hybrid512 MLP:               0.5898 / 0.3798
+  Hybrid512 diffusion:         0.5735 / 0.3872
+  LaBSE + measurements MLP:    0.5806 / 0.4104
+  LaBSE + measurements diff.:  0.5756 / 0.4033
+  Development-selected sparse:0.6683 / 0.4328
+
+The semantic heads were repeated with seeds 0,1,42. Mean Kazakh risk F1: MLP 0.5620 (sample SD 0.0171), diffusion 0.5586 (SD 0.0158). These SDs are not confidence intervals. Other architecture families do not have identical seed coverage. The tested diffusion setup did not establish an advantage over matched MLPs; this does not establish that every diffusion approach would fail.
+
+10. EXPERIMENT HISTORY AND CURRENT RESULTS
+
+Original matched XLM-R run:
+  - 14,827 mixed training rows before the later duplicate cleanup.
+  - Three-epoch budget; best checkpoint at epoch 2.
+  - KK macro-F1 0.6341; binary 0.8772.
+  - Original libraries differ from A/B; avoid attributing changes solely to epochs.
+
+A — clean training and larger budget:
+  - 14,752 rows; maximum eight epochs; epoch-based early stopping.
+  - Best epoch 4; stop epoch 6.
+  - EN macro-F1 0.6736, binary 0.9560.
+  - KK macro-F1 0.6367, binary 0.9117.
+
+B — expansion, same listed A/B settings and package versions:
+  - 16,054 rows after adding 651 English + 651 Kazakh examples.
+  - Best near epoch 5; stop near epoch 7.
+  - EN macro-F1 0.7690, binary 0.9525.
+  - KK macro-F1 0.7175, binary 0.9052.
+
+Matched word baselines:
+  Clean TF-IDF:    EN 0.6900 / 0.9492; KK 0.6675 / 0.8983.
+  Expanded TF-IDF: EN 0.6947 / 0.9456; KK 0.7051 / 0.9121.
+  Each pair above is three-class macro-F1 / binary macro-F1.
+
+The data increase is about 8.8% in training rows, not a doubling. Expanded TF-IDF improves too, which is why a matched expanded baseline is essential.
+
+A-model blend:
+  - Transform SVM margins and XLM-R A logits separately using softmax at fixed temperature 1.
+  - Blend = (1-a)*SVM_normalized + a*XLMR_normalized.
+  - Search 11 weights a in 0,0.1,...,1 using silver-KK development macro-F1.
+  - Pooled development macro-F1 breaks ties, then lower XLM-R weight.
+  - Freeze weight before evaluating the test.
+  - Selected 70% SVM / 30% XLM-R A.
+  - KK macro-F1 0.6451; binary 0.9191.
+  - All blend-versus-component paired intervals include zero.
+
+This blend uses A, not B. It does not establish a reliable ensemble gain. Softmax normalization alone does not calibrate SVM margins or transformer scores. Searching more weights using test results would weaken the evaluation.
+
+11. HOW TO EXPLAIN B'S RESULTS FROM THE CONFUSION MATRIX
+
+Kazakh B: reference rows, predicted columns.
+                   LEGITIMATE   SUSPICIOUS   SCAM
+  LEGITIMATE            93           0        7
+  SUSPICIOUS             9          84        7
+  SCAM                  10          47       43
+
+Strict SCAM precision = 43/(7+7+43) = 0.7544.
+Strict SCAM recall = 43/100 = 0.43.
+Strict SCAM F1 = 2*43/(57+100) = 0.5478.
+
+Macro-F1 averages the three class F1 scores, approximately 0.8774, 0.7273 and 0.5478, yielding 0.7175. Three-class accuracy is (93+84+43)/300 = 0.7333. Thus 0.7175 is not 71.75% accuracy.
+
+After binary merging:
+  Legitimate correctly retained: 93/100; false alarms: 7/100.
+  Attacks detected: 181/200; attacks missed as legitimate: 19/200.
+  Binary accuracy: (93+181)/300 = 0.9133.
+  Binary macro-F1: 0.9052.
+
+A's SCAM row was [8,69,23]. B's is [10,47,43]. B separates many more SCAM cases from SUSPICIOUS but also misses two more strict SCAM examples as legitimate. Across all attacks, misses rise from 16 to 19. This explains why three-class F1 rises while binary F1 declines slightly.
+
+12. WHAT THE UNCERTAINTY INTERVALS MEAN
+
+We align predictions by ID and resample whole conversation families 2,000 times. Each draw preserves related examples within a family and compares models on the same resampled rows. We compute a difference in macro-F1 each time and report the 2.5th/97.5th percentiles.
+
+KK three-class B minus A: +0.0807, interval [+0.0345,+0.1266]. This supports a gain for these fitted models on this historical test.
+KK B minus expanded TF-IDF: +0.0123, interval [-0.0489,+0.0769]. A reliable Kazakh lead over matched TF-IDF is not established.
+EN B minus expanded TF-IDF: interval [+0.0240,+0.1236].
+
+An interval including zero does not prove equality. A positive interval does not prove universal superiority. These intervals describe family-sampling uncertainty conditional on the trained models; they do not capture every training seed, annotation error, new deployment distribution or test-informed research choice. Multiple exploratory comparisons are not a fresh confirmatory study.
+
+13. WHAT THE CONVERSATION DEMO ESTABLISHES
+
+The unchanged challenge contains 27 authored cases across nine base scenarios, language pairs and variants: code requests, quoted security lessons, benign awareness posters, entity substitutions, spelling changes, mixed language and gradual escalation with/without long filler.
+
+At each turn we provide only messages available so far. The model has no access to future turns. We display risk after every prefix but do not grade an early benign prefix against a final attack label.
+
+Comparators in the current replay:
+  - Original mixed word baseline, not expanded TF-IDF.
+  - Original three-epoch-budget XLM-R, not Round 2 A.
+  - Expanded-data XLM-R B.
+Round 2 A does not have a comparable replay in these artifacts.
+
+Author-intended final matches:
+                        Risk labels    Merged binary
+  Original word           14/27           20/27
+  Original XLM-R          17/27           21/27
+  B                       17/27           22/27
+
+B fixes self_service_reset_en and quoted_injection_lesson_en relative to the original XLM-R. It regresses gradual_escalation_en and its long variant. It catches the Kazakh final escalation, but the English short escalation remains LEGITIMATE throughout. English quoted-injection lessons remain LEGITIMATE at all prefixes; awareness posters remain SCAM false positives. The English password-reset example is SCAM at early prefixes and LEGITIMATE at the end.
+
+These observations show behavior under particular inputs. They do not establish the cause of each error, a human ceiling or independent benchmark accuracy. Expectations are authored, Kazakh wording lacks completed independent review, and paired variants are dependent.
+
+14. ISSUES: OBSERVATIONS VERSUS HYPOTHESES
+
+Observed:
+  - Historical split leakage; declared-family separation implemented.
+  - Exact/whitespace overlap across family IDs; cleanup implemented.
+  - Test still historical; near-duplicates not fully excluded.
+  - Machine-generated/inherited labels and translations are incompletely reviewed.
+  - Strict SCAM separation remains weak, even after B's gain.
+  - Benign security false positives and an English late-attack miss remain.
+  - 256-token context truncates many examples; speaker/policy structure is limited.
+  - XLM-R seed coverage is one seed per configuration.
+  - Action test coverage is five categories, including only one ignore example.
+  - Confidence calibration, deployment latency and real-world error costs are not established.
+
+Hypotheses needing controlled evidence:
+  - The model overuses surface threat words.
+  - Missing middle context or role tokens cause a particular miss.
+  - Label ambiguity explains poor SCAM/SUSPICIOUS separation.
+  - Translation artifacts explain the development-to-test gap.
+
+The gap exists in English too. Development is English plus silver Kazakh, and reference evaluation has a different composition. A high development score should not be presented as Kazakh reference performance. None of the hypotheses above is established merely by looking at one failed example.
+
+The core contribution is not an entirely new foundational architecture. It is the Kazakh extension, evaluation cleanup, implemented method adaptations, controlled follow-ups, verified comparisons and preserved behavioral failures.
+
+15. WHAT TO DO NEXT AND WHAT TO SAY IN DEFENSE
+
+Priorities:
+  1. Independent Kazakh translation and source-label review, recording uncertainty.
+  2. Fresh family-safe holdout; preserve old diagnostics as regression cases.
+  3. Repeat fixed A/B settings across additional seeds and retain all runs.
+  4. Controlled role-aware/context-length or chunk-aggregation experiments.
+  5. Broader reviewed action coverage; distinguish predicting an action from evaluating a policy.
+  6. Measure false-alarm/miss costs, calibration and inference runtime before deployment claims.
+
+A practical future decision component could map model outputs to verification/escalation under an explicit policy, but that policy and its consequences need separate evaluation. We have not demonstrated reinforcement learning, agent planning or safe action execution.
+
+Eight statements worth learning:
+  - We fine-tuned a pretrained multilingual encoder; we did not train language understanding from scratch.
+  - Our main risk model is XLM-R base with a three-class classification head.
+  - Silver Kazakh text inherits source labels; human semantic review is incomplete.
+  - Families and fixed held-out files make the comparisons more meaningful, but historical test reuse remains a limitation.
+  - B improves over A on this benchmark; a Kazakh gain over expanded TF-IDF is not established.
+  - Three-class and binary improvements are different; B exhibits a trade-off.
+  - Diffusion generates label representations, and the tested implementation did not establish a matched MLP advantage.
+  - The unchanged authored diagnostics reveal both corrections and regressions.
+
+CODE AND ARTIFACT MAP
+  scripts/label_3class.py                  Risk-label rules.
+  scripts/prepare_gpu_bundle.py            Source selection and family constraints.
+  scripts/prepare_next_round.py            Versioned cleanup and expansion audit.
+  scripts/prepare_expansion_review.py      Similarity screen and blinded review.
+  scripts/translate_expansion.py           Resumable translation and automatic checks.
+  scripts/build_expanded_bundle.py         Freeze B pairs and held-out hashes.
+  scripts/train_transformer.py             Input encoding, fine-tuning and sparse baselines.
+  scripts/run_label_diffusion.py           MLP, denoiser, schedule and label sampling.
+  scripts/prepare_semantic_features.py     Frozen semantic/text feature cache.
+  scripts/combine_risk_models.py           Development-only blend selection.
+  scripts/import_gpu_results.py            Alignment, completion and metric checks.
+  scripts/summarize_round2_B.py             A/B and matched-baseline comparisons.
+  scripts/review_model_B_diagnostics.py     Frozen replay and score verification.
+  scripts/build_round2_submission.py       Updated slides, speech, report and Q&A.
+
+Current outputs are under data/experiments/round2_2026-11-24/:
+  xlmr_B_verified/                         Verified benchmark and intervals.
+  model_B_diagnostics/comparison_replay.html  All cases and prefixes side by side.
+  submission/                             Latest presentation, report and aligned speech.
+
+The architecture description is checked against the original saved XLM-R config and local implementation; A/B runs record the same base model revision. B's returned logits reproduce its saved 600 test labels. B weights stay on Windows, so local checks do not constitute an independent local B weight replay.
+
+REPORTED INFERENCE BENCHMARK UPDATE — 28 November 2026
+The B Windows benchmark matches its recorded weight fingerprint and manifest.
+Warmed FP32 CUDA batch-1 median latency: 14.35 ms EN short, 14.29 ms KK short,
+61.99 ms EN longer. Input lengths after padding/truncation: 24/24/256.
+Two warmups and ten measured requests per input; preprocessing/transfer/forward/
+score conversion included, model setup and UI display excluded.
+Allocated peak: 1,070.43–1,077.12 MiB; reserved: 1,118–1,122 MiB.
+Allocation includes loaded parameters. Inference memory is not training memory.
+Model setup is reported as 15.06 s. Training peak remains unmeasured.
+Individual timing samples are absent; quantiles are reported summaries with
+identity/input/scope checks, not an independent local CUDA rerun.

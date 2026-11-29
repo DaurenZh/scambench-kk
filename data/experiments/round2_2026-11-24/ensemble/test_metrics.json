@@ -1,0 +1,240 @@
+{
+  "test_en": {
+    "tfidf": {
+      "macro_f1": 0.6899656613395667,
+      "macro_f1_supported": 0.6899656613395667,
+      "accuracy": 0.7333333333333333,
+      "per_class": {
+        "LEGITIMATE": {
+          "precision": 0.8771929824561403,
+          "recall": 1.0,
+          "f1-score": 0.9345794392523364,
+          "support": 100.0
+        },
+        "SUSPICIOUS": {
+          "precision": 0.5911949685534591,
+          "recall": 0.94,
+          "f1-score": 0.7258687258687259,
+          "support": 100.0
+        },
+        "SCAM": {
+          "precision": 0.9629629629629629,
+          "recall": 0.26,
+          "f1-score": 0.4094488188976378,
+          "support": 100.0
+        },
+        "accuracy": 0.7333333333333333,
+        "macro avg": {
+          "precision": 0.8104503046575208,
+          "recall": 0.7333333333333334,
+          "f1-score": 0.6899656613395667,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.8104503046575208,
+          "recall": 0.7333333333333333,
+          "f1-score": 0.6899656613395668,
+          "support": 300.0
+        }
+      },
+      "binary_macro_f1": 0.9491550046002615
+    },
+    "xlmr": {
+      "macro_f1": 0.6735930735930736,
+      "macro_f1_supported": 0.6735930735930736,
+      "accuracy": 0.7166666666666667,
+      "per_class": {
+        "LEGITIMATE": {
+          "precision": 0.9,
+          "recall": 0.99,
+          "f1-score": 0.9428571428571428,
+          "support": 100.0
+        },
+        "SUSPICIOUS": {
+          "precision": 0.5609756097560976,
+          "recall": 0.92,
+          "f1-score": 0.696969696969697,
+          "support": 100.0
+        },
+        "SCAM": {
+          "precision": 0.9230769230769231,
+          "recall": 0.24,
+          "f1-score": 0.38095238095238093,
+          "support": 100.0
+        },
+        "accuracy": 0.7166666666666667,
+        "macro avg": {
+          "precision": 0.794684177611007,
+          "recall": 0.7166666666666668,
+          "f1-score": 0.6735930735930736,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.7946841776110068,
+          "recall": 0.7166666666666667,
+          "f1-score": 0.6735930735930735,
+          "support": 300.0
+        }
+      },
+      "binary_macro_f1": 0.956043956043956
+    },
+    "blend": {
+      "macro_f1": 0.667668865367899,
+      "macro_f1_supported": 0.667668865367899,
+      "accuracy": 0.7166666666666667,
+      "per_class": {
+        "LEGITIMATE": {
+          "precision": 0.8928571428571429,
+          "recall": 1.0,
+          "f1-score": 0.9433962264150944,
+          "support": 100.0
+        },
+        "SUSPICIOUS": {
+          "precision": 0.5636363636363636,
+          "recall": 0.93,
+          "f1-score": 0.7018867924528301,
+          "support": 100.0
+        },
+        "SCAM": {
+          "precision": 0.9565217391304348,
+          "recall": 0.22,
+          "f1-score": 0.35772357723577236,
+          "support": 100.0
+        },
+        "accuracy": 0.7166666666666667,
+        "macro avg": {
+          "precision": 0.8043384152079804,
+          "recall": 0.7166666666666668,
+          "f1-score": 0.667668865367899,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.8043384152079806,
+          "recall": 0.7166666666666667,
+          "f1-score": 0.667668865367899,
+          "support": 300.0
+        }
+      },
+      "binary_macro_f1": 0.9562341956817739
+    }
+  },
+  "test_kk": {
+    "tfidf": {
+      "macro_f1": 0.6674999694299806,
+      "macro_f1_supported": 0.6674999694299806,
+      "accuracy": 0.6966666666666667,
+      "per_class": {
+        "LEGITIMATE": {
+          "precision": 0.8157894736842105,
+          "recall": 0.93,
+          "f1-score": 0.8691588785046729,
+          "support": 100.0
+        },
+        "SUSPICIOUS": {
+          "precision": 0.5902777777777778,
+          "recall": 0.85,
+          "f1-score": 0.6967213114754098,
+          "support": 100.0
+        },
+        "SCAM": {
+          "precision": 0.7380952380952381,
+          "recall": 0.31,
+          "f1-score": 0.43661971830985913,
+          "support": 100.0
+        },
+        "accuracy": 0.6966666666666667,
+        "macro avg": {
+          "precision": 0.7147208298524088,
+          "recall": 0.6966666666666667,
+          "f1-score": 0.6674999694299806,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.7147208298524089,
+          "recall": 0.6966666666666667,
+          "f1-score": 0.6674999694299806,
+          "support": 300.0
+        }
+      },
+      "binary_macro_f1": 0.898310009200523
+    },
+    "xlmr": {
+      "macro_f1": 0.636739087884126,
+      "macro_f1_supported": 0.636739087884126,
+      "accuracy": 0.6766666666666666,
+      "per_class": {
+        "LEGITIMATE": {
+          "precision": 0.8518518518518519,
+          "recall": 0.92,
+          "f1-score": 0.8846153846153846,
+          "support": 100.0
+        },
+        "SUSPICIOUS": {
+          "precision": 0.5432098765432098,
+          "recall": 0.88,
+          "f1-score": 0.6717557251908397,
+          "support": 100.0
+        },
+        "SCAM": {
+          "precision": 0.7666666666666667,
+          "recall": 0.23,
+          "f1-score": 0.35384615384615387,
+          "support": 100.0
+        },
+        "accuracy": 0.6766666666666666,
+        "macro avg": {
+          "precision": 0.7205761316872428,
+          "recall": 0.6766666666666667,
+          "f1-score": 0.636739087884126,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.7205761316872429,
+          "recall": 0.6766666666666666,
+          "f1-score": 0.636739087884126,
+          "support": 300.0
+        }
+      },
+      "binary_macro_f1": 0.9116954474097332
+    },
+    "blend": {
+      "macro_f1": 0.645141317016317,
+      "macro_f1_supported": 0.645141317016317,
+      "accuracy": 0.6866666666666666,
+      "per_class": {
+        "LEGITIMATE": {
+          "precision": 0.8611111111111112,
+          "recall": 0.93,
+          "f1-score": 0.8942307692307693,
+          "support": 100.0
+        },
+        "SUSPICIOUS": {
+          "precision": 0.5487804878048781,
+          "recall": 0.9,
+          "f1-score": 0.6818181818181818,
+          "support": 100.0
+        },
+        "SCAM": {
+          "precision": 0.8214285714285714,
+          "recall": 0.23,
+          "f1-score": 0.359375,
+          "support": 100.0
+        },
+        "accuracy": 0.6866666666666666,
+        "macro avg": {
+          "precision": 0.7437733901148537,
+          "recall": 0.6866666666666666,
+          "f1-score": 0.645141317016317,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.7437733901148535,
+          "recall": 0.6866666666666666,
+          "f1-score": 0.6451413170163169,
+          "support": 300.0
+        }
+      },
+      "binary_macro_f1": 0.9190541601255887
+    }
+  }
+}

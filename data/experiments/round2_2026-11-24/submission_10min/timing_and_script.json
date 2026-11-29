@@ -1,0 +1,200 @@
+[
+  {
+    "slide": 1,
+    "title": "ScamBench-KK: risk classification in Kazakh",
+    "seconds": 60,
+    "start_seconds": 0,
+    "end_seconds": 60,
+    "section": "Problem/task",
+    "appendix": false,
+    "cue": "Follow input → prediction → intended use.",
+    "speech": "Good afternoon. We study conversation-risk classification in Kazakh. Our intended users are researchers and students evaluating cross-lingual detection, rather than an autonomous enforcement system. The input is conversation text, and the output is LEGITIMATE, SUSPICIOUS or SCAM. We also studied source-action prediction and label diffusion. Our main comparison asks whether additional English and translated Kazakh examples improve a fine-tuned multilingual model against a strong lexical baseline. I will show the data, architecture, training evidence, errors and a live prediction."
+  },
+  {
+    "slide": 2,
+    "title": "Dataset: sources, labels and fixed held-out files",
+    "seconds": 40,
+    "start_seconds": 60,
+    "end_seconds": 100,
+    "section": "Data/preprocessing",
+    "appendix": false,
+    "cue": "Point to A/B counts and the unchanged reference pairs.",
+    "speech": "The source is the processed ScamBench dataset. Our risk labels are derived from source attack flags and prescribed actions, so independent label review matters. Model A uses 14,752 clean training examples. B adds 651 English and Kazakh pairs, reaching 16,054. Development and the paired reference test stay unchanged. Each test language has 100 examples per class. Silver means machine-translated text with inherited labels; automatic checks do not establish semantic correctness."
+  },
+  {
+    "slide": 3,
+    "title": "Preprocessing, tokenization and leakage controls",
+    "seconds": 50,
+    "start_seconds": 100,
+    "end_seconds": 150,
+    "section": "Data/preprocessing",
+    "appendix": false,
+    "cue": "Trace contents → IDs/mask → bounded input; mention families and residual near-duplicate risk.",
+    "speech": "We join message contents with newlines. We do not explicitly add speaker-role tags or perform stemming or stop-word removal. XLM-R uses subword token IDs, a sequence limit of 256 and attention masks. For long inputs it retains the beginning and end and drops the middle. We pad to a multiple of eight when needed; attention masks distinguish real tokens from padding. Families stay within one partition, and overlapping training families were removed after exact and whitespace-normalized text checks. Near-duplicate screening remains heuristic."
+  },
+  {
+    "slide": 4,
+    "title": "XLM-R base: trainable encoder and classification head",
+    "seconds": 65,
+    "start_seconds": 150,
+    "end_seconds": 215,
+    "section": "Architecture",
+    "appendix": false,
+    "cue": "Trace the diagram, name the layers, then the output activation and loss.",
+    "speech": "We fine-tune pretrained XLM-R base rather than training a language model from scratch. Subword embeddings enter twelve encoder layers, each with twelve self-attention heads and a feed-forward block. Token representations have width 768; the feed-forward intermediate width is 3,072. The first contextual token goes through dropout, a 768-to-768 linear layer, tanh, dropout and a three-class output layer. Cross-entropy trains the encoder and head. The configured classifier has about 278 million parameters. Softmax-normalized outputs are not automatically calibrated probabilities."
+  },
+  {
+    "slide": 5,
+    "title": "Why compare TF-IDF, neural heads and label diffusion?",
+    "seconds": 55,
+    "start_seconds": 215,
+    "end_seconds": 270,
+    "section": "Architecture",
+    "appendix": false,
+    "cue": "Use the matched MLP/diffusion rows; detailed mechanics are in backup material.",
+    "speech": "Word TF-IDF and a linear SVM form our inexpensive baseline and see the whole flattened text. Historical MLP experiments use compressed word features, richer word-and-character features, or frozen LaBSE embeddings. For diffusion, we freeze an MLP guidance model, add noise to the one-hot label residual and train a denoiser to predict that noise. Inference starts from random noise, runs 100 reverse steps and aggregates eight label samples. This generates label representations, not text. The tested diffusion heads did not establish an advantage over matched MLPs."
+  },
+  {
+    "slide": 6,
+    "title": "Training configuration and memory limits",
+    "seconds": 55,
+    "start_seconds": 270,
+    "end_seconds": 325,
+    "section": "Training",
+    "appendix": false,
+    "cue": "Distinguish training time, warmed inference latency and the unmeasured training peak.",
+    "speech": "Both round-two runs use Adafactor, batch one and accumulation 32. The runner uses learning rate two times ten to the minus five, ten-percent warmup, linear scheduling, weight decay and dropout. Checkpointing and mixed precision reduce training memory. We allow eight epochs with patience two, selecting pooled-development macro-F1. Training took about five hours five minutes. Warmed GPU inference takes about fourteen milliseconds for short inputs and sixty-two for the longer case. Training peak GPU memory was not recorded."
+  },
+  {
+    "slide": 7,
+    "title": "Training and validation loss: measured evidence",
+    "seconds": 35,
+    "start_seconds": 325,
+    "end_seconds": 360,
+    "section": "Training",
+    "appendix": false,
+    "cue": "Point to the legend, selected update and separate restored evaluation.",
+    "speech": "The blue curve summarizes logged training loss; the orange points evaluate the full development set after each epoch. They use different sample distributions, so their values are not a direct causal comparison. The restored checkpoint evaluation is shown separately and is not an eighth epoch. We use the metric curve next to explain the selected checkpoint rather than assuming the last epoch is best."
+  },
+  {
+    "slide": 8,
+    "title": "Checkpoint selection: best near epoch five",
+    "seconds": 30,
+    "start_seconds": 360,
+    "end_seconds": 390,
+    "section": "Training",
+    "appendix": false,
+    "cue": "Point to epoch five; distinguish development performance from the test results.",
+    "speech": "Checkpoint-2508 near epoch five reaches the best development macro-F1, 0.9269. Two later epoch evaluations fail to improve it, so training stops near epoch seven and restores that checkpoint. This is consistent with our early-stopping rule. The final reference-test scores are evaluated separately."
+  },
+  {
+    "slide": 9,
+    "title": "Held-out comparison: a meaningful matched baseline",
+    "seconds": 50,
+    "start_seconds": 390,
+    "end_seconds": 440,
+    "section": "Evaluation",
+    "appendix": false,
+    "cue": "Read accuracy, macro P/R/F1 and sample count; explain the two different binary/three-class tasks.",
+    "speech": "B achieves macro-F1 0.7175 and accuracy 0.7333 on Kazakh. Expanded-data TF-IDF achieves macro-F1 0.7051. B also improves over A’s 0.6367, but the lead over matched TF-IDF remains uncertain. We report macro precision and recall so the aggregate is traceable. Binary reporting merges SUSPICIOUS and SCAM after three-class prediction. B’s binary macro-F1 is 0.9052, slightly below A’s 0.9117. Higher strict-class performance therefore does not mean every detection measure improved."
+  },
+  {
+    "slide": 10,
+    "title": "Error analysis: strict SCAM recall is still only 43%",
+    "seconds": 40,
+    "start_seconds": 440,
+    "end_seconds": 480,
+    "section": "Evaluation",
+    "appendix": false,
+    "cue": "Read the SCAM row, then show one correction and one miss.",
+    "speech": "B predicts 43 of 100 reference SCAM cases as SCAM, 47 as suspicious and ten as legitimate. It misses 19 merged attacks and falsely flags seven legitimate conversations. The frozen conversation replay adds qualitative evidence: the English quoted lesson is corrected, but benign posters remain SCAM, and the English gradual attack is missed. The Kazakh gradual attack is flagged at its final turn. These authored cases are diagnostics, not a new accuracy benchmark."
+  },
+  {
+    "slide": 11,
+    "title": "What the evidence supports — and what it does not",
+    "seconds": 30,
+    "start_seconds": 480,
+    "end_seconds": 510,
+    "section": "Evaluation",
+    "appendix": false,
+    "cue": "State the fair comparison and historical-test limitation explicitly.",
+    "speech": "Paired-family resampling supports B’s gain over A, with an interval from plus 0.035 to plus 0.127. Against expanded TF-IDF, the Kazakh interval includes zero. Families are separated, but the historical reference test has informed development, so these are exploratory findings. Fresh reviewed evaluation and seed replication remain necessary. We do not claim deployment reliability or a universal transformer advantage."
+  },
+  {
+    "slide": 12,
+    "title": "Live demo: instructor-provided input → visible model output",
+    "seconds": 65,
+    "start_seconds": 510,
+    "end_seconds": 575,
+    "section": "Live demo/conclusion",
+    "appendix": false,
+    "cue": "Switch to 14_live_defense.ipynb. Edit MESSAGES, run only prediction. Reserve roughly 40 seconds for input/output.",
+    "speech": "I will enter a new conversation now. The notebook shows its token preview, input IDs and attention mask, original and retained length, any truncation, the predicted class and uncalibrated scores. It also reports inference timing. If the prediction is wrong, I will explain it as a failure case rather than alter the model. The CPU fallback is explicitly identified as TF-IDF."
+  },
+  {
+    "slide": 13,
+    "title": "Conclusion: reproducible progress with explicit limits",
+    "seconds": 25,
+    "start_seconds": 575,
+    "end_seconds": 600,
+    "section": "Live demo/conclusion",
+    "appendix": false,
+    "cue": "Finish at 10:00; use the following slides only for technical questions.",
+    "speech": "We implemented the full pipeline and compared lexical, neural, semantic and diffusion approaches. Expansion improved XLM-R relative to A, while matched TF-IDF remains competitive. The model still has false alarms and attack misses. Our next priorities are independent review, fresh family-safe confirmation and controlled replication. Thank you."
+  },
+  {
+    "slide": 14,
+    "title": "Class-wise precision, recall and F1",
+    "seconds": 0,
+    "start_seconds": 600,
+    "end_seconds": 600,
+    "section": "",
+    "appendix": true,
+    "cue": "Explain precision versus recall and the weak class.",
+    "speech": "SCAM is the weakest strict class. Macro-F1 gives it equal weight rather than hiding it behind the stronger legitimate category."
+  },
+  {
+    "slide": 15,
+    "title": "Binary ranking: ROC-AUC and average precision",
+    "seconds": 0,
+    "start_seconds": 600,
+    "end_seconds": 600,
+    "section": "",
+    "appendix": true,
+    "cue": "Distinguish a ranking curve from a fixed operating decision.",
+    "speech": "The ranking score sums normalized SUSPICIOUS and SCAM scores. Average precision is the stepwise AP implementation, not trapezoidal PR area. These ranking metrics do not replace our merged-argmax binary decisions or establish calibration."
+  },
+  {
+    "slide": 16,
+    "title": "Efficiency: measured values and honest gaps",
+    "seconds": 0,
+    "start_seconds": 600,
+    "end_seconds": 600,
+    "section": "",
+    "appendix": true,
+    "cue": "Read model/device, warmup, dtype and memory scope before the numbers.",
+    "speech": "The Windows benchmark matches B’s weight fingerprint and uses FP32 on the GTX 1650 Ti. Short inputs are padded to 24 tokens and take about fourteen milliseconds; the longer input retains 256 tokens and takes about sixty-two. Each case has two warmups and ten measured requests. Allocation includes the loaded model; reserved memory is different. Setup and display are excluded. Raw timing samples were not supplied, so the quantiles are reported summaries. Training peak memory remains unmeasured."
+  },
+  {
+    "slide": 17,
+    "title": "Reproducibility and model loading",
+    "seconds": 0,
+    "start_seconds": 600,
+    "end_seconds": 600,
+    "section": "",
+    "appendix": true,
+    "cue": "Open the named code/config/evidence file if asked.",
+    "speech": "The returned B logits reproduce all 600 saved labels. B weights remain on Windows; local checks validate metadata and predictions rather than replaying those weights. Dependency files separate CPU and CUDA setups. The live notebook exports installed version records and measured inference efficiency."
+  },
+  {
+    "slide": 18,
+    "title": "Historical experiments and full technical backup",
+    "seconds": 0,
+    "start_seconds": 600,
+    "end_seconds": 600,
+    "section": "",
+    "appendix": true,
+    "cue": "Use detailed presentation or study guide for extended questions.",
+    "speech": "The detailed 28-slide presentation, study guide and report are included separately. They cover diffusion architecture, semantic-feature seeds, the A-model blend and the complete frozen-case replay. The source card declares CC BY-SA 4.0; model and dataset dependencies have separate upstream notices."
+  }
+]

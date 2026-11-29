@@ -1,0 +1,50 @@
+{
+  "test_en/three_class": {
+    "families": 273,
+    "rows": 300,
+    "rounds": 2000,
+    "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+    "contrast": "XLM-R minus original mixed word TF-IDF",
+    "ci95": [
+      -0.06967024146416953,
+      0.036868359143510894
+    ],
+    "interval_includes_zero": true
+  },
+  "test_en/binary": {
+    "families": 273,
+    "rows": 300,
+    "rounds": 2000,
+    "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+    "contrast": "XLM-R minus original mixed word TF-IDF",
+    "ci95": [
+      -0.014605688064116787,
+      0.031056233310247122
+    ],
+    "interval_includes_zero": true
+  },
+  "test_kk/three_class": {
+    "families": 273,
+    "rows": 300,
+    "rounds": 2000,
+    "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+    "contrast": "XLM-R minus original mixed word TF-IDF",
+    "ci95": [
+      -0.09515501050135752,
+      0.028963529831882027
+    ],
+    "interval_includes_zero": true
+  },
+  "test_kk/binary": {
+    "families": 273,
+    "rows": 300,
+    "rounds": 2000,
+    "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+    "contrast": "XLM-R minus original mixed word TF-IDF",
+    "ci95": [
+      -0.032016046386629304,
+      0.056818705616730726
+    ],
+    "interval_includes_zero": true
+  }
+}

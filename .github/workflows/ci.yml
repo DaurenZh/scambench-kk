@@ -1,13 +1,7 @@
 name: translations
 
-# The 300 translations and the validator are the part of this repo that a person
-# made and a machine can check. Everything else -- the corpus, the features, the
-# experiments -- is regenerated from scripts and gitignored, so there is nothing
-# to guard there. This runs on every push because a broken translation is silent:
-# a dropped verification code looks exactly like ordinary text.
-#
-# Deliberately dependency-free. validate_translation.py imports only the standard
-# library, so the whole job is a Python version and a checkout.
+# Translation integrity checks use only the standard library. A separate CPU job
+# covers live inference, split guards, score handling and result verification.
 
 on:
   push:
@@ -65,3 +59,21 @@ jobs:
                   sys.exit(f"waiver {w['value']!r} needs a real reason")
           print(f"{len(waivers)} waivers, each with a recorded reason")
           PY
+
+  cpu-inference-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU inference dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Live input, preprocessing, partition and result guards
+        working-directory: scripts
+        run: >-
+          python -m unittest
+          test_live_risk_demo.py test_gpu_bundle.py test_next_round.py
+          test_import_gpu_results.py test_gpu_launcher.py test_risk_blend.py
+          test_import_live_measurements.py

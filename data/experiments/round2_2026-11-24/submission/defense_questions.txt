@@ -1,0 +1,31 @@
+UPDATED DEFENSE QUESTIONS — 26 November 2026
+
+1. What is the strongest new result?
+XLM-R B improves Kazakh three-class macro-F1 from A's 0.6367 to 0.7175. The paired-family 95% interval for the difference is [+0.0345,+0.1266]. This supports a gain for these single-seed runs on the historical test.
+
+2. Does B beat TF-IDF?
+Expanded-data TF-IDF scores 0.7051. B is higher in point estimate, but the Kazakh interval includes zero, so a reliable lead is not established. The English three-class interval is positive.
+
+3. Is the expanded data human-validated?
+No. It passed automatic similarity, text, entity and translation checks. Native-speaker semantic review and independent label review are pending. We retained 651 new English/Kazakh pairs after filtering.
+
+4. Why did binary performance decline?
+B separates more SCAM cases from SUSPICIOUS, but merged attacks missed as legitimate rise from 16 to 19 of 200. Report the trade-off instead of substituting the higher three-class score for binary performance.
+
+5. Did the conversation demo improve overall?
+B matches 17 author-intended final risk labels, unchanged from the original XLM-R replay. Binary matches rise from 21 to 22. It fixes two benign English cases and regresses on two English escalation cases. These dependent authored diagnostics are not benchmark accuracy estimates.
+
+6. Which XLM-R is the demo comparator?
+The original three-epoch-budget model, not Round 2 A. A does not have a comparable frozen replay here. Benchmark A/B comparisons are separate.
+
+7. What was verified?
+Manifest/row/label alignment, metric recomputation, checkpoint/log consistency, frozen case identity, per-prefix logits and reproduction of all 600 saved B labels from returned scores. B weights remain on Windows; no local B weight replay was performed.
+
+8. Why stop at epoch seven?
+The best checkpoint was near epoch five. Two subsequent epoch evaluations did not improve development macro-F1, triggering early stopping and restoration of checkpoint-2508.
+
+9. What did diffusion do?
+It predicted noise in a label residual conditioned on text and a frozen MLP, then sampled labels through reverse denoising. This is a CARD-inspired classifier. The tested heads did not establish a matched MLP advantage.
+
+10. What should happen next?
+Independent review, fresh family-safe confirmation, fixed-seed replication and controlled context experiments. Preserve the old diagnostic cases and report false alarms, misses and runtime alongside F1.

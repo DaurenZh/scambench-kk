@@ -1,0 +1,219 @@
+{
+  "status": "Real exported logits verified against all saved test predictions; selection fixed on development only.",
+  "scores_sha256": "6e41c39adee1bfbe58b82259e6191583a14d1c2690dc8d798b1c9279c940a309",
+  "weight": 0.30000000000000004,
+  "model_weights_sha256": "0bb666c61523287d2f7244d54e4cf9a69d51708176035afeb6650684165c6c7d",
+  "metrics": [
+    {
+      "language": "test_en",
+      "model": "tfidf",
+      "macro_f1": 0.6899656613395667,
+      "binary_macro_f1": 0.9491550046002615,
+      "accuracy": 0.7333333333333333,
+      "scam_recall": 0.26,
+      "legitimate_recall": 1.0
+    },
+    {
+      "language": "test_en",
+      "model": "xlmr",
+      "macro_f1": 0.6735930735930736,
+      "binary_macro_f1": 0.956043956043956,
+      "accuracy": 0.7166666666666667,
+      "scam_recall": 0.24,
+      "legitimate_recall": 0.99
+    },
+    {
+      "language": "test_en",
+      "model": "blend",
+      "macro_f1": 0.667668865367899,
+      "binary_macro_f1": 0.9562341956817739,
+      "accuracy": 0.7166666666666667,
+      "scam_recall": 0.22,
+      "legitimate_recall": 1.0
+    },
+    {
+      "language": "test_kk",
+      "model": "tfidf",
+      "macro_f1": 0.6674999694299806,
+      "binary_macro_f1": 0.898310009200523,
+      "accuracy": 0.6966666666666667,
+      "scam_recall": 0.31,
+      "legitimate_recall": 0.93
+    },
+    {
+      "language": "test_kk",
+      "model": "xlmr",
+      "macro_f1": 0.636739087884126,
+      "binary_macro_f1": 0.9116954474097332,
+      "accuracy": 0.6766666666666666,
+      "scam_recall": 0.23,
+      "legitimate_recall": 0.92
+    },
+    {
+      "language": "test_kk",
+      "model": "blend",
+      "macro_f1": 0.645141317016317,
+      "binary_macro_f1": 0.9190541601255887,
+      "accuracy": 0.6866666666666666,
+      "scam_recall": 0.23,
+      "legitimate_recall": 0.93
+    }
+  ],
+  "intervals": {
+    "test_en/tfidf/three_class": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Blend minus tfidf",
+      "ci95": [
+        -0.06875506457053494,
+        0.02684226208954405
+      ],
+      "interval_includes_zero": true
+    },
+    "test_en/tfidf/binary": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Blend minus tfidf",
+      "ci95": [
+        -0.011164796754676567,
+        0.0302083514448367
+      ],
+      "interval_includes_zero": true
+    },
+    "test_en/xlmr/three_class": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Blend minus xlmr",
+      "ci95": [
+        -0.041748547943197274,
+        0.02663262112711308
+      ],
+      "interval_includes_zero": true
+    },
+    "test_en/xlmr/binary": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Blend minus xlmr",
+      "ci95": [
+        -0.010201414092431055,
+        0.01102822133920827
+      ],
+      "interval_includes_zero": true
+    },
+    "test_kk/tfidf/three_class": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Blend minus tfidf",
+      "ci95": [
+        -0.08101015264124636,
+        0.032454468921676305
+      ],
+      "interval_includes_zero": true
+    },
+    "test_kk/tfidf/binary": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Blend minus tfidf",
+      "ci95": [
+        -0.019044138034618262,
+        0.061226659903550675
+      ],
+      "interval_includes_zero": true
+    },
+    "test_kk/xlmr/three_class": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Blend minus xlmr",
+      "ci95": [
+        -0.014862516685903243,
+        0.03340763236055362
+      ],
+      "interval_includes_zero": true
+    },
+    "test_kk/xlmr/binary": {
+      "families": 273,
+      "rows": 300,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "Blend minus xlmr",
+      "ci95": [
+        -0.004367634536769452,
+        0.02241838199431469
+      ],
+      "interval_includes_zero": true
+    }
+  },
+  "blend_confusion_matrices": {
+    "test_en": [
+      [
+        100,
+        0,
+        0
+      ],
+      [
+        6,
+        93,
+        1
+      ],
+      [
+        6,
+        72,
+        22
+      ]
+    ],
+    "test_kk": [
+      [
+        93,
+        5,
+        2
+      ],
+      [
+        7,
+        90,
+        3
+      ],
+      [
+        8,
+        69,
+        23
+      ]
+    ]
+  },
+  "changes": {
+    "test_en/tfidf": {
+      "fixes": 7,
+      "regressions": 12
+    },
+    "test_en/xlmr": {
+      "fixes": 5,
+      "regressions": 5
+    },
+    "test_kk/tfidf": {
+      "fixes": 21,
+      "regressions": 24
+    },
+    "test_kk/xlmr": {
+      "fixes": 6,
+      "regressions": 3
+    }
+  },
+  "limitations": [
+    "Single seed; reused historical benchmark.",
+    "Softmax-normalized SVM margins and transformer logits are not calibrated probabilities.",
+    "Selected for silver-KK three-class development macro-F1; binary scores are secondary reporting, not another weight-selection objective."
+  ]
+}

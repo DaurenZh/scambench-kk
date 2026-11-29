@@ -1,0 +1,16 @@
+{
+  "09_round2_training.ipynb": "7e33c6dfb9f6c33a804dec1895b704358ff3652956f63ef6a7653bcbbcb95591",
+  "START_HERE.txt": "1e9f4e14b5843532aff974346464df8db002f3afa1ffe53329048a86c656ebf4",
+  "cleaning_audit.json": "c582384f7a9c125dd76ce524367195ea8018e5870839542287ea978e8b1a8fb7",
+  "dev_en.jsonl": "a861146d5110f1b23ba048d58d606dacb5c74f710f186ee4f63257c09554d1fd",
+  "dev_silver.jsonl": "c804a1d3c319c01c66613d6ca15077013ecc929b0c405a644edd5a885e99cab4",
+  "expansion_audit.json": "45136e266329549006e59d01962d79964863d0f0607dd2ecc358f0bdcf5b7558",
+  "expansion_candidates_en.jsonl": "7a756e4bac7cd16c899af40325b0ec396a54990c7fcb9da51d66c4603bfd6f14",
+  "gpu_launcher.py": "bf71a4ce04c5b5d1719dc373d1646640bf8b89cf070a6bd0b567a0e38656fb84",
+  "manifest.json": "5e24d942e6d47970d5cb4e8e29a35dc2dcac899fa426a833081ed7e1ffbcd51f",
+  "test_en.jsonl": "9f7f2c702c1167f01338dcf446143e4e70d038dc0908165dfdc6ab23b6d53cdb",
+  "test_kk.jsonl": "50c89365aa44bbb01f5127ee8b8aac99fec833857da5945acbfeb514b64b7429",
+  "train_en.jsonl": "4a051a794f3849ef4a67996be8da1e475a8f61c4813e05222f0c883f4143af04",
+  "train_silver.jsonl": "68ec6ead0bb37746f9c7ed570a2732e2d2dce5b34f775d1973ba8ca6b1365f6c",
+  "train_transformer.py": "dbeef3695afec6bb3b75692d86e979ef91bef385f418d9bce26735d606e430af"
+}

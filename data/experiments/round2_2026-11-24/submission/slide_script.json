@@ -1,0 +1,198 @@
+[
+  {
+    "slide": 1,
+    "title": "Kazakh risk detection: what changed with more data",
+    "speech": "Good afternoon. Our project studies risk detection and source-action prediction in Kazakh conversations. The latest result is that data expansion improved XLM-R’s Kazakh three-class macro-F1 from 0.637 to 0.717. Its strict SCAM recall also rose from 23 to 43 percent. However, binary detection and conversation reliability do not improve uniformly. I will explain the experiments and the evidence behind those conclusions.",
+    "cue": "Point to the three headline cards.",
+    "appendix": false
+  },
+  {
+    "slide": 2,
+    "title": "From the earlier foundation to the current result",
+    "speech": "The earlier stage created the Kazakh extension, silver translations and family-based splits. We then implemented action prediction, MLP and conditional diffusion, and completed the original XLM-R run. Round two cleaned duplicate overlap, tested a larger training budget in A, and added new English and Kazakh pairs in B. We now compare frozen conversation behavior as well as benchmark scores.",
+    "cue": "Follow the timeline from left to right.",
+    "appendix": false
+  },
+  {
+    "slide": 3,
+    "title": "One conversation, two supervised targets",
+    "speech": "Risk prediction assigns LEGITIMATE, SUSPICIOUS or SCAM. Binary reporting merges the last two classes as ATTACK. Action prediction assigns a source category such as engage, verify, refuse or audit. It predicts the recorded decision; it does not execute it or learn through interactive rewards. Our latest A and B transformer runs evaluate risk only.",
+    "cue": "Trace the input and the two output categories.",
+    "appendix": false
+  },
+  {
+    "slide": 4,
+    "title": "Silver data: machine translation with inherited labels",
+    "speech": "Silver data is machine-translated Kazakh text carrying the original English risk and action labels. It gives the model additional Kazakh exposure, but inherited labels and translation errors can affect quality. Earlier, mixed training raised the word baseline’s Kazakh macro-F1 from 0.409 to 0.667. The new expansion adds 651 further English and Kazakh pairs after automatic checks.",
+    "cue": "Follow English text through translation to the silver training examples.",
+    "appendix": false
+  },
+  {
+    "slide": 5,
+    "title": "Comparison protocol: fixed development and test files",
+    "speech": "We removed training families whose full text overlapped development or test after whitespace normalization. The original clean training set has 14,752 rows. B adds 651 paired sources and translations, reaching 16,054 rows. Development and the 300 English/Kazakh test pairs remain byte-for-byte unchanged. This supports paired comparisons, but the historical test has already influenced project development.",
+    "cue": "Read the A and B training counts, then the fixed held-out counts.",
+    "appendix": false
+  },
+  {
+    "slide": 6,
+    "title": "Metrics: three-class and binary scores answer different questions",
+    "speech": "Macro-F1 combines precision and recall separately for each class, then weights those class scores equally. Strict risk classification separates all three labels. Binary reporting only separates legitimate conversations from the merged attack category. For actions, only five of thirteen categories appear in this test. We therefore state the label set and averaging convention whenever we present a result.",
+    "cue": "Compare the three metric cards.",
+    "appendix": false
+  },
+  {
+    "slide": 7,
+    "title": "Model families: what each representation learns",
+    "speech": "TF-IDF counts weighted words and phrases, and a linear SVM learns class boundaries. The MLP learns nonlinear relationships from compressed features. Frozen LaBSE provides multilingual semantic embeddings without updating its encoder. XLM-R updates a contextual transformer encoder and its risk head. We compare MLP and diffusion with matched features to avoid attributing every gain to architecture.",
+    "cue": "Read from representation to prediction head.",
+    "appendix": false
+  },
+  {
+    "slide": 8,
+    "title": "Diffusion training: remove noise from a label residual",
+    "speech": "First we train an MLP guidance classifier and freeze it. We represent the reference class as a one-hot vector, subtract the guidance distribution and add Gaussian noise. A denoiser receives that noisy residual, text features, guidance and a timestep. It learns to predict the added noise. This is a label-generation adaptation inspired by CARD.",
+    "cue": "Trace residual → corruption → noise predictor.",
+    "appendix": false
+  },
+  {
+    "slide": 9,
+    "title": "Diffusion inference and the observed result",
+    "speech": "Inference starts from random noise without a reference label. We use 100 reverse steps and eight samples conditioned on the same text and guidance. The votes are not established as calibrated confidence. Initially, diffusion scored 0.513 risk macro-F1 against the matched MLP’s 0.547. Richer lexical features improved both point estimates, but did not establish a reliable diffusion-head advantage.",
+    "cue": "Follow the three stages, then compare the MLP and diffusion scores.",
+    "appendix": false
+  },
+  {
+    "slide": 10,
+    "title": "A and B: the same memory-conscious training recipe",
+    "speech": "Both round-two runs use XLM-R base, 256-token head-and-tail inputs, physical batch one, accumulation 32 and Adafactor. They permit up to eight epochs and stop after two non-improving epoch evaluations. A selects about epoch four; B selects about epoch five. More data changes the number of optimizer updates and the budget-based schedule, so we do not isolate translation alone as the cause.",
+    "cue": "Compare A and B budgets, selection and packages.",
+    "appendix": false
+  },
+  {
+    "slide": 11,
+    "title": "Expansion quality funnel: 953 candidates → 651 pairs",
+    "speech": "We audited 953 unused English families. Automatic similarity and text checks retained 771. Translation processed or reused 5,379 distinct messages, preserving protected literals and chunking long text. Translation checks retained 654 conversations, and duplicate filtering removed another three. We added the remaining 651 English/Kazakh pairs. Semantic and label review remain pending.",
+    "cue": "Follow the funnel and state what each filter can and cannot establish.",
+    "appendix": false
+  },
+  {
+    "slide": 12,
+    "title": "B training: best development score near epoch five",
+    "speech": "B reaches its best development macro-F1, 0.9269, near epoch five. The next two epoch evaluations do not improve it, so early stopping ends the run near epoch seven and restores checkpoint-2508. The final repeated evaluation uses the selected weights; it is not another training epoch. Now we can inspect the held-out comparisons.",
+    "cue": "Point to epoch five and the two subsequent evaluations.",
+    "appendix": false
+  },
+  {
+    "slide": 13,
+    "title": "Three-class results: expansion helps both model families",
+    "speech": "On Kazakh, XLM-R rises from 0.637 in A to 0.717 in B. Expanded word TF-IDF also improves, from 0.667 to 0.705. On English, B reaches 0.769. The gain over A is supported by paired family resampling. B’s Kazakh lead over the matched expanded TF-IDF baseline is smaller and its interval includes zero. We should distinguish those two comparisons.",
+    "cue": "Compare A/B first, then clean/expanded TF-IDF.",
+    "appendix": false
+  },
+  {
+    "slide": 14,
+    "title": "Stronger class separation, weaker binary point estimate",
+    "speech": "B improves three-class separation but its binary macro-F1 declines slightly from 0.912 in A to 0.905. Expanded TF-IDF reaches 0.912. Binary attacks missed as legitimate increase from 16 in A to 19 in B, while legitimate false alarms fall from eight to seven. This is why we retain multiple metrics instead of declaring one model best for every use.",
+    "cue": "Read the three-class and binary columns separately.",
+    "appendix": false
+  },
+  {
+    "slide": 15,
+    "title": "What changed in the Kazakh SCAM row?",
+    "speech": "A predicts 23 of the 100 SCAM cases as SCAM, 69 as SUSPICIOUS and eight as LEGITIMATE. B predicts 43 as SCAM, 47 as SUSPICIOUS and ten as LEGITIMATE. The strict recognition gain is substantial, while two additional SCAM examples become legitimate predictions. These counts make the benefit and the remaining failure visible.",
+    "cue": "Compare SCAM gains and LEGITIMATE misses in the two rows.",
+    "appendix": false
+  },
+  {
+    "slide": 16,
+    "title": "Uncertainty: which improvements are supported?",
+    "speech": "The Kazakh three-class interval for B minus A is approximately plus 0.035 to plus 0.127, supporting an improvement for these runs on this historical test. Against expanded TF-IDF, the interval runs from minus 0.049 to plus 0.077. The English three-class comparison against expanded TF-IDF is positive. These remain single-seed exploratory findings rather than universal architecture rankings.",
+    "cue": "Check whether each interval crosses zero.",
+    "appendix": false
+  },
+  {
+    "slide": 17,
+    "title": "The A-model blend: a completed negative/mixed follow-up",
+    "speech": "We also combined the clean TF-IDF model with XLM-R A. Development selected 70 percent TF-IDF and 30 percent XLM-R. The blend reached 0.645 three-class and 0.919 binary macro-F1 on Kazakh. The binary point estimate is higher, but all paired comparison intervals include zero. This blend uses A, not B, and is not evidence for a reliable ensemble improvement.",
+    "cue": "Keep the A-blend label distinct from the current B model.",
+    "appendix": false
+  },
+  {
+    "slide": 18,
+    "title": "Behavioral validation: replay the exact same 27 cases",
+    "speech": "We replayed the unchanged 27 authored conversations using model B, predicting after every available prefix. Case hashes match, all four exported score partitions align, and the exported scores reproduce all 600 saved B benchmark labels. The earlier replay is the original three-epoch-budget XLM-R, not round-two A. The authored expectations are not independently validated labels.",
+    "cue": "Distinguish benchmark consistency checks from the authored conversation cases.",
+    "appendix": false
+  },
+  {
+    "slide": 19,
+    "title": "B fixes some cases and regresses on others",
+    "speech": "B corrects the English self-service reset and quoted-injection lesson. It also regresses on the English gradual-escalation example and its long variant. Benign awareness posters remain false positives. The final risk match count is unchanged at 17 of 27, although which cases match has changed. All examples are retained, including failures.",
+    "cue": "Show one corrected benign case and one regressed attack.",
+    "appendix": false
+  },
+  {
+    "slide": 20,
+    "title": "Late escalation: Kazakh succeeds, English fails",
+    "speech": "For the gradual Kazakh escalation, B stays legitimate through benign context and flags the final malicious request as SCAM. The English version remains LEGITIMATE at every turn, including the final request. This language contrast deserves investigation. It does not prove a single internal cause, and we should not rewrite the frozen case to manufacture a success.",
+    "cue": "Point to the fifth-turn difference; open the comparison HTML for full messages.",
+    "appendix": false
+  },
+  {
+    "slide": 21,
+    "title": "Diagnostic counts: unchanged strict matches, one binary gain",
+    "speech": "B matches 17 authored final risk labels, the same number as the original XLM-R replay. Its binary count rises from 21 to 22. The original word model matches 14 risk labels and 20 binary labels. These language pairs and variants are dependent, and no independent adjudication has established their expectations. The useful finding is the specific behavior change, not a new benchmark score.",
+    "cue": "Read the counts as diagnostics and refer back to the concrete cases.",
+    "appendix": false
+  },
+  {
+    "slide": 22,
+    "title": "Remaining limitations: data, context and evaluation scope",
+    "speech": "Risk labels inherit source policy decisions, and native-speaker translation review remains incomplete. The historical benchmark has influenced development. The transformer sees 256 head-and-tail tokens, truncating 185 Kazakh test inputs, but truncation has not been proven to cause the errors. Most architecture results use one seed. Action evaluation covers only five categories. These limits remain despite the improved benchmark.",
+    "cue": "Connect each limitation to a measurable future check.",
+    "appendix": false
+  },
+  {
+    "slide": 23,
+    "title": "Next work: freeze findings, review data, confirm generalization",
+    "speech": "We should now preserve B and the sparse baselines, complete blinded review, and evaluate fixed choices on fresh reviewed conversations. A replication seed would help distinguish a stable gain from run variability. Context-length experiments should keep other settings fixed. We should report benign false alarms, attack misses and inference cost. Additional test-guided tweaks would weaken the evidence rather than confirm it.",
+    "cue": "Follow the order: review → fresh evaluation → controlled replication.",
+    "appendix": false
+  },
+  {
+    "slide": 24,
+    "title": "What we can defend now",
+    "speech": "Our latest evidence supports three conclusions. Expansion improved XLM-R’s three-class results compared with A, and the matched sparse baseline improved too. XLM-R B does not establish a Kazakh advantage over expanded TF-IDF, and binary scores involve a trade-off. Finally, frozen conversation replay reveals both fixes and regressions despite the benchmark gain. This gives us a reproducible result and a clear plan for independent confirmation. Thank you.",
+    "cue": "Close with these three findings; keep the following slides for questions.",
+    "appendix": false
+  },
+  {
+    "slide": 25,
+    "title": "Historical CPU comparisons: risk and action",
+    "speech": "These are the earlier matched CPU comparisons. Richer features improve some point estimates, but diffusion does not establish an advantage over its matched MLP. Action scores average five supported categories, not thirteen. The semantic heads also have a three-seed stability check in the archived full report.",
+    "cue": "Use when asked how the diffusion and action experiments performed.",
+    "appendix": true
+  },
+  {
+    "slide": 26,
+    "title": "B confusion matrix: complete Kazakh test",
+    "speech": "The full matrix shows both kinds of error. B has seven false alarms among legitimate conversations and nineteen merged attacks predicted legitimate. Many strict SCAM errors become SUSPICIOUS. The output labels inherit the source taxonomy, whose independent quality review remains pending.",
+    "cue": "Read rows as references, columns as predictions.",
+    "appendix": true
+  },
+  {
+    "slide": 27,
+    "title": "Reproducibility: what was checked",
+    "speech": "We verified source manifests, fixed held-out files, class mappings and recomputed metrics. The returned B logits reproduce all 600 saved labels, and replay logits agree with their displayed risks. We did not load B weights locally. The early-stopping and checkpoint metadata are internally consistent. This separates output verification from annotation validation.",
+    "cue": "Use the artifact paths for reproducibility questions.",
+    "appendix": true
+  },
+  {
+    "slide": 28,
+    "title": "Sources and method provenance",
+    "speech": "The dataset is the local processed ScamBench snapshot. Conditional diffusion is a CARD-inspired adaptation, not a reproduction of the paper’s benchmark scores. LaBSE is the frozen semantic encoder, and XLM-R base is the fine-tuned encoder. These sources establish method provenance; all project outcomes are computed from the saved local predictions.",
+    "cue": "Acknowledge methods without borrowing their benchmark claims.",
+    "appendix": true
+  }
+]

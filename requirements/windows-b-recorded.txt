@@ -1,0 +1,10 @@
+# Core package versions recorded by experiment B; not a complete environment lock.
+# Existing Windows users should KEEP their working environment, not reinstall it.
+# Install torch separately from requirements/torch-cu121.txt on a new CUDA machine.
+transformers==4.46.3
+accelerate==1.1.1
+scikit-learn==1.9.1
+
+# Additional direct versions reported by the B inference benchmark.
+numpy==1.26.4
+scipy==1.17.1

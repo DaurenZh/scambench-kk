@@ -1,0 +1,87 @@
+CURRENT DATASET / MODEL CARD — 27 November 2026
+
+SOURCE AND USAGE
+Source: shaw/scambench-training, https://huggingface.co/datasets/shaw/scambench-training .
+The upstream card declares CC BY-SA 4.0 (checked 27 November 2026).
+The local processed source snapshot has 37,421 rows; the Kazakh reference extension
+adds 300 rows. Preserve source attribution and applicable license notices.
+Model base: FacebookAI/xlm-roberta-base. Pretrained weights are an external dependency;
+checkpoint, tokenizer/config and run records are required for local inference.
+The model base and data are separate dependencies with their own upstream notices.
+
+INTENDED USE
+Course/research analysis of cross-lingual conversation risk and source-action labels.
+Intended users: researchers/students comparing methods, examining errors and studying
+Kazakh transfer. The demo provides a label and scores for inspection, not an action.
+
+INPUT / TARGET
+Current TF-IDF/XLM-R inputs join message contents with newlines. Role tags and
+separate system_prompt metadata are not explicitly inserted; existing system-message
+content inside messages remains part of the flattened text.
+Risk classes: 0 LEGITIMATE, 1 SUSPICIOUS, 2 SCAM, derived by scripts/label_3class.py.
+Binary reporting merges labels 1 and 2 after three-class argmax.
+Actions: thirteen output categories in separate historical experiments; five supported
+by the reference slice. Action annotations are targets, never feature columns.
+
+PARTITIONS
+B: 11,824 English + 4,230 silver training rows = 16,054.
+Training risk counts: LEGITIMATE 6,434; SUSPICIOUS 4,685; SCAM 4,935.
+Development: 1,208 English + 399 silver Kazakh.
+Reference: 300 English + 300 paired Kazakh; each language 100 per risk label, 273 families.
+A/B held files are byte-identical. Declared families do not cross partitions.
+Exact/whitespace-normalized full-text overlap was removed from training by family.
+A word-feature cosine >=.95 heuristic quarantined near-match expansion candidates;
+it does not rule out all paraphrases. Historical test reuse is disclosed.
+
+SILVER AND EXPANSION
+Machine-translated text inherits English risk/action labels. Source label ambiguity
+and translation mistakes are distinct risks. Source screening retained 771 of 953
+candidate families; translation checks retained 654, then three duplicate translations
+were removed. B adds 651 paired families, or 1,302 training rows.
+Independent native-speaker semantic review and source-label review are pending.
+Protected-literal and placeholder checks do not establish full semantic equivalence.
+
+ARCHITECTURE / TRAINING
+XLM-R base, twelve layers, twelve attention heads/layer, hidden width 768, intermediate
+width 3,072, three-class first-token classification head; configured count 278,045,955.
+Head: dropout -> linear 768/768 -> tanh -> dropout -> linear 768/3.
+Cross-entropy; full encoder/head fine-tuning; 256-token head/tail input.
+A/B: physical batch 1, accumulation 32, Adafactor, max 8 epochs, seed 42,
+epoch evaluation, early-stopping patience 2; best pooled-development macro-F1.
+B selected checkpoint-2508 near epoch 5, stopped near epoch 7.
+Code settings: LR 2e-5, warmup .1, weight decay .01. Runtime provenance in run/logs;
+full executed scripts/serialized arguments are needed for exhaustive reconstruction.
+
+EVALUATION
+B KK: accuracy .7333, macro-F1 .7175, merged binary macro-F1 .9052.
+Expanded word baseline KK: macro-F1 .7051, binary .9121.
+B versus A KK three-class interval [+0.0345,+0.1266]; versus expanded TF-IDF
+[-0.0489,+0.0769]. Single seed, historical exploratory evaluation.
+Per-class precision/recall/F1 and score-ranking ROC/AP are in defense_evidence/.
+Scores are uncalibrated. Main binary labels are merged three-class predictions;
+ROC/AP use aggregate attack score and no new threshold is selected on the test.
+
+ETHICS / LIMITATIONS
+False alarms can interrupt benign security education; false negatives can miss
+malicious requests. Labels reflect source policy and may lack context for an action.
+The benchmark is synthetic/source-derived and not a population reliability estimate.
+The classifier does not verify identities, investigate real incidents, execute
+requests or decide consequences automatically. Actual deployment requires separately
+reviewed policy, calibration, error costs and representative evaluation.
+The live demo runs locally; its benchmark export does not include arbitrary
+instructor-input text. Do not infer safe action execution from source-action agreement.
+
+HUMAN AND BEHAVIORAL EVIDENCE
+27 frozen authored cases: B matches 17 final risk expectations, 22 merged-binary.
+Those counts are dependent diagnostics, not independently reviewed benchmark accuracy.
+Original replay comparator is the original XLM-R, not round-two A.
+B fixes benign English examples and regresses on English late escalation; false
+positives on awareness posters remain. Prefixes are not graded against future labels.
+
+INFERENCE EFFICIENCY UPDATE — 28 November 2026
+Reported B fingerprint matches the frozen model used for reference diagnostics.
+GTX 1650 Ti, FP32, batch 1: warmed medians 14.35 ms EN short, 14.29 ms KK short,
+61.99 ms EN longer. Token lengths 24/24/256; two warmups and ten measurements/case.
+Peak inference allocation 1,070.43–1,077.12 MiB, includes the loaded model.
+Reported model setup is 15.06 s and excluded. Training peak memory is unmeasured.
+This small benchmark is not a production-load latency or calibration guarantee.

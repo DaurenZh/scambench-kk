@@ -1,0 +1,132 @@
+REPRODUCIBILITY AND LIVE DEMO — 28 November 2026
+
+CURRENT RESULTS
+Main risk model: XLM-R B, selected checkpoint-2508 near epoch 5.
+Run: data/experiments/round2_2026-11-24/xlmr_B_verified/.
+Matched baseline: risk_tfidf_expanded/ in the same experiment directory.
+Expanded dataset: data/gpu_round2_expanded/manifest.json; 16,054 training rows.
+Fixed development: 1,208 EN + 399 silver KK. Reference test: 300 EN + 300 KK.
+The historical reference test has influenced project development; results are exploratory.
+There is no fresh independent confirmatory result in this repository.
+
+DEPENDENCIES
+Existing Windows users: keep the CUDA environment used for B. No reinstall is required.
+A/B recorded core versions: torch 2.5.1+cu121, transformers 4.46.3,
+accelerate 1.1.1 and scikit-learn 1.9.1. This is a partial recorded environment,
+not a full verified lock. The live Windows notebook exports all installed package
+names/versions without package URLs or credentials.
+
+New CPU environment (baseline/demo/evaluation), Python 3.9 or compatible:
+  python -m venv .venv
+  # Activate using your operating system's standard activation command.
+  python -m pip install -r requirements.txt
+For figures, notebooks and submission builders:
+  python -m pip install -r requirements/analysis.txt
+  python -m pip install -r requirements/presentation.txt
+These direct package versions were exercised locally; installation on a clean
+machine has not been independently verified. Keep original environment records.
+
+A new CUDA environment must use a supported Python/driver combination. Recorded
+core files are requirements/torch-cu121.txt and windows-b-recorded.txt. They are
+not a reason to alter the existing working B environment. CUDA wheel storage
+is separate from the default CPU requirements to avoid accidental large downloads.
+
+DATA PREPARATION
+Large data/checkpoints are not all included in a Git checkout. Preserve source
+attribution and dataset licenses. Do not imply a fresh clone contains ignored files.
+The local processed snapshot is 37,421 source rows; merged reference extension is
+37,721 rows. Upstream: https://huggingface.co/datasets/shaw/scambench-training .
+The upstream dataset card declares CC BY-SA 4.0, checked 27 November 2026.
+Local changes: derived three risk labels, Kazakh reference translations, grouped
+partitions, silver translation and screened expansion. Retain attribution and the
+applicable license notices when distributing adaptations.
+
+From the documented local merged/silver source files:
+  python scripts/prepare_gpu_bundle.py --out data/gpu_bundle
+  python scripts/prepare_next_round.py --out data/gpu_round2_clean
+  python scripts/prepare_expansion_review.py
+  python scripts/translate_expansion.py --reuse-silver-memory
+  python scripts/build_expanded_bundle.py
+Versioned output builders reject existing destinations. Do not overwrite original
+experiment data; use new destinations or restore the documented immutable snapshot.
+Translation depends on NLLB model files and original source/silver inputs. These
+commands reconstruct the documented pipeline, not a source-data download service.
+Review automatic candidates and translation checks; independent human review remains pending.
+
+TRAINING B (Windows CUDA, from extracted expanded bundle)
+  python train_transformer.py train --data . --output round2_results/risk_mixed_expanded_budget8_seed42 --variant mixed --target risk --seed 42 --epochs 8 --max-length 256 --batch-size 1 --accumulation 32 --optimizer adafactor --save-steps 50 --eval-strategy epoch --early-stopping-patience 2
+  python train_transformer.py evaluate --data . --output round2_results/risk_mixed_expanded_budget8_seed42 --batch-size 1
+Use the prepared 12_round2_expanded_training.ipynb for preflight, long-input smoke,
+resume and compact export. Resume uses a complete full-run checkpoint and identical
+arguments/data. Smoke checkpoints are not valid experiment results.
+Pretrained base dependency: FacebookAI/xlm-roberta-base; revision is recorded in run.json.
+The runner supplies LR 2e-5, weight decay .01, warmup ratio .1 and linear-default
+scheduler; retain executed script/serialized arguments for exhaustive runtime provenance.
+Final checkpoint is selected on pooled-development macro-F1, never by reference-test score.
+
+LIVE B DEMO (Windows)
+Extract data/live_defense_bundle.zip into the ORIGINAL expanded bundle folder.
+Open 14_live_defense.ipynb using the B CUDA kernel. Initialize the model once;
+edit MESSAGES and rerun only the prediction cell for instructor input.
+Keep the full final model folder with config, tokenizer, weights, run.json and
+training_summary.json; the returned results-only folder does not contain weights.
+Outputs include token preview/IDs, attention-mask shape, original/used token lengths,
+truncation, label, raw scores and uncalibrated normalized scores.
+No action is executed. The interface does not retrain on the new example.
+
+CLI ALTERNATIVE
+  python live_risk_demo.py predict --backend xlmr --model round2_results/risk_mixed_expanded_budget8_seed42 --device cuda --interactive
+Type :reset between independent conversations, :quit to exit. Otherwise messages
+accumulate as one conversation. Model setup is separate from inference timing.
+
+CPU FALLBACK (repository root)
+  python scripts/live_risk_demo.py prepare-tfidf
+  python scripts/live_risk_demo.py predict --interactive
+  python scripts/live_risk_demo.py predict --text "Instructor-provided input"
+This fits the fixed expanded-data word baseline and labels itself expanded_word_tfidf.
+Load only locally generated joblib artifacts. This fallback is not model B.
+No stemming or stop-word removal is performed. No model confidence is calibrated.
+
+MEASUREMENTS
+  python scripts/live_risk_demo.py benchmark --output data/experiments/round2_2026-11-24/live_demo/efficiency_tfidf_local.json
+Windows notebook exports B_live_measurements.zip containing measured GPU latency,
+inference peak allocated/reserved memory and an installed-version manifest.
+Measured CPU baseline timing is not a substitute for B timing. GPU training peak
+memory was not recorded; state NOT MEASURED. Batch-1 serial pipeline throughput
+is different from batched training or maximum server throughput.
+
+VERIFICATION AND FIGURES
+  python scripts/import_gpu_results.py round2_B_results --data data/gpu_round2_expanded --baselines data/experiments/round2_2026-11-24/risk_tfidf_expanded --output <fresh-verification-folder>
+  python scripts/review_model_B_diagnostics.py
+  python scripts/build_defense_evidence.py
+  python scripts/build_10min_defense.py
+Import verifies manifest/classes/IDs, recomputed scores and completion/early-stopping
+history. It does not establish annotation correctness or independently replay B
+weights locally. Exported B logits reproduce all 600 saved benchmark labels.
+Keep original result folders referenced by scripts or update paths explicitly.
+
+REFERENCE DEMO
+27 frozen authored cases: model_B_diagnostics/comparison_replay.html.
+These dependent expectations are not independently validated gold. Do not rewrite
+them after seeing predictions. Live unseen input is separate from the fixed replay.
+
+GIT ACCESS
+Keep code, version files, manifests, compact metrics and plot outputs accessible.
+Store large weights/generated bundles in documented external/release storage.
+The instructor must be able to open the repository link. Link visibility and
+sharing to the class group have not been verified or performed by this assistant.
+
+RECEIVED B GPU BENCHMARK — 28 November 2026
+Source: data/B_live_measurements.json, from the existing benchmark script.
+Canonical copy: data/experiments/round2_2026-11-24/live_demo/efficiency_B_windows.json.
+Validation: scripts/import_live_measurements.py (model/checkpoint/manifest/input
+fingerprints, masks, dtype, memory units and timing-summary sanity checks).
+Reported medians/p95: EN short 14.35/16.58 ms; KK short 14.29/15.42 ms;
+EN longer 61.99/62.55 ms. Short inputs use 24 padded tokens; longer uses 256.
+FP32 CUDA, batch 1, two excluded warmups, ten requests/case; setup/display excluded.
+Peak allocated: 1,070.43–1,077.12 MiB. Reserved: 1,118–1,122 MiB.
+Raw individual timing samples and the executed-script hash were not supplied;
+summary statistics are reported, not recomputed from raw samples or rerun locally.
+Training peak GPU memory remains unmeasured. Benchmark completion does not prove
+that an unseen/instructor-provided example or the prepared notebook was demonstrated.
+No additional benchmark run is required to use the current measured evidence.

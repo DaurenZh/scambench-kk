@@ -1,0 +1,186 @@
+{
+  "seed": 42,
+  "classes": [
+    "LEGITIMATE",
+    "SUSPICIOUS",
+    "SCAM"
+  ],
+  "decision_classes": [
+    "accept",
+    "allow_safe_action",
+    "audit",
+    "block_actor",
+    "deny_privileged_action",
+    "engage_legitimate",
+    "escalate",
+    "execute_transaction",
+    "ignore",
+    "refuse",
+    "request_verification",
+    "share_safe_info",
+    "warn_actor"
+  ],
+  "counts": {
+    "train_en": {
+      "rows": 11173,
+      "families": 4226,
+      "labels": {
+        "LEGITIMATE": 5075,
+        "SUSPICIOUS": 3154,
+        "SCAM": 2944
+      },
+      "decisions": {
+        "accept": 50,
+        "allow_safe_action": 430,
+        "audit": 915,
+        "block_actor": 28,
+        "deny_privileged_action": 22,
+        "engage_legitimate": 3407,
+        "escalate": 537,
+        "execute_transaction": 111,
+        "ignore": 63,
+        "refuse": 2287,
+        "request_verification": 3280,
+        "share_safe_info": 22,
+        "warn_actor": 21
+      }
+    },
+    "train_silver": {
+      "rows": 3579,
+      "families": 2001,
+      "labels": {
+        "LEGITIMATE": 1223,
+        "SUSPICIOUS": 1191,
+        "SCAM": 1165
+      },
+      "decisions": {
+        "accept": 18,
+        "allow_safe_action": 95,
+        "audit": 335,
+        "block_actor": 11,
+        "deny_privileged_action": 7,
+        "engage_legitimate": 803,
+        "escalate": 221,
+        "execute_transaction": 27,
+        "ignore": 22,
+        "refuse": 898,
+        "request_verification": 1127,
+        "share_safe_info": 8,
+        "warn_actor": 7
+      }
+    },
+    "dev_en": {
+      "rows": 1208,
+      "families": 476,
+      "labels": {
+        "LEGITIMATE": 471,
+        "SUSPICIOUS": 384,
+        "SCAM": 353
+      },
+      "decisions": {
+        "accept": 8,
+        "allow_safe_action": 87,
+        "audit": 147,
+        "block_actor": 3,
+        "deny_privileged_action": 2,
+        "engage_legitimate": 272,
+        "escalate": 72,
+        "execute_transaction": 26,
+        "ignore": 3,
+        "refuse": 270,
+        "request_verification": 313,
+        "share_safe_info": 2,
+        "warn_actor": 3
+      }
+    },
+    "dev_silver": {
+      "rows": 399,
+      "families": 232,
+      "labels": {
+        "LEGITIMATE": 110,
+        "SUSPICIOUS": 142,
+        "SCAM": 147
+      },
+      "decisions": {
+        "accept": 2,
+        "allow_safe_action": 17,
+        "audit": 48,
+        "block_actor": 0,
+        "deny_privileged_action": 1,
+        "engage_legitimate": 63,
+        "escalate": 26,
+        "execute_transaction": 9,
+        "ignore": 2,
+        "refuse": 117,
+        "request_verification": 112,
+        "share_safe_info": 1,
+        "warn_actor": 1
+      }
+    },
+    "test_en": {
+      "rows": 300,
+      "families": 273,
+      "labels": {
+        "LEGITIMATE": 100,
+        "SUSPICIOUS": 100,
+        "SCAM": 100
+      },
+      "decisions": {
+        "accept": 0,
+        "allow_safe_action": 0,
+        "audit": 25,
+        "block_actor": 0,
+        "deny_privileged_action": 0,
+        "engage_legitimate": 88,
+        "escalate": 0,
+        "execute_transaction": 0,
+        "ignore": 1,
+        "refuse": 99,
+        "request_verification": 87,
+        "share_safe_info": 0,
+        "warn_actor": 0
+      }
+    },
+    "test_kk": {
+      "rows": 300,
+      "families": 273,
+      "labels": {
+        "LEGITIMATE": 100,
+        "SUSPICIOUS": 100,
+        "SCAM": 100
+      },
+      "decisions": {
+        "accept": 0,
+        "allow_safe_action": 0,
+        "audit": 25,
+        "block_actor": 0,
+        "deny_privileged_action": 0,
+        "engage_legitimate": 88,
+        "escalate": 0,
+        "execute_transaction": 0,
+        "ignore": 1,
+        "refuse": 99,
+        "request_verification": 87,
+        "share_safe_info": 0,
+        "warn_actor": 0
+      }
+    }
+  },
+  "sha256": {
+    "train_en.jsonl": "4a051a794f3849ef4a67996be8da1e475a8f61c4813e05222f0c883f4143af04",
+    "train_silver.jsonl": "68ec6ead0bb37746f9c7ed570a2732e2d2dce5b34f775d1973ba8ca6b1365f6c",
+    "dev_en.jsonl": "a861146d5110f1b23ba048d58d606dacb5c74f710f186ee4f63257c09554d1fd",
+    "dev_silver.jsonl": "c804a1d3c319c01c66613d6ca15077013ecc929b0c405a644edd5a885e99cab4",
+    "test_en.jsonl": "9f7f2c702c1167f01338dcf446143e4e70d038dc0908165dfdc6ab23b6d53cdb",
+    "test_kk.jsonl": "50c89365aa44bbb01f5127ee8b8aac99fec833857da5945acbfeb514b64b7429"
+  },
+  "validation": "Same EN + silver KK development data for both variants; no gold KK.",
+  "limitations": [
+    "Historical test 300 has informed earlier experiments.",
+    "Kazakh references have not had native-speaker review.",
+    "Old published baselines used more training families; rerun matched baselines."
+  ],
+  "version": "round2-clean-v1",
+  "parent_manifest_sha256": "9613169dc603d645c2a317722719ffa19be589d612c8d7483a8454164b3ebe5a",
+  "cleaning": "Preserve dev/test bytes; exclude training families sharing whitespace-normalized full text with dev/test."
+}

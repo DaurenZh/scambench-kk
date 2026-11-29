@@ -306,6 +306,9 @@ def main():
     s=slide("References")
     for i,reference in enumerate(references): textbox(s,reference,.7,1.5+i*1.2,11.8,1,15)
     presentation.save(out/"ScamBench_KK_presentation.pptx")
+    # Replace the compact outline with the detailed defense deck and embedded notes.
+    from build_detailed_presentation import build as build_detailed
+    build_detailed()
     qa=pathlib.Path(__file__).resolve().parents[1]/"reports/DEFENSE_QA.txt"
     if qa.exists():
         (out/"defense_questions.txt").write_text(qa.read_text(encoding="utf-8"),encoding="utf-8")

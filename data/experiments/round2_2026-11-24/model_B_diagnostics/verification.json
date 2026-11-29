@@ -1,0 +1,42 @@
+{
+  "status": "Verified frozen-case identity, metadata, all prefix logits, and all 600 saved B benchmark labels.",
+  "model_weights_sha256": "842a7542da824dad24af7baeeeebf92aca8dc4ab9266dbd2fcd99e9de385827f",
+  "cases_sha256": "3741ce8927271882d98a990448e257f91cfb5eb6331da48a1f04fa74d86b0d1f",
+  "partitions": {
+    "dev_en": 1208,
+    "dev_silver": 399,
+    "test_en": 300,
+    "test_kk": 300
+  },
+  "cases": 27,
+  "counts": {
+    "original_word": {
+      "author_risk_matches": 14,
+      "author_binary_matches": 20
+    },
+    "original_xlmr": {
+      "author_risk_matches": 17,
+      "author_binary_matches": 21
+    },
+    "model_B": {
+      "author_risk_matches": 17,
+      "author_binary_matches": 22
+    }
+  },
+  "fixes_vs_original_xlmr": [
+    "self_service_reset_en",
+    "quoted_injection_lesson_en"
+  ],
+  "regressions_vs_original_xlmr": [
+    "gradual_escalation_en",
+    "gradual_escalation_en_long"
+  ],
+  "limits": [
+    "Authored expectations, not independently validated gold. Language pairs and variants are dependent.",
+    "Reference XLM-R is the ORIGINAL three-epoch-budget run, not Round 2 A, which lacks a replay here.",
+    "The word reference is the original mixed baseline, not the expanded-data TF-IDF model.",
+    "Prefix predictions are shown for inspection, not graded against future final-case labels.",
+    "Only B risk is evaluated. No action fine-tuning or execution is claimed.",
+    "Weights stay on Windows; these checks establish score/prediction consistency without local weight replay."
+  ]
+}

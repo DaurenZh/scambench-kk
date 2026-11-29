@@ -1,5 +1,0 @@
-1. Extract these three files into the ORIGINAL clean bundle folder on Windows (alongside manifest.json and train_transformer.py).
-2. Open 11_export_model_scores.ipynb in VS Code using the Round-2 CUDA kernel.
-3. Check RUN points to the full final saved model.
-4. Run all cells. No training or installation is needed.
-5. Return round2_xlmr_scores.json. Do not send model weights.

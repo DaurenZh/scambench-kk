@@ -1,5 +1,0 @@
-Experiment B: paired expansion with automatic checks; human review pending.
-Extract into a NEW folder and use your existing CUDA kernel.
-Run 12_round2_expanded_training.ipynb. Use the same Windows environment as A.
-Maximum 8 epochs, patience 2, epoch selection; effective batch 32.
-Return round2_B_results.zip. Test scores must not drive checkpoint/settings selection.

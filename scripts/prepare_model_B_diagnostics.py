@@ -10,7 +10,7 @@ import nbformat as nb
 def main():
  root=pathlib.Path(__file__).resolve().parents[1];out=root/'data/round2_B_diagnostics';out.mkdir(exist_ok=True)
  shutil.copy2(root/'scripts/export_xlmr_scores.py',out/'export_xlmr_scores.py')
- source=root/'data/conversation_demo_bundle/synthetic_conversations.json'
+ source=root/'demo/cases/synthetic_conversations.json'
  shutil.copy2(source,out/source.name);digest=hashlib.sha256(source.read_bytes()).hexdigest()
  cells=[nb.v4.new_markdown_cell('''# Model B: frozen conversation diagnostics and score export
 Extract these files **into the existing expanded training bundle folder** on Windows.

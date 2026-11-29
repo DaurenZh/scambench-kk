@@ -114,7 +114,7 @@ def build():
     assert verified['status']=='verified completed run; metrics recomputed'
     replay=load(RUNS/'challenge_evaluation_xlmr/challenge_results.json')
     cases={r['id']:r for r in replay['results']}
-    texts={r['id']:r for r in load(ROOT/'data/conversation_demo_bundle/synthetic_conversations.json')['cases']}
+    texts={r['id']:r for r in load(ROOT/'demo/cases/synthetic_conversations.json')['cases']}
     D=Deck(); S=D.slide
     s=S('Risk detection, decisions and diffusion','Detailed defense • completed experiments and verified model behavior',
         'Introduce the project as an experimental study of Kazakh risk detection and source-action prediction. The original dataset foundation predates today. Today adds comparisons, follow-ups, GPU verification and conversation diagnostics.')

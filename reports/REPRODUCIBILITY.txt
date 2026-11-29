@@ -96,7 +96,7 @@ memory was not recorded; state NOT MEASURED. Batch-1 serial pipeline throughput
 is different from batched training or maximum server throughput.
 
 VERIFICATION AND FIGURES
-  python scripts/import_gpu_results.py round2_B_results --data data/gpu_round2_expanded --baselines data/experiments/round2_2026-11-24/risk_tfidf_expanded --output <fresh-verification-folder>
+  python scripts/import_gpu_results.py data/imports/round2_B_results --data data/gpu_round2_expanded --baselines data/experiments/round2_2026-11-24/risk_tfidf_expanded --output <fresh-verification-folder>
   python scripts/review_model_B_diagnostics.py
   python scripts/build_defense_evidence.py
   python scripts/build_10min_defense.py
@@ -130,3 +130,14 @@ summary statistics are reported, not recomputed from raw samples or rerun locall
 Training peak GPU memory remains unmeasured. Benchmark completion does not prove
 that an unseen/instructor-provided example or the prepared notebook was demonstrated.
 No additional benchmark run is required to use the current measured evidence.
+
+LOCAL BROWSER UI — 29 NOVEMBER UPDATE
+The portable expanded TF-IDF model is now included as JSON/NPZ in models/tfidf_expanded/.
+For CPU inference, no original training data is needed:
+  python -m pip install -r requirements/live-cpu.txt
+  python demo/server.py --open
+For B, use the existing CUDA environment and complete final model directory:
+  python demo/server.py --backend xlmr --model "<B model folder>" --device cuda --open
+Notebook and CLI commands above remain available. Returned result records have moved
+to data/imports/. The original local-only model archive is data/local_models/.
+Current standalone report and technical documentation are under docs/.

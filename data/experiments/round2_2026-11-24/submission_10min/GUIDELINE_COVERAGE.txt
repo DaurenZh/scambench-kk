@@ -1,4 +1,4 @@
-GUIDELINE COVERAGE — 28 November 2026
+GUIDELINE COVERAGE — 29 November 2026
 
 13 main slides: budgets sum to 600 s, including live demo. Five backup slides.
 Exact spoken duration must be rehearsed; the script does not guarantee human timing.
@@ -11,7 +11,7 @@ Held-out accuracy, macro P/R/F1, baseline, class-wise results: slide 9 and evide
 Confusion/errors/limits: slides 10–11; replay and class-wise table.
 ROC-AUC/AP for score-based binary ranking: backup; definition and positive class explicit.
 Runtime/device/resource limits: slide 6 and efficiency backup; training peak is NOT MEASURED.
-Live unseen/instructor input: prepared CLI/notebook; CPU fallback exercised locally.
+Live unseen/instructor input: local browser UI; notebook and CLI retained. CPU browser checks passed; CUDA UI rehearsal pending.
 B GPU benchmark: reported Windows measurements received; identity/input/scope checks passed.
 Unseen instructor-input demo rehearsal is separate and remains a manual check.
 Raw timing samples absent; quantile arithmetic not independently recomputed. Training peak remains unmeasured.

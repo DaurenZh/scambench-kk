@@ -30,8 +30,12 @@ class LiveRiskModel:
  def __init__(self,backend,model_path,device='cpu'):
   start=time.perf_counter();self.backend=backend;self.device=device;self.path=pathlib.Path(model_path)
   if backend=='tfidf':
-   import joblib
-   self.artifact=joblib.load(self.path)  # Only load an artifact you produced locally.
+   if self.path.is_dir():
+    from portable_risk_model import PortableRiskBundle
+    self.artifact=PortableRiskBundle(self.path).artifact()
+   else:
+    import joblib
+    self.artifact=joblib.load(self.path)  # Only load an artifact you produced locally.
    if self.artifact['classes']!=CLASSES:raise ValueError('Unexpected class mapping')
    self.model=self.artifact['model'];self.vectorizer=self.artifact['vectorizer']
    self.metadata=dict(backend='expanded_word_tfidf',device='cpu',classes=CLASSES,
@@ -148,12 +152,15 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('command',choices=['prepare-tfidf','predict','benchmark'])
  p.add_argument('--backend',choices=['tfidf','xlmr'],default='tfidf')
- p.add_argument('--model',default='data/experiments/round2_2026-11-24/live_demo/expanded_tfidf.joblib')
+ p.add_argument('--model',help='Portable TF-IDF directory, locally produced joblib, or full XLM-R checkpoint folder')
  p.add_argument('--data',default='data/gpu_round2_expanded')
  p.add_argument('--device',choices=['cpu','cuda'],default='cpu')
  p.add_argument('--text');p.add_argument('--conversation',type=pathlib.Path);p.add_argument('--interactive',action='store_true')
  p.add_argument('--output',type=pathlib.Path);p.add_argument('--repeats',type=int,default=10)
  args=p.parse_args()
+ if args.model is None:
+  args.model=('data/experiments/round2_2026-11-24/live_demo/expanded_tfidf.joblib' if args.command=='prepare-tfidf'
+              else str(pathlib.Path(__file__).resolve().parents[1]/'models/tfidf_expanded'))
  if args.command=='prepare-tfidf':prepare_tfidf(args.data,args.model);return
  model=LiveRiskModel(args.backend,args.model,args.device)
  if args.command=='benchmark':

@@ -1,0 +1,40 @@
+CANONICAL SCRIPT MAP
+Run commands from the repository root. Historical experiments are retained for reproducibility.
+
+LIVE INFERENCE AND UI
+../demo/server.py        Loopback browser interface over LiveRiskModel
+live_risk_demo.py        Shared CLI/inference/timing and explicit TF-IDF/XLM-R backends
+portable_risk_model.py   JSON/NPZ TF-IDF export/loading and prediction parity
+prepare_ui_bundle.py    Portable local browser package for Windows/CPU or existing CUDA
+prepare_live_defense.py  Existing XLM-R notebook transfer package
+package_cpu_live_demo.py Existing CPU notebook/CLI fallback
+
+DATA AND TRAINING
+train_transformer.py     XLM-R fine-tuning, checkpoint selection and evaluation
+prepare_next_round.py    Clean family-based A partitions
+prepare_expansion_review.py / translate_expansion.py / build_expanded_bundle.py
+                         Screen candidates, translate, expand the fixed training pool
+validate_translation.py  Structural/entity translation checks
+portable_text_model.py   Shared flattening and classical experiment helpers
+Other train/prepare scripts preserve earlier hand-feature, sparse, encoder and diffusion experiments.
+
+VERIFY AND ANALYZE
+import_gpu_results.py / summarize_round2_A.py / summarize_round2_B.py
+                         Verify returned runs, metrics and matched comparisons
+export_xlmr_scores.py     Inference-only score export
+review_model_B_diagnostics.py / prepare_model_B_diagnostics.py
+                         Frozen authored-case replay and comparison
+build_defense_evidence.py Curves, confusion and class-wise metrics from saved evidence
+import_live_measurements.py
+                         Validate reported GPU timing identity and scope
+
+REPORT AND PRESENTATION
+build_project_documents.py Separate standalone research report and technical manual
+build_10min_defense.py     Current timed slides, connected speech and defense pack
+build_detailed_presentation.py / build_round2_submission.py
+                          Earlier extended presentation builders
+
+REGRESSION CHECKS
+Run: python -m unittest discover -s scripts -p "test_*.py"
+Translation checks are also in .github/workflows/ci.yml.
+Generated bundle copies are not canonical source; edit these scripts instead.

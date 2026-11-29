@@ -20,7 +20,7 @@ def load(path):return json.loads(path.read_text())
 def main():
     status=load(NEW/'verification.json')
     assert status['status']=='verified completed run; metrics recomputed'
-    incoming=pathlib.Path('round2_A_results')
+    incoming=pathlib.Path('data/imports/round2_A_results')
     assert (incoming/'manifest.json').read_bytes()==pathlib.Path('data/gpu_round2_clean/manifest.json').read_bytes()
     assert load(incoming/'cleaning_audit.json')==load(pathlib.Path('data/gpu_round2_clean/cleaning_audit.json'))
     summary=load(NEW/'training_summary.json');run=load(NEW/'run.json');logs=load(NEW/'training_log.json')

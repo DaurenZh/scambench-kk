@@ -59,7 +59,7 @@ def main():
   for phase,rows in [('train_logged',train),('epoch_validation',epochs),('restored_best_validation',restored)]:
    for r in rows:w.writerow(dict(phase=phase,step=r['step'],epoch=r['epoch'],loss=r.get('loss',r.get('eval_loss')),macro_f1=r.get('eval_macro_f1','')))
  metrics=[];classwise=[];score_metrics={}
- export=load(ROOT/'round2_B_diagnostics_results/round2_B_xlmr_scores.json')
+ export=load(ROOT/'data/imports/round2_B_diagnostics_results/round2_B_xlmr_scores.json')
  assert export['manifest_sha256']==hashlib.sha256((ROOT/'data/gpu_round2_expanded/manifest.json').read_bytes()).hexdigest()
  for lang in ['test_en','test_kk']:
   rows=read(ROOT/'data/gpu_round2_expanded',lang);y=[r['label'] for r in rows]

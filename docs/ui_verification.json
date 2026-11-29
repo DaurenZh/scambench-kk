@@ -1,0 +1,17 @@
+{
+  "status": "passed actual local browser and HTTP checks",
+  "backend": "Expanded word TF-IDF",
+  "sample_risk": "SCAM",
+  "checks": [
+    "health",
+    "real model prediction",
+    "two-turn history",
+    "model-details tab",
+    "session reset",
+    "mobile width 390 without horizontal overflow",
+    "HTML input rendered as text",
+    "empty input rejected",
+    "foreign Origin rejected"
+  ],
+  "notes": "Screenshot uses the expanded TF-IDF CPU baseline. B CUDA browser execution is not measured here."
+}

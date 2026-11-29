@@ -53,3 +53,20 @@ venv/
 
 # macOS
 .DS_Store
+
+# Generated portable/export copies (canonical sources live in scripts/ and demo/).
+data/conversation_demo/
+data/conversation_demo_bundle/
+data/round2_B_diagnostics/
+data/round2_score_export/
+data/local_models/
+data/ui_demo_bundle/
+data/ui_demo_bundle.zip
+data/gpu_round2_clean/*
+!data/gpu_round2_clean/manifest.json
+!data/gpu_round2_clean/cleaning_audit.json
+!data/gpu_round2_clean/expansion_audit.json
+!data/gpu_round2_clean/bundle_checksums.json
+data/gpu_round2_expanded/*
+!data/gpu_round2_expanded/manifest.json
+!data/gpu_round2_expanded/cleaning_audit.json

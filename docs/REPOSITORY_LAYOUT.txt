@@ -1,0 +1,13 @@
+REPOSITORY ORGANIZATION — 29 November 2026
+Current standalone project report and technical documentation: docs/.
+Current timed slides and evidence: data/experiments/round2_2026-11-24/.
+Canonical training/evaluation/inference code: scripts/.
+Local browser interface and frozen authored cases: demo/.
+Portable expanded TF-IDF checkpoint: models/tfidf_expanded/.
+Incoming Windows result records consolidated under data/imports/.
+Original local-only XLM-R weights moved to data/local_models/xlmr_original_3epoch/.
+Historical engineering journal: docs/archive/EXPLANATION.md.
+Executed Windows notebook: notebooks/archive/08_windows_demo_executed.ipynb.
+Generated transfer packages retain local copies but are excluded from Git tracking.
+Metrics, configs, input manifests and negative experiment evidence are preserved.
+Large weights/corpora are not included in a fresh checkout. See technical documentation.

@@ -1,0 +1,18 @@
+CURRENT DOCUMENTS
+ScamBench_KK_Project_Report.docx — research narrative, experiments, diagrams and limitations.
+ScamBench_KK_Technical_Documentation.docx — implementation, setup, API, artifact and reproduction contracts.
+documentation_manifest.json — evidence base, document hashes and scope.
+ui_verification.json — actual local browser checks; portable CPU model only.
+assets/ui-demo.png — real UI screenshot, illustrative input (not a benchmark).
+REPOSITORY_LAYOUT.txt — repository consolidation and archive locations.
+
+DETAILED TEXT REFERENCES (../reports/)
+REPRODUCIBILITY.txt — full source-data and experiment workflow.
+DATASET_MODEL_CARD.txt — sources, splits, labels, ethics, licensing and limitations.
+MODEL_STUDY_GUIDE.txt — architecture and defense questions.
+DEFENSE_RUNBOOK.txt — timed presentation and live-demo preparation.
+
+ARCHIVE
+archive/EXPLANATION.md — original engineering journal; historical paths/results.
+archive/README_legacy.txt — previous extended README; historical instructions.
+Current instructions take precedence over archived paths.

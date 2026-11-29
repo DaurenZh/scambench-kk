@@ -19,10 +19,10 @@ def load(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--source',type=pathlib.Path,default=pathlib.Path('round2_B_diagnostics_results'))
+ p.add_argument('--source',type=pathlib.Path,default=pathlib.Path('data/imports/round2_B_diagnostics_results'))
  p.add_argument('--output',type=pathlib.Path,default=ROOT/'model_B_diagnostics')
  args=p.parse_args();args.output.mkdir(exist_ok=True,parents=True)
- casepath=pathlib.Path('data/round2_B_diagnostics/synthetic_conversations.json')
+ casepath=pathlib.Path('demo/cases/synthetic_conversations.json')
  cases=load(casepath)['cases'];new=load(args.source/'round2_B_conversation_results.json')
  scores=load(args.source/'round2_B_xlmr_scores.json');old=load(OLD)
  run=load(args.source/'model_metadata/run.json');summary=load(args.source/'model_metadata/training_summary.json')

@@ -76,4 +76,4 @@ jobs:
           python -m unittest
           test_live_risk_demo.py test_gpu_bundle.py test_next_round.py
           test_import_gpu_results.py test_gpu_launcher.py test_risk_blend.py
-          test_import_live_measurements.py
+          test_import_live_measurements.py test_demo_ui.py

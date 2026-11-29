@@ -1,4 +1,4 @@
-10-MINUTE DEFENSE SCRIPT — 28 November 2026
+10-MINUTE DEFENSE SCRIPT — 29 November 2026
 Planned main total: exactly 600 seconds, including live operation.
 Slides 1–13 are main; later slides are backup. Rehearse with a stopwatch.
 Read SAY; cues are not spoken. All team members must know the entire pipeline.
@@ -83,10 +83,10 @@ Paired-family resampling supports B’s gain over A, with an interval from plus 
 
 SLIDE 12 — Live demo: instructor-provided input → visible model output
 8:30–9:35 (65 seconds) | Live demo/conclusion
-[On screen: Switch to 14_live_defense.ipynb. Edit MESSAGES, run only prediction. Reserve roughly 40 seconds for input/output.]
+[On screen: Switch to the initialized local UI. Verify the backend badge, enter text, analyze and open Model input. Notebook 14 remains a backup. Reserve roughly 40 seconds for input/output.]
 
 SAY:
-I will enter a new conversation now. The notebook shows its token preview, input IDs and attention mask, original and retained length, any truncation, the predicted class and uncalibrated scores. It also reports inference timing. If the prediction is wrong, I will explain it as a failure case rather than alter the model. The CPU fallback is explicitly identified as TF-IDF.
+I will enter a new conversation now. The local interface identifies the active model and shows its input processing, predicted class and uncalibrated scores. With XLM-R, the input panel includes token IDs, attention mask and truncation. It also reports inference timing. If the prediction is wrong, I will explain it as a failure case. The CPU baseline is explicitly identified as TF-IDF. The notebook and CLI remain available.
 
 SLIDE 13 — Conclusion: reproducible progress with explicit limits
 9:35–10:00 (25 seconds) | Live demo/conclusion

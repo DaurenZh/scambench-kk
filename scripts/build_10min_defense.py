@@ -15,7 +15,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 RUNS=ROOT/'data/experiments/round2_2026-11-24'
 EVIDENCE=RUNS/'defense_evidence'
 OUT=RUNS/'submission_10min'
-UPDATED='28 November 2026'
+UPDATED='29 November 2026'
 
 
 def load(path):return json.loads(path.read_text(encoding='utf-8-sig'))
@@ -93,7 +93,7 @@ def main():
  table(s,['KK three-class contrast','95% paired-family interval'],[['B minus A','[+.0345, +.1266]'],['B minus expanded TF-IDF','[−.0489, +.0769]']],widths=[7.1,5])
  tip(s,'No test-threshold tuning. Score-ranking ROC/AP and their definitions are in backup material.')
  s=S('Live demo: instructor-provided input → visible model output','Initialize model B before the defense. Enter a new example without retraining.',
-  'I will enter a new conversation now. The notebook shows its token preview, input IDs and attention mask, original and retained length, any truncation, the predicted class and uncalibrated scores. It also reports inference timing. If the prediction is wrong, I will explain it as a failure case rather than alter the model. The CPU fallback is explicitly identified as TF-IDF.',65,'Switch to 14_live_defense.ipynb. Edit MESSAGES, run only prediction. Reserve roughly 40 seconds for input/output.','Live demo/conclusion')
+  'I will enter a new conversation now. The local interface identifies the active model and shows its input processing, predicted class and uncalibrated scores. With XLM-R, the input panel includes token IDs, attention mask and truncation. It also reports inference timing. If the prediction is wrong, I will explain it as a failure case. The CPU baseline is explicitly identified as TF-IDF. The notebook and CLI remain available.',65,'Switch to the initialized local UI. Verify the backend badge, enter text, analyze and open Model input. Notebook 14 remains a backup. Reserve roughly 40 seconds for input/output.','Live demo/conclusion')
  D.flow(s,[('Enter text','New/instructor example\nNo training operation'),('Inspect input','Tokens, IDs and mask\nLength / truncation'),('Inspect output','Label + raw/normalized scores\nTiming; no action executed')])
  tip(s,'Reported GPU benchmark is received; rehearse a new-input demonstration separately. Scores remain uncalibrated.' if gpu else 'GPU latency and inference peak memory require the Windows measurement export; CPU timings are separate.')
  s=S('Conclusion: reproducible progress with explicit limits','Data expansion improved strict classification; remaining failures guide next work.',
@@ -198,6 +198,11 @@ Preprocessing, device transfer, forward pass and score conversion, with explicit
  doc.add_heading('Reproducible setup and live demonstration',2)
  doc.add_paragraph('Use reports/REPRODUCIBILITY.txt and requirements/ for setup, data, training, evaluation and checkpoint loading. Existing B users keep their working CUDA environment. The live notebook accepts instructor input, shows tokenizer IDs/mask/truncation and uncalibrated scores, and exports installed package versions without package URLs. CPU fallback uses the explicitly named expanded word TF-IDF baseline. A fresh Git checkout does not automatically include ignored datasets or weights; obtain the documented model/data artifacts.')
  doc.save(OUT/'ScamBench_KK_report.docx')
+ # Current standalone research report supersedes the earlier appended report.
+ current=ROOT/'docs/ScamBench_KK_Project_Report.docx'
+ if current.exists():shutil.copy2(current,OUT/'ScamBench_KK_report.docx')
+ technical=ROOT/'docs/ScamBench_KK_Technical_Documentation.docx'
+ if technical.exists():shutil.copy2(technical,OUT/technical.name)
  coverage=f'''GUIDELINE COVERAGE — {UPDATED}
 
 13 main slides: budgets sum to 600 s, including live demo. Five backup slides.
@@ -211,7 +216,7 @@ Held-out accuracy, macro P/R/F1, baseline, class-wise results: slide 9 and evide
 Confusion/errors/limits: slides 10–11; replay and class-wise table.
 ROC-AUC/AP for score-based binary ranking: backup; definition and positive class explicit.
 Runtime/device/resource limits: slide 6 and efficiency backup; training peak is NOT MEASURED.
-Live unseen/instructor input: prepared CLI/notebook; CPU fallback exercised locally.
+Live unseen/instructor input: local browser UI; notebook and CLI retained. CPU browser checks passed; CUDA UI rehearsal pending.
 B GPU live demo and efficiency: Windows notebook prepared; execution/export still pending.
 Dependency versions and train/eval/inference instructions: requirements/ and docs.
 Report/dataset card/ethics/licensing/source attribution: report update and technical docs.
@@ -236,6 +241,7 @@ No new architecture superiority claim or test-guided threshold search was introd
    if p.is_file():z.write(p,'requirements/'+p.name)
   z.write(ROOT/'data/live_defense_bundle.zip','live_defense_bundle.zip')
   z.write(ROOT/'data/live_defense_cpu.zip','live_defense_cpu.zip')
+  if (ROOT/'data/ui_demo_bundle.zip').exists():z.write(ROOT/'data/ui_demo_bundle.zip','ui_demo_bundle.zip')
  print('Built:',OUT,'main seconds:',clock,'main slides:',sum(not r['appendix'] for r in script),'total slides:',len(script),
        'main speech words:',sum(len(r['speech'].split()) for r in script if not r['appendix']))
 

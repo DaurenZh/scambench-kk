@@ -1,0 +1,13 @@
+EXPANDED WORD TF-IDF BASELINE — PORTABLE INFERENCE
+Word TF-IDF features and a three-class linear SVM. Not XLM-R B.
+JSON vocabulary/configuration and NPZ coefficients/intercept/IDF; no pickle loading.
+Exact class order: LEGITIMATE, SUSPICIOUS, SCAM.
+Portable export reproduced all 600 saved English/Kazakh baseline predictions.
+Kazakh reference macro-F1 .7051; binary macro-F1 .9121.
+The historical test was repeatedly consulted; independent confirmation is pending.
+Scores are softmax-normalized margins, not calibrated probabilities.
+Training: English plus machine-translated Kazakh; independent semantic/label review pending.
+Source: https://huggingface.co/datasets/shaw/scambench-training (card: CC BY-SA 4.0).
+See reports/DATASET_MODEL_CARD.txt for source transformations, usage and limitations.
+The export includes a vocabulary derived from source text; treat its license accordingly.
+Do not use predictions as autonomous enforcement decisions.

@@ -1,0 +1,17 @@
+{
+  "date": "29 November 2026",
+  "git_evidence_base": "7d46e42",
+  "working_tree_updates": true,
+  "templates": "User-supplied report and technical-manual examples used for structural guidance only; their content/artifacts are not redistributed.",
+  "artifact_hashes": {
+    "docs/ScamBench_KK_Project_Report.docx": "baf5520355fe03bc2e631ced1e02810441577dd051efbcb9e2c926fd8b95418c",
+    "docs/ScamBench_KK_Technical_Documentation.docx": "984a31f1ff78fb85663dad84799bd24e16d40330587e1e89a9a4eb0cae544762",
+    "models/tfidf_expanded/metadata.json": "0aa141f02e891a1680939d948ab7d3b4be8fd24518f4782b1ae2b34231b20a62",
+    "data/experiments/round2_2026-11-24/xlmr_B_verified/verified_metrics.json": "0422096822616b7789e26ab835fda8864bd36b5cee2bca4d1f995e68abcffa71",
+    "data/experiments/round2_2026-11-24/live_demo/efficiency_B_windows.json": "ab64a0e240d957a18fd369dfe5a98ef2d284792431a56ba39fe47bfee543c332"
+  },
+  "limitations": [
+    "Historical benchmark, incomplete independent review, single-seed transformer runs.",
+    "Browser UI tested with portable CPU baseline; B CUDA browser UI not independently executed locally."
+  ]
+}

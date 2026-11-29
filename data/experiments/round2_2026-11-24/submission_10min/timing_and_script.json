@@ -128,8 +128,8 @@
     "end_seconds": 575,
     "section": "Live demo/conclusion",
     "appendix": false,
-    "cue": "Switch to 14_live_defense.ipynb. Edit MESSAGES, run only prediction. Reserve roughly 40 seconds for input/output.",
-    "speech": "I will enter a new conversation now. The notebook shows its token preview, input IDs and attention mask, original and retained length, any truncation, the predicted class and uncalibrated scores. It also reports inference timing. If the prediction is wrong, I will explain it as a failure case rather than alter the model. The CPU fallback is explicitly identified as TF-IDF."
+    "cue": "Switch to the initialized local UI. Verify the backend badge, enter text, analyze and open Model input. Notebook 14 remains a backup. Reserve roughly 40 seconds for input/output.",
+    "speech": "I will enter a new conversation now. The local interface identifies the active model and shows its input processing, predicted class and uncalibrated scores. With XLM-R, the input panel includes token IDs, attention mask and truncation. It also reports inference timing. If the prediction is wrong, I will explain it as a failure case. The CPU baseline is explicitly identified as TF-IDF. The notebook and CLI remain available."
   },
   {
     "slide": 13,

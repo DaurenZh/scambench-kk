@@ -28,7 +28,7 @@ def main():
  diagnostics=load(RUNS/'model_B_diagnostics/verification.json')
  case_comparison=list(csv.DictReader((RUNS/'model_B_diagnostics/comparison.csv').open()))
  caseindex={r['id']:r for r in case_comparison}
- raw=load(ROOT/'round2_B_diagnostics_results/round2_B_conversation_results.json');byid={r['id']:r for r in raw['results']}
+ raw=load(ROOT/'data/imports/round2_B_diagnostics_results/round2_B_conversation_results.json');byid={r['id']:r for r in raw['results']}
  assert diagnostics['cases']==27 and diagnostics['counts']['model_B']['author_risk_matches']==17
  D=Deck();script=[]
  def S(title,subtitle,speech,cue='',appendix=False):

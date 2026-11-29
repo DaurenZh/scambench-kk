@@ -17,7 +17,7 @@ def load(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 
 def main():
  assert load(OUT/'verification.json')['status']=='verified completed run; metrics recomputed'
- data=pathlib.Path('data/gpu_round2_expanded');incoming=pathlib.Path('round2_B_results')
+ data=pathlib.Path('data/gpu_round2_expanded');incoming=pathlib.Path('data/imports/round2_B_results')
  assert (incoming/'manifest.json').read_bytes()==(data/'manifest.json').read_bytes()
  assert load(incoming/'cleaning_audit.json')==load(data/'cleaning_audit.json')
  manifest=load(data/'manifest.json');run=load(OUT/'run.json');a_run=load(ROOT/'xlmr_A_verified/run.json')

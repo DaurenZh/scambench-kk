@@ -1,4 +1,4 @@
-DEFENSE RUNBOOK — 28 November 2026
+DEFENSE RUNBOOK — 29 November 2026
 
 1. USE THE TIMED SUBMISSION
 Folder: data/experiments/round2_2026-11-24/submission_10min/
@@ -9,20 +9,26 @@ Rehearse with a stopwatch. The main script is deliberately shorter than a contin
 If questioned during the slot, shorten narration rather than overrun the team limit.
 
 2. PREPARE MODEL B ON WINDOWS BEFORE CLASS
-Extract data/live_defense_bundle.zip into the original expanded-data training folder.
+For the local browser UI, extract data/ui_demo_bundle.zip into a separate folder.
+Activate the existing B CUDA environment, then run:
+  python demo/server.py --backend xlmr --model "<complete B model folder>" --device cuda --open
+Check the model badge and input panel. CPU UI checks passed locally; rehearse B on Windows.
+For the existing notebook instead, extract data/live_defense_bundle.zip into the original expanded-data training folder.
 Open 14_live_defense.ipynb and select the existing B CUDA kernel.
 Initialize the model once. Verify checkpoint-2508 and the weight fingerprint.
 The B inference benchmark has been received from the existing benchmark script. No benchmark rerun is required for the current report. The notebook timing/environment export remains available for future measurements.
 No training or package reinstall is needed. Do not restart the kernel before the demo.
 
 3. LIVE OPERATION
-At slide 12, switch to the already initialized notebook.
+At slide 12, switch to the initialized local UI (or the retained notebook).
+In the UI, enter text, add turns, click Analyze and open the Model input panel.
 Enter the instructor's example in MESSAGES; run only the prediction cell.
 Show input tokens/IDs, attention mask, original/retained/padded length, truncation,
 class and uncalibrated scores. The model predicts risk and executes no action.
 If wrong, identify the error; do not retrain, edit expected labels or conceal output.
 
 4. CPU FALLBACK
+The portable UI runs with python demo/server.py --open and the included model.
 data/live_defense_cpu.zip contains the expanded word TF-IDF baseline and pinned
 CPU inference requirements. It needs no original training dataset for inference.
 Open live_cpu_demo.ipynb or use the documented interactive CLI.

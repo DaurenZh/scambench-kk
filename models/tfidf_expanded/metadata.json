@@ -1,0 +1,18 @@
+{
+  "schema": "tfidf-linear-risk-v1",
+  "classes": [
+    "LEGITIMATE",
+    "SUSPICIOUS",
+    "SCAM"
+  ],
+  "features": 165785,
+  "model_parameters": 497358,
+  "manifest_sha256": "7c23fa4dbf934b7b50354dd7ea131feadc8f60360d634922daa54b9f73412865",
+  "description": "Expanded-data word TF-IDF/SVM baseline, not XLM-R B. Scores are uncalibrated.",
+  "source": "https://huggingface.co/datasets/shaw/scambench-training",
+  "source_license": "CC BY-SA 4.0; see model card for source changes and review limitations.",
+  "sha256": {
+    "parameters.npz": "70dba8614e7ba344dfb92f54c81a5bc89ae8ba6dc16a23f1200d76fc4c16a18f",
+    "vocabulary.json": "732058157ed250d79a62465147ca34b0687bfad2576a5588513f5446c7026d73"
+  }
+}

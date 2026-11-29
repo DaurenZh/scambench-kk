@@ -8,7 +8,7 @@ from import_gpu_results import align_predictions
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--tokenizer',default='gpu_bundle_4gb_final/gpu_results_4gb/risk_mixed_3epoch_seed42')
+ p.add_argument('--tokenizer',default='data/local_models/xlmr_original_3epoch/gpu_results_4gb/risk_mixed_3epoch_seed42')
  args=p.parse_args()
  from transformers import AutoTokenizer
  token=AutoTokenizer.from_pretrained(args.tokenizer,local_files_only=True)

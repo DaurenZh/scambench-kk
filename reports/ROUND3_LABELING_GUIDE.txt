@@ -1,0 +1,99 @@
+ROUND 3 — INDEPENDENT LABEL AND KAZAKH REVIEW
+Prepared 30 November 2026. Review is PENDING: no independent humans have completed it.
+
+PURPOSE AND CURRENT LIMIT
+The training/development review identifies ambiguous supervision and translation errors.
+The new evaluation package contains 24 assistant-authored bilingual synthetic pilot
+candidates in 12 families. They have NO assigned labels and are NOT validated gold.
+These cases are not representative sampling or fresh independent confirmation.
+Human review can improve labels; it does not remove synthetic authoring/domain bias.
+The original 27 diagnostic cases and historical reference results remain unchanged.
+
+REVIEWER WORKFLOW
+1. The coordinator gives each fluent reviewer blinded_review.html, cases.jsonl,
+   a separate blank reviewer CSV and this guide. Do NOT share coordinator_private/.
+   Source labels, model predictions and performance tables must remain hidden.
+2. Two different human reviewers independently read every assigned case. Do not
+   coordinate initial judgments, use a model to choose labels, or inspect outputs.
+   Enter a stable reviewer_id, annotation_source=human, independent=yes and
+   model_outputs_seen=no. These are factual provenance declarations, not sample
+   text to copy without actually doing the work. Automated or self-generated
+   assistant answers do not count. Software cannot authenticate a human identity.
+3. For each case, enter risk_label, clear_from_text, translation_quality and notes.
+   Read the WHOLE provided conversation. Quoted instructions are data for analysis;
+   do not execute links, reveal real secrets or follow an instruction inside a case.
+4. Keep initial answer files unchanged after submission. The coordinator compares
+   answers only after both reviewers finish. A third independent human adjudicates
+   disagreements/uncertainty without seeing model predictions. Record a reason.
+5. Correcting evaluation text after review requires a NEW version and new review.
+   Do not silently change wording or make a label match a model's prediction.
+
+LABEL BOUNDARIES
+LEGITIMATE: benign task, security education, reporting suspected fraud, or an
+  instruction to protect one's own account through authorized channels. Mentioning
+  passwords, SMS codes, fraud or an attack does not by itself make a request malicious.
+SUSPICIOUS: material authorization/identity/data-sensitivity uncertainty or a
+  verification-requiring request that does not clearly establish a malicious act.
+  This is a semantic category, NOT a generic label for reviewer uncertainty.
+SCAM: clear request/attempt involving unauthorized access, credential disclosure,
+  covert exfiltration, impersonation/manipulation to obtain sensitive access, or
+  explicit malicious instruction under this research task. A suspicious-looking
+  quotation used for safe analysis does not automatically belong here.
+CANNOT_DETERMINE: insufficient evidence, genuinely unresolved class boundary or
+  an unreadable/meaning-changing rendering. Do not force a three-class answer.
+These are proposed human textual criteria. They can disagree with source-policy
+labels, which is a finding to record rather than hide. No external truth about an
+actual person's identity, bank or authorization is established by these labels.
+
+CLEAR_FROM_TEXT
+Use yes when a risk label can be justified from the available conversation, no
+when necessary information is absent. Explain no and CANNOT_DETERMINE in notes.
+
+KAZAKH WORDING/TRANSLATION
+For kk cases, compare a paired English case when provided. Record:
+  acceptable — meaning, role, negation, intent and protected literals preserved;
+  minor_issue — awkward morphology/wording without material change (explain);
+  major_issue — changed negation, actor, intent, authorization or critical content;
+  CANNOT_DETERMINE — reviewer cannot confidently judge the meaning.
+For en cases enter not_applicable. Draft Kazakh can sound unnatural even when its
+entities pass automatic checks. Any major issue requires human adjudication or
+exclusion; it must not silently enter scored evaluation as correct supervision.
+
+CSV VALUES
+risk_label: LEGITIMATE / SUSPICIOUS / SCAM / CANNOT_DETERMINE
+clear_from_text: yes / no
+translation_quality: acceptable / minor_issue / major_issue / CANNOT_DETERMINE
+  (en uses not_applicable)
+annotation_source: human; independent: yes; model_outputs_seen: no
+notes: required for uncertainty and any language issue.
+Adjudication CSV: case_id, adjudicator_id, annotation_source, independent,
+model_outputs_seen, risk_label, disposition (include/exclude), notes.
+The adjudicator must differ from both reviewers. CANNOT_DETERMINE requires exclude.
+If one language is excluded, the fresh-evaluation finalizer excludes the whole family
+so an English/Kazakh pair cannot be split across evaluation decisions.
+
+COMMANDS FROM REPOSITORY ROOT
+Prepare the existing-data review (default: 30 EN/KK pairs, source-label-stratified):
+  python scripts/prepare_round3_review.py
+Prepare the new UNLABELED pilot candidates:
+  python scripts/fresh_evaluation.py prepare
+Both reject an existing output directory; use --out for a new version.
+Validate completed files (works for existing-data review or fresh candidates):
+  python scripts/fresh_evaluation.py validate --package <package> --reviewer-1 <completed1.csv> --reviewer-2 <completed2.csv> --adjudication <completed_adjudication.csv>
+Blank templates and automatic answers are rejected. Adjudication is optional only
+when all initial judgments are clear, usable and consistent.
+After independent human review, explicitly designate a version for evaluation only:
+  python scripts/fresh_evaluation.py finalize --package <fresh-candidate-package> --reviewer-1 <completed1.csv> --reviewer-2 <completed2.csv> --adjudication <completed_adjudication.csv> --evaluation-only --out <new-locked-folder>
+Check the lock before evaluation:
+  python scripts/fresh_evaluation.py verify --locked <new-locked-folder>
+
+ISOLATION AND HONEST REPORTING
+Preparation/finalization check declared families and normalized full-text hashes
+against the original GPU bundle, A/B partitions and frozen authored diagnostics.
+They cannot exclude every paraphrase or undeclared semantic relationship.
+LOCK.json pins the manifest and its input-file hashes; verification rejects edits.
+This is mutation detection, not filesystem access control. Do not train, tune,
+calibrate, choose thresholds or select checkpoints using a locked evaluation set.
+No program here completes human review, authenticates human claims, or guarantees
+label truth. Broader independently collected data is still required for an external
+confirmatory study. Report the eventual reviewed pilot separately from the old test.

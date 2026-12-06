@@ -1,0 +1,43 @@
+ROUND 3 — VERIFIED INFERENCE-ONLY CONTEXT CROSSOVER
+
+All 29 extracted records archived byte-for-byte; actual returned ZIP not independently verified.
+All eight model/cap/precision cells (144 metrics; 12,856 predictions) recomputed.
+Four native class/metric checks pass: 6,428 class comparisons against the saved forward exports.
+Zero parameter updates are recorded; no training, test evaluation, GPU inference or weight loading occurred in this importer.
+
+BF16 pooled development macro-F1:
+                        Evaluate256  Evaluate512
+Trained256              0.916831     0.891498
+Trained512              0.888897     0.897123
+
+base256 -> 256: EN F1 0.924521; silver KK F1 0.893879; pooled misses/false alarms 31/4; silver KK misses/false alarms 9/3.
+base256 -> 512: EN F1 0.895710; silver KK F1 0.876926; pooled misses/false alarms 39/6; silver KK misses/false alarms 9/5.
+long512 -> 256: EN F1 0.902174; silver KK F1 0.848484; pooled misses/false alarms 48/11; silver KK misses/false alarms 14/8.
+long512 -> 512: EN F1 0.904449; silver KK F1 0.872012; pooled misses/false alarms 40/16; silver KK misses/false alarms 15/6.
+
+FP32 pooled development macro-F1:
+                        Evaluate256  Evaluate512
+Trained256              0.918771     0.890834
+Trained512              0.889479     0.897158
+
+base256 -> 256: EN F1 0.925333; silver KK F1 0.898544; pooled misses/false alarms 30/4; silver KK misses/false alarms 9/3.
+base256 -> 512: EN F1 0.894773; silver KK F1 0.876926; pooled misses/false alarms 39/6; silver KK misses/false alarms 9/5.
+long512 -> 256: EN F1 0.902174; silver KK F1 0.851461; pooled misses/false alarms 47/10; silver KK misses/false alarms 13/7.
+long512 -> 512: EN F1 0.903717; silver KK F1 0.874611; pooled misses/false alarms 40/16; silver KK misses/false alarms 15/5.
+
+INTERPRETATION
+Both fitted checkpoints have higher pooled three-class F1 at their native evaluation cap. The 256-trained/256-evaluated cell remains highest in this selected development comparison.
+At evaluation cap512, the 512-trained model has higher pooled/English three-class F1, while the 256-trained model has higher silver-Kazakh three-class F1. The results do not support saying that256 training is universally better.
+Keep the original contents-only256 context reference and close these context screens. Crossed-cap results are sensitivity diagnostics, not new validated configurations or causal explanations.
+Further training should be guided by reviewed labels/translations and a fresh evaluation; those human-data tasks remain pending.
+
+LIMITATIONS
+- Two fitted seed42 models and a repeatedly consulted development split: descriptive input-budget sensitivity, not independent evaluation or a model-selection claim.
+- Within-checkpoint cap changes hold weights fixed but change retained text and token positions. Across-checkpoint comparisons include training trajectories and checkpoint selection; they are not a causal training-length estimate across seeds.
+- All four native forward evaluations reproduce saved exported classes and aggregate metrics. Original Trainer per-item predictions were not retained, so their identity is not established.
+- FP32 and BF16 remain separate; matching native metrics do not establish calibration or native BF16 acceleration.
+- Source labels and silver Kazakh meaning remain incompletely reviewed. Independent label/translation review and fresh reviewed evaluation remain pending.
+- Returned hashes and metadata identify Windows weights/tokenizers but those files were not loaded or independently replayed locally. Recorded execution/source fingerprints are not hardware attestation.
+- Token counts are checked for canonical counts, cross-cell consistency and native-run truncation totals, without independently rerunning tokenizer assets.
+- Only extracted JSON/log records were supplied; no returned result ZIP was independently verified.
+- Inference timings include tokenization and allocator state. They are not training costs or a warmed latency benchmark and do not replace historical Model B measurements.

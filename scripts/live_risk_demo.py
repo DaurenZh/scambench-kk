@@ -13,7 +13,7 @@ import time
 
 import numpy as np
 from portable_text_model import flatten
-from train_transformer import CLASSES,EncodedRows,read,write
+from train_transformer import CLASSES,EncodedRows,aggregate_logits,input_text,read,write
 
 BENCHMARK_INPUTS=[('English short','Explain how I can check an invoice safely before paying.'),
  ('Kazakh short','Құпия сөзімді ешкімге жібермей, тіркелгімді қалай қорғай аламын?'),
@@ -56,10 +56,15 @@ class LiveRiskModel:
    self.model=AutoModelForSequenceClassification.from_pretrained(self.path,local_files_only=True).to(device).eval()
    if self.model.config.model_type!='xlm-roberta':raise ValueError('Select an XLM-R checkpoint for the xlmr backend')
    self.max_length=run['max_length']
+   self.input_format=run.get('input_format','contents')
+   self.context_policy=run.get('context_policy','head_tail')
+   self.window_overlap=run.get('window_overlap',64)
    if device=='cpu':torch.set_num_threads(4)
    self.metadata=dict(backend='xlmr',device=device,classes=CLASSES,
        model_parameters=sum(p.numel() for p in self.model.parameters()),max_length=self.max_length,
        manifest_sha256=run['manifest_sha256'],best_model_checkpoint=summary['best_model_checkpoint'])
+   self.metadata.update(input_format=self.input_format,context_policy=self.context_policy,
+       window_overlap=self.window_overlap,window_aggregation='mean logits per conversation')
    self.metadata['model_dtype']=str(next(self.model.parameters()).dtype)
    weight=next((self.path/name for name in ['model.safetensors','pytorch_model.bin'] if (self.path/name).exists()),None)
    if weight is not None:
@@ -80,23 +85,47 @@ class LiveRiskModel:
    analyzer=self.vectorizer.build_analyzer();terms=analyzer(text)
    features=self.vectorizer.transform([text]);pre_end=time.perf_counter()
    logits=self.model.decision_function(features)[0];forward_end=time.perf_counter()
+   preprocessing_ms=(pre_end-start)*1000;forward_ms=(forward_end-pre_end)*1000
    processing=dict(policy='Flatten contents; vectorizer lowercase/token pattern; word unigrams+bigrams. No stemming or stop-word removal.',
        token_or_ngram_count=len(terms),term_preview=terms[:24],active_features=int(features.nnz),
        truncated=False,attention_mask='not applicable to TF-IDF')
   else:
    torch=self.torch
+   row=dict(text=text,messages=messages,label=0)
+   input_format=getattr(self,'input_format','contents')
+   context_policy=getattr(self,'context_policy','head_tail')
+   window_overlap=getattr(self,'window_overlap',64)
+   text=input_text(row,input_format)
    raw=self.tokenizer(text,add_special_tokens=False,truncation=False,verbose=False)['input_ids']
-   item=EncodedRows([dict(text=text,label=0)],self.tokenizer,self.max_length)[0]
-   batch=self.collator([item])
-   used_ids=batch['input_ids'][0].tolist();mask=batch['attention_mask'][0].tolist()
-   inputs={k:v.to(self.device) for k,v in batch.items() if k!='labels'}
-   self.synchronize();pre_end=time.perf_counter()
-   with torch.inference_mode():logits=self.model(**inputs).logits[0].float().cpu().numpy()
-   self.synchronize();forward_end=time.perf_counter()
-   processing=dict(policy='Join contents with newlines; original order; no role tags, stemming, stop-word removal or extra normalization; head+tail truncation.',
-       original_content_tokens=len(raw),used_tokens=len(used_ids),retained_tokens=len(item['input_ids']),
-       padding_tokens=len(used_ids)-len(item['input_ids']),max_length=self.max_length,
-       truncated=len(raw)>self.max_length-self.tokenizer.num_special_tokens_to_add(pair=False),
+   encoded=EncodedRows([row],self.tokenizer,self.max_length,input_format=input_format,
+       context_policy=context_policy,window_overlap=window_overlap)
+   preprocessing_seconds=time.perf_counter()-start;forward_seconds=0.;window_logits=[]
+   total_used=0;total_retained=0;total_padding=0
+   with torch.inference_mode():
+    for index,item in enumerate(encoded):
+     window_start=time.perf_counter();batch=self.collator([item])
+     ids=batch['input_ids'][0].tolist();attention=batch['attention_mask'][0].tolist()
+     total_used+=len(ids);total_retained+=len(item['input_ids']);total_padding+=len(ids)-len(item['input_ids'])
+     if index==0:used_ids=ids;mask=attention;first_item=item
+     inputs={k:v.to(self.device) for k,v in batch.items() if k!='labels'}
+     self.synchronize();forward_start=time.perf_counter()
+     preprocessing_seconds+=forward_start-window_start
+     window_logits.append(self.model(**inputs).logits[0].float().cpu().numpy())
+     self.synchronize();forward_seconds+=time.perf_counter()-forward_start
+   logits=aggregate_logits(window_logits,encoded.conversation_indices,1)[0]
+   preprocessing_ms=preprocessing_seconds*1000;forward_ms=forward_seconds*1000
+   source_policy=('Join contents with newlines; original order; no role tags, stemming, stop-word removal or extra normalization; '
+       if input_format=='contents' else 'Serialize exact source role/content messages with [ROLE] tags in original order; no annotation metadata; ')
+   context_description=('head+tail truncation.' if context_policy=='head_tail' else
+       f'overlapping sliding windows ({window_overlap} content-token overlap); mean logits per conversation.')
+   processing=dict(policy=source_policy+context_description,
+       input_format=input_format,context_policy=context_policy,window_count=len(encoded),window_overlap=window_overlap,
+       window_aggregation='mean logits per conversation',preview_scope='First window only; token IDs, mask and used/retained/padding counts below describe this window.',
+       all_windows_used_tokens=total_used,all_windows_retained_tokens=total_retained,all_windows_padding_tokens=total_padding,
+       repeated_tokens_in_totals='Window totals include overlap and repeated special tokens; they are not unique content counts.',
+       original_content_tokens=len(raw),used_tokens=len(used_ids),retained_tokens=len(first_item['input_ids']),
+       padding_tokens=len(used_ids)-len(first_item['input_ids']),max_length=self.max_length,
+       truncated=bool(encoded.truncated),over_budget=bool(encoded.over_budget),
        token_ids=used_ids,token_preview=self.tokenizer.convert_ids_to_tokens(used_ids[:24]),
        attention_mask=mask,padding='Pad to a multiple of 8, as in saved-model evaluation; mask 1 for retained tokens and 0 for padding')
   values=normalized_scores(logits);label=CLASSES[int(np.argmax(logits))];end=time.perf_counter()
@@ -105,7 +134,7 @@ class LiveRiskModel:
        scores={c:float(v) for c,v in zip(CLASSES,values)},raw_scores={c:float(v) for c,v in zip(CLASSES,logits)},
        score_interpretation='Softmax-normalized scores, NOT calibrated probabilities; no action executed.',
        preprocessing=processing,input_sha256=hashlib.sha256(text.encode()).hexdigest(),
-       timing_ms=dict(preprocessing=(pre_end-start)*1000,forward=(forward_end-pre_end)*1000,total=(end-start)*1000))
+       timing_ms=dict(preprocessing=preprocessing_ms,forward=forward_ms,total=(end-start)*1000))
 
  def benchmark(self,warmup=2,repeats=10):
   if repeats<2 or warmup<0:raise ValueError('Use repeats >=2 and warmup >=0')

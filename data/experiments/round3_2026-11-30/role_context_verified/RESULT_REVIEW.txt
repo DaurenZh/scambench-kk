@@ -1,0 +1,35 @@
+ROUND 3 — VERIFIED SPEAKER-ROLE EXPERIMENT
+
+All 14 extracted result records archived byte-for-byte. Actual returned ZIP not independently verified.
+Full 1,000-update BASE seed42 budget and selected checkpoint checked; BF16 aggregates match logged values.
+Role tags change speaker markers and text retained within the same 256-token budget.
+
+BF16 — existing contents-only BASE -> role-tag BASE (one seed):
+Pooled: risk F1 0.916831 -> 0.913725 (-0.003106); binary F1 0.976640 -> 0.978513; attack misses 31 -> 21; false alarms 4 -> 11; SCAM recall 0.8560 -> 0.8400.
+English: risk F1 0.924521 -> 0.921359 (-0.003162); binary F1 0.980143 -> 0.985260; attack misses 22 -> 13; false alarms 1 -> 4; SCAM recall 0.8640 -> 0.8470.
+Silver Kazakh: risk F1 0.893879 -> 0.888591 (-0.005289); binary F1 0.962962 -> 0.953065; attack misses 9 -> 8; false alarms 3 -> 7; SCAM recall 0.8367 -> 0.8231.
+
+FP32 — existing contents-only BASE -> role-tag BASE (one seed):
+Pooled: risk F1 0.918771 -> 0.913725 (-0.005046); binary F1 0.977299 -> 0.978513; attack misses 30 -> 21; false alarms 4 -> 11; SCAM recall 0.8580 -> 0.8400.
+English: risk F1 0.925333 -> 0.921359 (-0.003974); binary F1 0.981000 -> 0.985260; attack misses 21 -> 13; false alarms 1 -> 4; SCAM recall 0.8640 -> 0.8470.
+Silver Kazakh: risk F1 0.898544 -> 0.888591 (-0.009953); binary F1 0.962962 -> 0.953065; attack misses 9 -> 8; false alarms 3 -> 7; SCAM recall 0.8435 -> 0.8231.
+
+Truncated development inputs: 974 -> 1074 of 1,607.
+Role-model FP32/BF16 class-prediction flips: 0.
+Observed resource segment: 91.24 min, allocated 3618.65 MiB, reserved 3846.00 MiB.
+
+INTERPRETATION
+Role tags did not improve this single-seed three-class development comparison. Lower attack misses come with more false alarms; silver-Kazakh binary F1 and strict SCAM recall are also lower.
+Keep the contents-only baseline as the current context reference. These observations do not prove that all role-aware models are worse.
+
+LIMITATIONS
+- One seed selected after development screening; results use the same development set that selected checkpoints. They are exploratory, not independent confirmation or general architectural superiority.
+- Role tags consume the same 256-token budget and change retained content. This experiment does not isolate pure speaker-role semantics.
+- Source risk labels and silver Kazakh meaning remain incompletely reviewed; independent human review and fresh reviewed evaluation remain pending.
+- Matching BF16 reproduces logged aggregate metrics; original Trainer per-item predictions are unavailable, so their per-item identity is not established.
+- Model weights and checkpoint state remain on Windows. Their reported fingerprints are recorded, not independently replayed locally.
+- Delivered role-helper bytes are verified, but its executed Windows SHA was not recorded in the return. The frozen c9ed88 training-runner SHA is recorded and verified.
+- Only extracted development JSON/log files were supplied; the actual returned ZIP was not independently verified.
+- Training-file fingerprints are checked against pinned metadata without opening training/test corpora. No training or GPU inference is performed here.
+- Reported BF16 autocast is preserved; native BF16 support is false and no native-acceleration claim follows.
+- Recorded resource peaks/timing describe the reported execution segment; they do not supply historical Model B training memory or reconstruct earlier resumed segments.

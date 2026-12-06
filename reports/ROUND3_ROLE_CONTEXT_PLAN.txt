@@ -1,0 +1,81 @@
+ROUND 3 — ONE CONTROLLED SPEAKER-ROLE EXPERIMENT
+Prepared 3 December 2026 after the completed three-seed development comparison.
+
+COMPLETED 4 DECEMBER 2026
+The role-tag run completed1,000updates and selected checkpoint1000. Matching BF16
+pooled macro-F1 is.913725 versus.916831 for the contents-only seed42 reference;
+English is.921359 versus.924521; silver-Kazakh is.888591 versus.893879.
+Pooled attack misses improve31->21 but false alarms increase4->11 and exact SCAM
+recall falls.856->.840. Silver-KK binary macro-F1 falls.962962->.953065.
+Retain contents-only as the current reference; this one-seed result does not
+establish that role information is generally harmful. No further role replication
+is scheduled. The next length-only experiment is in reports/ROUND3_LONG_CONTEXT_PLAN.txt.
+Verified evidence: data/experiments/round3_2026-11-30/role_context_verified/RESULT_REVIEW.txt.
+The remaining text describes the completed experiment; do not rerun notebook19.
+
+WHY THIS EXPERIMENT
+The bilingual base has higher mean three-class development F1 than English additions
+across seeds42,0,1: .9196 versus .9165 pooled; .8984 versus .8901 on silver Kazakh.
+English additions still reduce attack misses with a false-alarm/strict-SCAM trade-off.
+These results motivate using BASE for the next three-class experiment. They do not
+establish independent test superiority, and no winning seed has been discarded.
+
+Current contents-only input removes explicit speaker identity. Test whether retaining
+the original system/user/assistant/tool roles helps distinguish quoted safety advice
+from a request or response. This is a hypothesis, not an established cause of errors.
+
+ONE NEW RUN
+  ID: context_roles_base_s42
+  Data: the identical bilingual BASE, 14,752 training conversations
+  Comparator: existing data_base_s42, never retrained or overwritten
+  Change: contents -> exact [ROLE] newline content serialization
+  Constants: same pinned XLM-R initialization, seed42, max256 head+tail,
+             1,000 optimizer updates, 100 warmup updates, selection every250,
+             recovery every50, batch1, accumulation32, Adafactor, LR2e-5,
+             BF16 autocast, unchanged runner, data and package environment
+  No historical test inference or new model installation.
+
+Seed42 preserves the original registered comparator; it was not chosen because it
+had the highest score. The three-seed replication results remain part of the record.
+
+Roles are recovered source messages, never guessed from lines. Only role/content
+enter the input; source labels, decisions and other annotation fields are excluded.
+Tags use existing subwords without changing the model vocabulary. They consume part
+of the same 256-token budget, changing both speaker information and retained content.
+A local Mac tokenizer-only check found974/1607 dev inputs over budget without tags,
+1074 with tags. This is a local diagnostic under different library versions, not
+verified Windows tokenizer parity or a model score. Do not interpret this experiment
+as isolating pure role semantics. Windows training records its actual input counts.
+
+The new sidecar freezes this amendment before its run. The old expanded-pool role
+run stays registered and deferred; it is not silently rewritten to mean this run.
+Longer input and sliding windows are deferred so only one input-format factor changes.
+
+WINDOWS STEPS
+1. Keep the original round3_gpu_bundle folder, existing kernel, all original models,
+   completed precision-audit folder and the files from notebook18. Compact return
+   archives alone cannot run the experiment because they contain no weights.
+2. Copy data/round3_role_context_tools.zip to Windows; extract its unique files into
+   that ORIGINAL bundle root. Do not create a nested second bundle.
+3. Open19_round3_role_context.ipynb. Select the same working CUDA environment.
+4. Run preflight, the single training cell, then development exports/package cells.
+   Do not rerun notebooks15–18. If interrupted, use the notebook's checked resume.
+5. Return round3_role_context_results.zip. Keep full weights/checkpoints on Windows.
+
+The helper verifies frozen source/data/environment and the existing base model.
+The model and maximum tensor size match completed runs; no redundant full-model smoke
+copy is needed. This does not replace the actual CUDA preflight/training on Windows.
+Prior jobs took about89minutes for fresh executions and149minutes for the resumed
+segment; plan roughly1.5–3hours plus export, with no runtime guarantee. Timing and
+memory are recorded for the actual execution segment. Do not change precision to
+speed this comparison; a speed experiment would require a separate protocol.
+
+INTERPRETATION AFTER RETURN
+Verify the complete1,000-update budget and selected checkpoint (possibly earlier),
+recompute dev metrics in matching BF16, and retain FP32 inference separately.
+Compare pooled/EN/silver-KK three-class F1, SCAM recall, attack misses, false alarms,
+truncation and cost with the existing seed42 baseline. This one-seed screen cannot
+establish robust superiority. Replicate a promising configuration before promotion.
+A positive development comparison alone does not establish a suitable confidence
+threshold or justify replacing Model B/UI behavior. Human review/fresh evaluation
+remain pending.

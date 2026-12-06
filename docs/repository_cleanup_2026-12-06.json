@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-06",
+  "scope": "Repository cleanup authorized by the user. Archive generated bundles and exact duplicate documents; retain experiment evidence and reproducible source.",
+  "local_archive_tracked": false,
+  "archived": [
+    {
+      "source": "data/experiments/deadline_2026-11-23/completed_cpu_results.zip",
+      "local_archive": "data/local_archive/repository_cleanup_2026-12-06/data/experiments/deadline_2026-11-23/completed_cpu_results.zip",
+      "bytes": 183663,
+      "sha256": "ba2927696e69980c913736f8541d9e6fec264233206f2b29678838fd4d7cf825",
+      "reason": "Generated result transfer ZIP; underlying result records and summarizer retained.",
+      "canonical_material": "data/experiments/deadline_2026-11-23/"
+    },
+    {
+      "source": "data/experiments/deadline_2026-11-23/defense/defense_pack.zip",
+      "local_archive": "data/local_archive/repository_cleanup_2026-12-06/data/experiments/deadline_2026-11-23/defense/defense_pack.zip",
+      "bytes": 366676,
+      "sha256": "e02df061243c978d0aa48c1d3dd92173cd72dad82e24b2a5bb66615f95c5415b",
+      "reason": "Generated defense bundle; unpacked evidence and historical builder retained.",
+      "canonical_material": "data/experiments/deadline_2026-11-23/defense/"
+    },
+    {
+      "source": "data/experiments/deadline_2026-11-23/improvements/improvement_results.zip",
+      "local_archive": "data/local_archive/repository_cleanup_2026-12-06/data/experiments/deadline_2026-11-23/improvements/improvement_results.zip",
+      "bytes": 129820,
+      "sha256": "b794ff5d55809e254935a0199c60222df586866acfd28c24f34440612ce4dbc6",
+      "reason": "Generated transfer ZIP; unpacked comparisons and metrics retained.",
+      "canonical_material": "data/experiments/deadline_2026-11-23/improvements/"
+    },
+    {
+      "source": "data/experiments/deadline_2026-11-23/submission/submission_pack.zip",
+      "local_archive": "data/local_archive/repository_cleanup_2026-12-06/data/experiments/deadline_2026-11-23/submission/submission_pack.zip",
+      "bytes": 453935,
+      "sha256": "0ccd1c5d7e5da7af77683e2076e74d6ed3223cdffb09df7ebda175dc59b1ed6d",
+      "reason": "Generated submission bundle; historical source artifacts and builders retained.",
+      "canonical_material": "data/experiments/deadline_2026-11-23/submission/"
+    },
+    {
+      "source": "data/experiments/round2_2026-11-24/submission/submission_pack.zip",
+      "local_archive": "data/local_archive/repository_cleanup_2026-12-06/data/experiments/round2_2026-11-24/submission/submission_pack.zip",
+      "bytes": 192803,
+      "sha256": "55751e2a941721aa399ed54e2e0853567bf2ebdc7dc50a71bee987f7a2216aa7",
+      "reason": "Generated submission bundle; historical source artifacts and builders retained.",
+      "canonical_material": "data/experiments/round2_2026-11-24/submission/"
+    },
+    {
+      "source": "data/experiments/round2_2026-11-24/submission_10min/defense_10min_pack.zip",
+      "local_archive": "data/local_archive/repository_cleanup_2026-12-06/data/experiments/round2_2026-11-24/submission_10min/defense_10min_pack.zip",
+      "bytes": 9806569,
+      "sha256": "911cb4d3c61b211d72f7de1e2487461a9d2b7e46306168359496f250395c7103",
+      "reason": "Generated defense bundle; source evidence and previous defense materials retained.",
+      "canonical_material": "data/experiments/round2_2026-11-24/submission_10min/"
+    },
+    {
+      "source": "data/ScamBench_KK_report.docx",
+      "local_archive": "data/local_archive/repository_cleanup_2026-12-06/data/ScamBench_KK_report.docx",
+      "bytes": 538015,
+      "sha256": "baf5520355fe03bc2e631ced1e02810441577dd051efbcb9e2c926fd8b95418c",
+      "reason": "Byte-identical duplicate of the canonical research report in docs/.",
+      "canonical_material": "docs/ScamBench_KK_Project_Report.docx"
+    },
+    {
+      "source": "data/ScamBench_KK_Technical_Documentation.docx",
+      "local_archive": "data/local_archive/repository_cleanup_2026-12-06/data/ScamBench_KK_Technical_Documentation.docx",
+      "bytes": 45648,
+      "sha256": "984a31f1ff78fb85663dad84799bd24e16d40330587e1e89a9a4eb0cae544762",
+      "reason": "Byte-identical duplicate of the canonical technical documentation in docs/.",
+      "canonical_material": "docs/ScamBench_KK_Technical_Documentation.docx"
+    }
+  ],
+  "previous_deck": {
+    "source": "data/ScamBench_KK_10min.pptx",
+    "destination": "docs/archive/ScamBench_KK_10min_pre_round3.pptx",
+    "bytes": 324989,
+    "sha256": "11f3d94dbf9801badb91ae52a82584647f07a9fa8ec21abd3d84a5af2f268d6b",
+    "reason": "Preserve the previous defense as a historical reference while the refined deck includes Round 3."
+  },
+  "preserved": [
+    "All canonical scripts and tests, including historical builder dependencies.",
+    "Original translations, silver corpus, import records and experiment metrics.",
+    "Ignored GPU bundles, model weights and training checkpoints.",
+    "Canonical docs/ research report and technical documentation.",
+    "Blinded review/fresh-evaluation tooling and local packages, deferred by the user."
+  ],
+  "excluded_generated_duplicates": [
+    "data/experiments/round3_2026-11-30/context_crossover_verified_initial/",
+    "data/experiments/round3_2026-11-30/development_fourway_v2/",
+    "data/experiments/round3_2026-11-30/role_token_budget/"
+  ],
+  "detailed_windows_exports": {
+    "policy": "Local returned/ records preserved byte-identically but excluded from public Git; compact verification receipts/hashes/summary tables remain committed",
+    "record_files": 173,
+    "local_bytes": 17018193
+  }
+}

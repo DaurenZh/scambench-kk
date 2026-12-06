@@ -1,0 +1,11 @@
+{
+  "score_export_sha256": "410df8ffb2b87337c3bb053b86b2753f4f94d0348f2030714fa4195fdae04a7e",
+  "manifest_sha256": "7c23fa4dbf934b7b50354dd7ea131feadc8f60360d634922daa54b9f73412865",
+  "selected_policy_sha256": "9b274fa110a34452d9b53e4c247336969228a3aa2fd98df88fa2b2c836635126",
+  "reference_predictions_sha256": {
+    "test_en": "e2e25b6032bb86dad5015f02f5d7420e3544f4c454bd5944e893320d10e497e0",
+    "test_kk": "17bbdd63ffc062fd5dcc1be23671015f4ce7c1929aa2d338377283876fbfa5e4"
+  },
+  "source_fingerprint_stage": "Recorded during post-freeze evaluation; test bytes do not enter the frozen selection fingerprint",
+  "script_sha256_at_provenance_export": "01a05140f56314f8433838a3c3942ffb16c97684ccefcaeefbe37a19b3241675"
+}

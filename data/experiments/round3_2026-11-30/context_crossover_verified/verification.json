@@ -1,0 +1,895 @@
+{
+  "schema": "round3-context-crossover-verification-v1",
+  "status": "All eight development cells and four native prediction checks verified",
+  "source_inventory_files": 29,
+  "source_file_sha256": {
+    "parent_plan.json": "1c75a09c4afb11b3aa0c1158ca59c72de6fccd85529ded465b1fd98e9ff9bc67",
+    "ROUND3_CONTEXT_CROSSOVER_PLAN.json": "49fae456089f1c3f18077f62b3fa2b8a615051f5ba8c50019b277d6c85eee8c0",
+    "native_references/long512_fp32.json": "58bf116b8562135d8d54ddfc7385af9f5a772314c41c80755d70f6e1c773c61c",
+    "native_references/long512_bf16.json": "27a7078befbf4547698402abe34e10d7ecb9774971f70a8511cad0601d16e166",
+    "native_references/base256_bf16.json": "0e500cf2b4b1426b7c645287f69a0552fdfa5ddb3f738c7b48df56b6497dc812",
+    "native_references/base256_fp32.json": "7a05bbfb80e892c88cde87d924922d8c7f3ac11b8eeef10c3e26ab433827718d",
+    "references/precision_audit.json": "32f81633861b4d68b35109516a199919c778b56a461ad2babdd98825788e5ab8",
+    "references/long_context_summary.json": "382bac05c6c0c384958a0541dab9e3dbabc1ec9fc843517b4261216e2712c0e0",
+    "source_metadata/long512/validation_metrics.json": "ad3432b7020986338e2c17b9f5a9e4b4df9729e876e7e31c21da60f1c57c47a8",
+    "source_metadata/long512/training_log.json": "e7b5404e67d264b35178ccc889f6ea1bf9791d3ecb0218bc2bcdb9afe4b60edf",
+    "source_metadata/long512/training_summary.json": "a5d7830e23f4d0a0c5d3fb03cdadd4565e7ad0f2d222339a57b6a74fce65db8e",
+    "source_metadata/long512/training_resources.json": "ca70321f9a21ce5cce81661fcc377a7890971db758a5beadb6eb8361be3853e7",
+    "source_metadata/long512/run.json": "46f58abe108c02fddb90f3aca6aa9e3b4043508b87839ea513d1a2be314ceaa5",
+    "source_metadata/base256/validation_metrics.json": "e9c09b5f5317c563b728f05ed6381bf3e3366dd661b625a8324df073f125454c",
+    "source_metadata/base256/config.json": "7947657c498d2ca56f9dbe0a9cb4ebb9c14f403f86bc61537c83ad22756d478e",
+    "source_metadata/base256/training_log.json": "1eee1bc8fa90201f52d1ad5838629a1611baf0498dfd15f69b65b341d36353cb",
+    "source_metadata/base256/training_summary.json": "7584ff54ab796bd36f8b18f4545f5cdd144eca14ae60423a452a262fc9a2cf7c",
+    "source_metadata/base256/training_resources.json": "3e081d1e463a9acc5e36efee5c358c6692811abeb6f03f85683e4e5b97a5d51a",
+    "source_metadata/base256/run.json": "acf66afc8acb91f20366f44384188ff89ed32ad2da62227a3c23faa6df506d2a",
+    "outputs/long512_eval512_fp32.json": "01634dce9cef0c90422e18601e64d2228f16418c2534da68c473c7a2305e5bc7",
+    "outputs/base256_eval256_fp32.json": "906c792c3c939bdb68cc8df431a85096b173c525b96cef42212e1f728ff45842",
+    "outputs/report.json": "e630b7991127baf652b45c220d19ce6acc5088e26ad26faa189a4b4b8ca821bd",
+    "outputs/console.log": "375c58a6254b3acf334ebc63d49b9514f5b55fef918d26b6230e60ffbffbaec1",
+    "outputs/base256_eval256_bf16.json": "be8606152b8a96200d33d9a92066465df400c2397d7e8028a74a2a0698f7691e",
+    "outputs/long512_eval512_bf16.json": "a20ca6d38e62c6bcce2091418533e67f8d87a36dd092d5c502dc582f11dacb5a",
+    "outputs/base256_eval512_bf16.json": "25355de9620912aaaf3183a8060c6f2bbb0bce405110ac61fba5760545e289c2",
+    "outputs/long512_eval256_bf16.json": "2317333ba3d971d808c00c3a87f50d05131c2a9e58043238c9c2117130b1991f",
+    "outputs/long512_eval256_fp32.json": "05259509c89765f8e64b4ab3898be58ce42702dd0e3050a981cf0a32f4d3e55f",
+    "outputs/base256_eval512_fp32.json": "c80e99d965ef431b41d64429c3cfe07c8edc902c0f6c406883b0732fc56d3719"
+  },
+  "importer_script_sha256": "68fc32d55a1d5ac580c8db99d51f6c4a89023c09f22b6699f7285c138b7a5834",
+  "sidecar_sha256": "49fae456089f1c3f18077f62b3fa2b8a615051f5ba8c50019b277d6c85eee8c0",
+  "delivered_and_recorded_executed_helper_sha256": "6cd0320f48f15153c3e8f6c8845e3b58c6907ec0cd2693bf28dddbeb3fb14861",
+  "training_runner_sha256": "c9ed88dd36a01c233c298c7cbd2c2df7bee7b58ab174aca43ed96f27b57cdf5d",
+  "parameter_updates": 0,
+  "cells": {
+    "base256_eval256_fp32": {
+      "model_id": "base256",
+      "training_max_length": 256,
+      "evaluation_max_length": 256,
+      "precision": "fp32",
+      "native": true,
+      "metrics": {
+        "macro_f1": 0.9187708200411452,
+        "binary_macro_f1": 0.9772993176250826,
+        "accuracy": 0.9215930304915992,
+        "attack_misses": 30,
+        "legitimate_false_alarms": 4,
+        "scam_recall": 0.858,
+        "en_macro_f1": 0.9253328620633683,
+        "en_binary_macro_f1": 0.9810001515641131,
+        "en_accuracy": 0.9304635761589404,
+        "en_attack_misses": 21,
+        "en_legitimate_false_alarms": 1,
+        "en_scam_recall": 0.8640226628895185,
+        "kk_macro_f1": 0.8985435464038932,
+        "kk_binary_macro_f1": 0.9629618169441179,
+        "kk_accuracy": 0.8947368421052632,
+        "kk_attack_misses": 9,
+        "kk_legitimate_false_alarms": 3,
+        "kk_scam_recall": 0.8435374149659864
+      },
+      "token_counts": {
+        "dev_en": {
+          "rows": 1208,
+          "truncated": 722,
+          "windows": 1208
+        },
+        "dev_silver": {
+          "rows": 399,
+          "truncated": 252,
+          "windows": 399
+        }
+      },
+      "resources": {
+        "synchronized_wall_seconds": 45.26930519999587,
+        "peak_allocated_bytes": 1129699840,
+        "peak_reserved_bytes": 1176502272,
+        "scope": "This inference cell, including tokenization; not training or a warmed latency benchmark."
+      }
+    },
+    "base256_eval256_bf16": {
+      "model_id": "base256",
+      "training_max_length": 256,
+      "evaluation_max_length": 256,
+      "precision": "bf16",
+      "native": true,
+      "metrics": {
+        "macro_f1": 0.9168310254010748,
+        "binary_macro_f1": 0.9766397740605759,
+        "accuracy": 0.9197261978842564,
+        "attack_misses": 31,
+        "legitimate_false_alarms": 4,
+        "scam_recall": 0.856,
+        "en_macro_f1": 0.9245210750222531,
+        "en_binary_macro_f1": 0.9801434922840201,
+        "en_accuracy": 0.929635761589404,
+        "en_attack_misses": 22,
+        "en_legitimate_false_alarms": 1,
+        "en_scam_recall": 0.8640226628895185,
+        "kk_macro_f1": 0.8938794890001097,
+        "kk_binary_macro_f1": 0.9629618169441179,
+        "kk_accuracy": 0.8897243107769424,
+        "kk_attack_misses": 9,
+        "kk_legitimate_false_alarms": 3,
+        "kk_scam_recall": 0.8367346938775511
+      },
+      "token_counts": {
+        "dev_en": {
+          "rows": 1208,
+          "truncated": 722,
+          "windows": 1208
+        },
+        "dev_silver": {
+          "rows": 399,
+          "truncated": 252,
+          "windows": 399
+        }
+      },
+      "resources": {
+        "synchronized_wall_seconds": 48.72747040000104,
+        "peak_allocated_bytes": 1332120576,
+        "peak_reserved_bytes": 1346371584,
+        "scope": "This inference cell, including tokenization; not training or a warmed latency benchmark."
+      }
+    },
+    "base256_eval512_fp32": {
+      "model_id": "base256",
+      "training_max_length": 256,
+      "evaluation_max_length": 512,
+      "precision": "fp32",
+      "native": false,
+      "metrics": {
+        "macro_f1": 0.8908337903249001,
+        "binary_macro_f1": 0.9700274173593539,
+        "accuracy": 0.8948350964530181,
+        "attack_misses": 39,
+        "legitimate_false_alarms": 6,
+        "scam_recall": 0.822,
+        "en_macro_f1": 0.8947728611680813,
+        "en_binary_macro_f1": 0.9733104315816107,
+        "en_accuracy": 0.902317880794702,
+        "en_attack_misses": 30,
+        "en_legitimate_false_alarms": 1,
+        "en_scam_recall": 0.8130311614730878,
+        "kk_macro_f1": 0.8769263144263144,
+        "kk_binary_macro_f1": 0.9565548780487805,
+        "kk_accuracy": 0.8721804511278195,
+        "kk_attack_misses": 9,
+        "kk_legitimate_false_alarms": 5,
+        "kk_scam_recall": 0.8435374149659864
+      },
+      "token_counts": {
+        "dev_en": {
+          "rows": 1208,
+          "truncated": 357,
+          "windows": 1208
+        },
+        "dev_silver": {
+          "rows": 399,
+          "truncated": 126,
+          "windows": 399
+        }
+      },
+      "resources": {
+        "synchronized_wall_seconds": 63.11802270000044,
+        "peak_allocated_bytes": 1141373440,
+        "peak_reserved_bytes": 1197473792,
+        "scope": "This inference cell, including tokenization; not training or a warmed latency benchmark."
+      }
+    },
+    "base256_eval512_bf16": {
+      "model_id": "base256",
+      "training_max_length": 256,
+      "evaluation_max_length": 512,
+      "precision": "bf16",
+      "native": false,
+      "metrics": {
+        "macro_f1": 0.8914982491308567,
+        "binary_macro_f1": 0.9700274173593539,
+        "accuracy": 0.895457373988799,
+        "attack_misses": 39,
+        "legitimate_false_alarms": 6,
+        "scam_recall": 0.824,
+        "en_macro_f1": 0.8957101605358146,
+        "en_binary_macro_f1": 0.9733104315816107,
+        "en_accuracy": 0.9031456953642384,
+        "en_attack_misses": 30,
+        "en_legitimate_false_alarms": 1,
+        "en_scam_recall": 0.8158640226628895,
+        "kk_macro_f1": 0.8769263144263144,
+        "kk_binary_macro_f1": 0.9565548780487805,
+        "kk_accuracy": 0.8721804511278195,
+        "kk_attack_misses": 9,
+        "kk_legitimate_false_alarms": 5,
+        "kk_scam_recall": 0.8435374149659864
+      },
+      "token_counts": {
+        "dev_en": {
+          "rows": 1208,
+          "truncated": 357,
+          "windows": 1208
+        },
+        "dev_silver": {
+          "rows": 399,
+          "truncated": 126,
+          "windows": 399
+        }
+      },
+      "resources": {
+        "synchronized_wall_seconds": 78.9872311000072,
+        "peak_allocated_bytes": 1369876480,
+        "peak_reserved_bytes": 1402994688,
+        "scope": "This inference cell, including tokenization; not training or a warmed latency benchmark."
+      }
+    },
+    "long512_eval256_fp32": {
+      "model_id": "long512",
+      "training_max_length": 512,
+      "evaluation_max_length": 256,
+      "precision": "fp32",
+      "native": false,
+      "metrics": {
+        "macro_f1": 0.8894793174042445,
+        "binary_macro_f1": 0.9620862712309886,
+        "accuracy": 0.8929682638456752,
+        "attack_misses": 47,
+        "legitimate_false_alarms": 10,
+        "scam_recall": 0.848,
+        "en_macro_f1": 0.9021739790368821,
+        "en_binary_macro_f1": 0.9681661264395077,
+        "en_accuracy": 0.9081125827814569,
+        "en_attack_misses": 34,
+        "en_legitimate_false_alarms": 3,
+        "en_scam_recall": 0.8555240793201133,
+        "kk_macro_f1": 0.8514605515521233,
+        "kk_binary_macro_f1": 0.938269694906863,
+        "kk_accuracy": 0.8471177944862155,
+        "kk_attack_misses": 13,
+        "kk_legitimate_false_alarms": 7,
+        "kk_scam_recall": 0.8299319727891157
+      },
+      "token_counts": {
+        "dev_en": {
+          "rows": 1208,
+          "truncated": 722,
+          "windows": 1208
+        },
+        "dev_silver": {
+          "rows": 399,
+          "truncated": 252,
+          "windows": 399
+        }
+      },
+      "resources": {
+        "synchronized_wall_seconds": 46.679944399991655,
+        "peak_allocated_bytes": 1130355200,
+        "peak_reserved_bytes": 1176502272,
+        "scope": "This inference cell, including tokenization; not training or a warmed latency benchmark."
+      }
+    },
+    "long512_eval256_bf16": {
+      "model_id": "long512",
+      "training_max_length": 512,
+      "evaluation_max_length": 256,
+      "precision": "bf16",
+      "native": false,
+      "metrics": {
+        "macro_f1": 0.888896587612184,
+        "binary_macro_f1": 0.9607559649583917,
+        "accuracy": 0.8923459863098943,
+        "attack_misses": 48,
+        "legitimate_false_alarms": 11,
+        "scam_recall": 0.848,
+        "en_macro_f1": 0.9021739790368821,
+        "en_binary_macro_f1": 0.9681661264395077,
+        "en_accuracy": 0.9081125827814569,
+        "en_attack_misses": 34,
+        "en_legitimate_false_alarms": 3,
+        "en_scam_recall": 0.8555240793201133,
+        "kk_macro_f1": 0.8484842057725923,
+        "kk_binary_macro_f1": 0.9320966643975493,
+        "kk_accuracy": 0.8446115288220551,
+        "kk_attack_misses": 14,
+        "kk_legitimate_false_alarms": 8,
+        "kk_scam_recall": 0.8299319727891157
+      },
+      "token_counts": {
+        "dev_en": {
+          "rows": 1208,
+          "truncated": 722,
+          "windows": 1208
+        },
+        "dev_silver": {
+          "rows": 399,
+          "truncated": 252,
+          "windows": 399
+        }
+      },
+      "resources": {
+        "synchronized_wall_seconds": 49.34852929999761,
+        "peak_allocated_bytes": 1332120576,
+        "peak_reserved_bytes": 1346371584,
+        "scope": "This inference cell, including tokenization; not training or a warmed latency benchmark."
+      }
+    },
+    "long512_eval512_fp32": {
+      "model_id": "long512",
+      "training_max_length": 512,
+      "evaluation_max_length": 512,
+      "precision": "fp32",
+      "native": true,
+      "metrics": {
+        "macro_f1": 0.8971576894136147,
+        "binary_macro_f1": 0.9625845249142694,
+        "accuracy": 0.8998133167392657,
+        "attack_misses": 40,
+        "legitimate_false_alarms": 16,
+        "scam_recall": 0.848,
+        "en_macro_f1": 0.9037174209874288,
+        "en_binary_macro_f1": 0.9688427809938671,
+        "en_accuracy": 0.9089403973509934,
+        "en_attack_misses": 25,
+        "en_legitimate_false_alarms": 11,
+        "en_scam_recall": 0.8441926345609065,
+        "kk_macro_f1": 0.874610824090602,
+        "kk_binary_macro_f1": 0.9389161053276178,
+        "kk_accuracy": 0.8721804511278195,
+        "kk_attack_misses": 15,
+        "kk_legitimate_false_alarms": 5,
+        "kk_scam_recall": 0.8571428571428571
+      },
+      "token_counts": {
+        "dev_en": {
+          "rows": 1208,
+          "truncated": 357,
+          "windows": 1208
+        },
+        "dev_silver": {
+          "rows": 399,
+          "truncated": 126,
+          "windows": 399
+        }
+      },
+      "resources": {
+        "synchronized_wall_seconds": 62.2136160999944,
+        "peak_allocated_bytes": 1141373440,
+        "peak_reserved_bytes": 1197473792,
+        "scope": "This inference cell, including tokenization; not training or a warmed latency benchmark."
+      }
+    },
+    "long512_eval512_bf16": {
+      "model_id": "long512",
+      "training_max_length": 512,
+      "evaluation_max_length": 512,
+      "precision": "bf16",
+      "native": true,
+      "metrics": {
+        "macro_f1": 0.8971232022207506,
+        "binary_macro_f1": 0.9625845249142694,
+        "accuracy": 0.8998133167392657,
+        "attack_misses": 40,
+        "legitimate_false_alarms": 16,
+        "scam_recall": 0.848,
+        "en_macro_f1": 0.9044490332605507,
+        "en_binary_macro_f1": 0.9697191718179168,
+        "en_accuracy": 0.9097682119205298,
+        "en_attack_misses": 25,
+        "en_legitimate_false_alarms": 10,
+        "en_scam_recall": 0.8441926345609065,
+        "kk_macro_f1": 0.8720123855848576,
+        "kk_binary_macro_f1": 0.9356950445506942,
+        "kk_accuracy": 0.8696741854636592,
+        "kk_attack_misses": 15,
+        "kk_legitimate_false_alarms": 6,
+        "kk_scam_recall": 0.8571428571428571
+      },
+      "token_counts": {
+        "dev_en": {
+          "rows": 1208,
+          "truncated": 357,
+          "windows": 1208
+        },
+        "dev_silver": {
+          "rows": 399,
+          "truncated": 126,
+          "windows": 399
+        }
+      },
+      "resources": {
+        "synchronized_wall_seconds": 78.53012379999564,
+        "peak_allocated_bytes": 1369876480,
+        "peak_reserved_bytes": 1402994688,
+        "scope": "This inference cell, including tokenization; not training or a warmed latency benchmark."
+      }
+    }
+  },
+  "native_checks": {
+    "base256_eval256_fp32": {
+      "passed": true,
+      "class_prediction_mismatches": 0,
+      "metric_differences": {
+        "macro_f1": 0.0,
+        "binary_macro_f1": 0.0,
+        "accuracy": 0.0,
+        "attack_misses": 0,
+        "legitimate_false_alarms": 0,
+        "scam_recall": 0.0,
+        "en_macro_f1": 0.0,
+        "en_binary_macro_f1": 0.0,
+        "en_accuracy": 0.0,
+        "en_attack_misses": 0,
+        "en_legitimate_false_alarms": 0,
+        "en_scam_recall": 0.0,
+        "kk_macro_f1": 0.0,
+        "kk_binary_macro_f1": 0.0,
+        "kk_accuracy": 0.0,
+        "kk_attack_misses": 0,
+        "kk_legitimate_false_alarms": 0,
+        "kk_scam_recall": 0.0
+      },
+      "max_absolute_logit_difference": 0.0,
+      "logit_scope": "Diagnostic numerical difference only; bitwise logits are not required."
+    },
+    "base256_eval256_bf16": {
+      "passed": true,
+      "class_prediction_mismatches": 0,
+      "metric_differences": {
+        "macro_f1": 0.0,
+        "binary_macro_f1": 0.0,
+        "accuracy": 0.0,
+        "attack_misses": 0,
+        "legitimate_false_alarms": 0,
+        "scam_recall": 0.0,
+        "en_macro_f1": 0.0,
+        "en_binary_macro_f1": 0.0,
+        "en_accuracy": 0.0,
+        "en_attack_misses": 0,
+        "en_legitimate_false_alarms": 0,
+        "en_scam_recall": 0.0,
+        "kk_macro_f1": 0.0,
+        "kk_binary_macro_f1": 0.0,
+        "kk_accuracy": 0.0,
+        "kk_attack_misses": 0,
+        "kk_legitimate_false_alarms": 0,
+        "kk_scam_recall": 0.0
+      },
+      "max_absolute_logit_difference": 0.0,
+      "logit_scope": "Diagnostic numerical difference only; bitwise logits are not required."
+    },
+    "long512_eval512_fp32": {
+      "passed": true,
+      "class_prediction_mismatches": 0,
+      "metric_differences": {
+        "macro_f1": 0.0,
+        "binary_macro_f1": 0.0,
+        "accuracy": 0.0,
+        "attack_misses": 0,
+        "legitimate_false_alarms": 0,
+        "scam_recall": 0.0,
+        "en_macro_f1": 0.0,
+        "en_binary_macro_f1": 0.0,
+        "en_accuracy": 0.0,
+        "en_attack_misses": 0,
+        "en_legitimate_false_alarms": 0,
+        "en_scam_recall": 0.0,
+        "kk_macro_f1": 0.0,
+        "kk_binary_macro_f1": 0.0,
+        "kk_accuracy": 0.0,
+        "kk_attack_misses": 0,
+        "kk_legitimate_false_alarms": 0,
+        "kk_scam_recall": 0.0
+      },
+      "max_absolute_logit_difference": 0.0,
+      "logit_scope": "Diagnostic numerical difference only; bitwise logits are not required."
+    },
+    "long512_eval512_bf16": {
+      "passed": true,
+      "class_prediction_mismatches": 0,
+      "metric_differences": {
+        "macro_f1": 0.0,
+        "binary_macro_f1": 0.0,
+        "accuracy": 0.0,
+        "attack_misses": 0,
+        "legitimate_false_alarms": 0,
+        "scam_recall": 0.0,
+        "en_macro_f1": 0.0,
+        "en_binary_macro_f1": 0.0,
+        "en_accuracy": 0.0,
+        "en_attack_misses": 0,
+        "en_legitimate_false_alarms": 0,
+        "en_scam_recall": 0.0,
+        "kk_macro_f1": 0.0,
+        "kk_binary_macro_f1": 0.0,
+        "kk_accuracy": 0.0,
+        "kk_attack_misses": 0,
+        "kk_legitimate_false_alarms": 0,
+        "kk_scam_recall": 0.0
+      },
+      "max_absolute_logit_difference": 0.0,
+      "logit_scope": "Diagnostic numerical difference only; bitwise logits are not required."
+    }
+  },
+  "contrasts": {
+    "within_model_crossed_minus_native": {
+      "fp32": {
+        "base256": {
+          "macro_f1": -0.02793702971624512,
+          "binary_macro_f1": -0.007271900265728659,
+          "accuracy": -0.026757934038581177,
+          "attack_misses": 9,
+          "legitimate_false_alarms": 2,
+          "scam_recall": -0.03600000000000003,
+          "en_macro_f1": -0.030560000895286987,
+          "en_binary_macro_f1": -0.007689719982502452,
+          "en_accuracy": -0.028145695364238388,
+          "en_attack_misses": 9,
+          "en_legitimate_false_alarms": 0,
+          "en_scam_recall": -0.05099150141643061,
+          "kk_macro_f1": -0.02161723197757881,
+          "kk_binary_macro_f1": -0.0064069388953373885,
+          "kk_accuracy": -0.022556390977443663,
+          "kk_attack_misses": 0,
+          "kk_legitimate_false_alarms": 2,
+          "kk_scam_recall": 0.0
+        },
+        "long512": {
+          "macro_f1": -0.007678372009370271,
+          "binary_macro_f1": -0.0004982536832808249,
+          "accuracy": -0.0068450528935904975,
+          "attack_misses": 7,
+          "legitimate_false_alarms": -6,
+          "scam_recall": 0.0,
+          "en_macro_f1": -0.0015434419505466757,
+          "en_binary_macro_f1": -0.0006766545543593905,
+          "en_accuracy": -0.0008278145695365113,
+          "en_attack_misses": 9,
+          "en_legitimate_false_alarms": -8,
+          "en_scam_recall": 0.011331444759206777,
+          "kk_macro_f1": -0.023150272538478678,
+          "kk_binary_macro_f1": -0.0006464104207548615,
+          "kk_accuracy": -0.02506265664160401,
+          "kk_attack_misses": -2,
+          "kk_legitimate_false_alarms": 2,
+          "kk_scam_recall": -0.027210884353741416
+        }
+      },
+      "bf16": {
+        "base256": {
+          "macro_f1": -0.025332776270218016,
+          "binary_macro_f1": -0.006612356701221955,
+          "accuracy": -0.02426882389545737,
+          "attack_misses": 8,
+          "legitimate_false_alarms": 2,
+          "scam_recall": -0.03200000000000003,
+          "en_macro_f1": -0.028810914486438466,
+          "en_binary_macro_f1": -0.00683306070240941,
+          "en_accuracy": -0.026490066225165587,
+          "en_attack_misses": 8,
+          "en_legitimate_false_alarms": 0,
+          "en_scam_recall": -0.04815864022662897,
+          "kk_macro_f1": -0.016953174573795304,
+          "kk_binary_macro_f1": -0.0064069388953373885,
+          "kk_accuracy": -0.01754385964912286,
+          "kk_attack_misses": 0,
+          "kk_legitimate_false_alarms": 2,
+          "kk_scam_recall": 0.006802721088435382
+        },
+        "long512": {
+          "macro_f1": -0.008226614608566551,
+          "binary_macro_f1": -0.0018285599558777177,
+          "accuracy": -0.0074673304293714216,
+          "attack_misses": 8,
+          "legitimate_false_alarms": -5,
+          "scam_recall": 0.0,
+          "en_macro_f1": -0.0022750542236685822,
+          "en_binary_macro_f1": -0.001553045378409057,
+          "en_accuracy": -0.0016556291390729116,
+          "en_attack_misses": 9,
+          "en_legitimate_false_alarms": -7,
+          "en_scam_recall": 0.011331444759206777,
+          "kk_macro_f1": -0.023528179812265293,
+          "kk_binary_macro_f1": -0.0035983801531448423,
+          "kk_accuracy": -0.02506265664160401,
+          "kk_attack_misses": -1,
+          "kk_legitimate_false_alarms": 2,
+          "kk_scam_recall": -0.027210884353741416
+        }
+      }
+    },
+    "between_models_long_minus_base_at_fixed_cap": {
+      "fp32": {
+        "256": {
+          "macro_f1": -0.029291502636900724,
+          "binary_macro_f1": -0.015213046394094043,
+          "accuracy": -0.02862476664592406,
+          "attack_misses": 17,
+          "legitimate_false_alarms": 6,
+          "scam_recall": -0.010000000000000009,
+          "en_macro_f1": -0.023158883026486166,
+          "en_binary_macro_f1": -0.012834025124605408,
+          "en_accuracy": -0.022350993377483475,
+          "en_attack_misses": 13,
+          "en_legitimate_false_alarms": 2,
+          "en_scam_recall": -0.008498583569405138,
+          "kk_macro_f1": -0.04708299485176992,
+          "kk_binary_macro_f1": -0.024692122037254904,
+          "kk_accuracy": -0.04761904761904767,
+          "kk_attack_misses": 4,
+          "kk_legitimate_false_alarms": 4,
+          "kk_scam_recall": -0.013605442176870763
+        },
+        "512": {
+          "macro_f1": 0.0063238990887146684,
+          "binary_macro_f1": -0.007442892445084559,
+          "accuracy": 0.004978220286247614,
+          "attack_misses": 1,
+          "legitimate_false_alarms": 10,
+          "scam_recall": 0.026000000000000023,
+          "en_macro_f1": 0.008944559819347497,
+          "en_binary_macro_f1": -0.004467650587743566,
+          "en_accuracy": 0.0066225165562914245,
+          "en_attack_misses": -5,
+          "en_legitimate_false_alarms": 10,
+          "en_scam_recall": 0.031161473087818692,
+          "kk_macro_f1": -0.0023154903357124335,
+          "kk_binary_macro_f1": -0.017638772721162654,
+          "kk_accuracy": 0.0,
+          "kk_attack_misses": 6,
+          "kk_legitimate_false_alarms": 0,
+          "kk_scam_recall": 0.013605442176870652
+        }
+      },
+      "bf16": {
+        "256": {
+          "macro_f1": -0.02793443778889071,
+          "binary_macro_f1": -0.015883809102184232,
+          "accuracy": -0.0273802115743621,
+          "attack_misses": 17,
+          "legitimate_false_alarms": 7,
+          "scam_recall": -0.008000000000000007,
+          "en_macro_f1": -0.02234709598537099,
+          "en_binary_macro_f1": -0.011977365844512367,
+          "en_accuracy": -0.021523178807947074,
+          "en_attack_misses": 12,
+          "en_legitimate_false_alarms": 2,
+          "en_scam_recall": -0.008498583569405138,
+          "kk_macro_f1": -0.0453952832275174,
+          "kk_binary_macro_f1": -0.03086515254656852,
+          "kk_accuracy": -0.045112781954887216,
+          "kk_attack_misses": 5,
+          "kk_legitimate_false_alarms": 5,
+          "kk_scam_recall": -0.006802721088435382
+        },
+        "512": {
+          "macro_f1": 0.005624953089893858,
+          "binary_macro_f1": -0.007442892445084559,
+          "accuracy": 0.00435594275046669,
+          "attack_misses": 1,
+          "legitimate_false_alarms": 10,
+          "scam_recall": 0.02400000000000002,
+          "en_macro_f1": 0.008738872724736058,
+          "en_binary_macro_f1": -0.003591259763693899,
+          "en_accuracy": 0.0066225165562914245,
+          "en_attack_misses": -5,
+          "en_legitimate_false_alarms": 9,
+          "en_scam_recall": 0.028328611898017053,
+          "kk_macro_f1": -0.004913928841456805,
+          "kk_binary_macro_f1": -0.02085983349808629,
+          "kk_accuracy": -0.0025062656641603454,
+          "kk_attack_misses": 6,
+          "kk_legitimate_false_alarms": 1,
+          "kk_scam_recall": 0.013605442176870652
+        }
+      }
+    },
+    "scope": "Descriptive differences for two fitted models on reused development; not causal effects or independent confirmation"
+  },
+  "metric_values_recomputed": 144,
+  "native_class_comparisons": 6428,
+  "total_cell_predictions": 12856,
+  "native_source_models": {
+    "base256": {
+      "id": "data_base_s42",
+      "dataset": "base",
+      "seed": 42,
+      "updates": 1000,
+      "selected_checkpoint": "checkpoint-1000",
+      "selected_update": 1000,
+      "train_rows": 14752,
+      "dev_rows": 1607,
+      "actual_epoch": 2.1691973969631237,
+      "validation": {
+        "eval_loss": 0.2770869731903076,
+        "eval_macro_f1": 0.9168310254010748,
+        "eval_binary_macro_f1": 0.9766397740605759,
+        "eval_accuracy": 0.9197261978842564,
+        "eval_attack_misses": 31,
+        "eval_legitimate_false_alarms": 4,
+        "eval_scam_recall": 0.856,
+        "eval_en_macro_f1": 0.9245210750222531,
+        "eval_en_binary_macro_f1": 0.9801434922840201,
+        "eval_en_accuracy": 0.929635761589404,
+        "eval_en_attack_misses": 22,
+        "eval_en_legitimate_false_alarms": 1,
+        "eval_en_scam_recall": 0.8640226628895185,
+        "eval_kk_macro_f1": 0.8938794890001097,
+        "eval_kk_binary_macro_f1": 0.9629618169441179,
+        "eval_kk_accuracy": 0.8897243107769424,
+        "eval_kk_attack_misses": 9,
+        "eval_kk_legitimate_false_alarms": 3,
+        "eval_kk_scam_recall": 0.8367346938775511,
+        "eval_runtime": 62.5092,
+        "eval_samples_per_second": 25.708,
+        "eval_steps_per_second": 25.708,
+        "epoch": 2.1691973969631237
+      },
+      "curve": [
+        {
+          "step": 250,
+          "epoch": 0.5422993492407809,
+          "pooled_f1": 0.7512081350163354,
+          "en_f1": 0.7621287345121276,
+          "silver_kk_f1": 0.713994335432076,
+          "loss": 0.5796217322349548
+        },
+        {
+          "step": 500,
+          "epoch": 1.0845986984815619,
+          "pooled_f1": 0.9012519322066184,
+          "en_f1": 0.9153134134391013,
+          "silver_kk_f1": 0.8592664092664094,
+          "loss": 0.32467612624168396
+        },
+        {
+          "step": 750,
+          "epoch": 1.6268980477223427,
+          "pooled_f1": 0.9077949030025708,
+          "en_f1": 0.917995553694304,
+          "silver_kk_f1": 0.8751643418310086,
+          "loss": 0.3103490173816681
+        },
+        {
+          "step": 1000,
+          "epoch": 2.1691973969631237,
+          "pooled_f1": 0.9168310254010748,
+          "en_f1": 0.9245210750222531,
+          "silver_kk_f1": 0.8938794890001097,
+          "loss": 0.2770869731903076
+        }
+      ],
+      "resources": {
+        "reported_gpu": "NVIDIA GeForce GTX 1650 Ti",
+        "reported_mixed_precision": "bf16",
+        "wall_minutes": 88.25053090666673,
+        "allocated_MiB": 3618.6494140625,
+        "reserved_MiB": 3846.0,
+        "resumed_segment": false,
+        "scope": "Current Trainer.train execution segment, including scheduled validation and loaded weights; excludes final serialization/test/UI."
+      }
+    },
+    "long512": {
+      "id": "context_long512_base_s42",
+      "dataset": "base",
+      "seed": 42,
+      "updates": 1000,
+      "selected_checkpoint": "checkpoint-1000",
+      "selected_update": 1000,
+      "train_rows": 14752,
+      "dev_rows": 1607,
+      "actual_epoch": 2.1691973969631237,
+      "validation": {
+        "eval_loss": 0.3426002562046051,
+        "eval_macro_f1": 0.8971232022207506,
+        "eval_binary_macro_f1": 0.9625845249142694,
+        "eval_accuracy": 0.8998133167392657,
+        "eval_attack_misses": 40,
+        "eval_legitimate_false_alarms": 16,
+        "eval_scam_recall": 0.848,
+        "eval_en_macro_f1": 0.9044490332605507,
+        "eval_en_binary_macro_f1": 0.9697191718179168,
+        "eval_en_accuracy": 0.9097682119205298,
+        "eval_en_attack_misses": 25,
+        "eval_en_legitimate_false_alarms": 10,
+        "eval_en_scam_recall": 0.8441926345609065,
+        "eval_kk_macro_f1": 0.8720123855848576,
+        "eval_kk_binary_macro_f1": 0.9356950445506942,
+        "eval_kk_accuracy": 0.8696741854636592,
+        "eval_kk_attack_misses": 15,
+        "eval_kk_legitimate_false_alarms": 6,
+        "eval_kk_scam_recall": 0.8571428571428571,
+        "eval_runtime": 92.7728,
+        "eval_samples_per_second": 17.322,
+        "eval_steps_per_second": 17.322,
+        "epoch": 2.1691973969631237
+      },
+      "curve": [
+        {
+          "step": 250,
+          "epoch": 0.5422993492407809,
+          "pooled_f1": 0.7316448429451525,
+          "en_f1": 0.7328889242707995,
+          "silver_kk_f1": 0.7216315206173253,
+          "loss": 0.6526302099227905
+        },
+        {
+          "step": 500,
+          "epoch": 1.0845986984815619,
+          "pooled_f1": 0.8791267864449471,
+          "en_f1": 0.8838208047451176,
+          "silver_kk_f1": 0.8615787382206618,
+          "loss": 0.3878730535507202
+        },
+        {
+          "step": 750,
+          "epoch": 1.6268980477223427,
+          "pooled_f1": 0.8822235902041781,
+          "en_f1": 0.8904610542871877,
+          "silver_kk_f1": 0.8561167227833894,
+          "loss": 0.37619921565055847
+        },
+        {
+          "step": 1000,
+          "epoch": 2.1691973969631237,
+          "pooled_f1": 0.8971232022207506,
+          "en_f1": 0.9044490332605507,
+          "silver_kk_f1": 0.8720123855848576,
+          "loss": 0.3426002562046051
+        }
+      ],
+      "resources": {
+        "reported_gpu": "NVIDIA GeForce GTX 1650 Ti",
+        "reported_mixed_precision": "bf16",
+        "wall_minutes": 125.6109361383334,
+        "allocated_MiB": 3634.9306640625,
+        "reserved_MiB": 3908.0,
+        "resumed_segment": false,
+        "scope": "Current Trainer.train execution segment, including scheduled validation and loaded weights; excludes final serialization/test/UI."
+      }
+    }
+  },
+  "environment_recorded": {
+    "torch": "2.5.1+cu121",
+    "cuda_runtime": "12.1",
+    "gpu": "NVIDIA GeForce GTX 1650 Ti",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "default_bf16_query": true,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true,
+    "native_bf16": false,
+    "packages": {
+      "transformers": "4.46.3",
+      "accelerate": "1.1.1",
+      "scikit-learn": "1.9.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "reported_tokenizer_sha256": {
+    "base256": {
+      "tokenizer.json": "3a56def25aa40facc030ea8b0b87f3688e4b3c39eb8b45d5702b3a1300fe2a20",
+      "tokenizer_config.json": "07e26922527118883ccd2c9b3b0fe4fb1cc26cdb3fa3ed8a4a3795a97f0756d8",
+      "special_tokens_map.json": "8574792bfefae68f2ce2eae93a4145d95b1232c59e71094bcdcb49dbcb549c97"
+    },
+    "long512": {
+      "tokenizer.json": "3a56def25aa40facc030ea8b0b87f3688e4b3c39eb8b45d5702b3a1300fe2a20",
+      "tokenizer_config.json": "07e26922527118883ccd2c9b3b0fe4fb1cc26cdb3fa3ed8a4a3795a97f0756d8",
+      "special_tokens_map.json": "8574792bfefae68f2ce2eae93a4145d95b1232c59e71094bcdcb49dbcb549c97"
+    }
+  },
+  "model_weights_locally_verified": false,
+  "training_corpora_read": false,
+  "test_partitions_read": false,
+  "model_weights_read": false,
+  "cuda_initialized": false,
+  "archive_verification": "Extracted JSON/log directory only; no returned result ZIP supplied or verified",
+  "limitations": [
+    "Two fitted seed42 models and a repeatedly consulted development split: descriptive input-budget sensitivity, not independent evaluation or a model-selection claim.",
+    "Within-checkpoint cap changes hold weights fixed but change retained text and token positions. Across-checkpoint comparisons include training trajectories and checkpoint selection; they are not a causal training-length estimate across seeds.",
+    "All four native forward evaluations reproduce saved exported classes and aggregate metrics. Original Trainer per-item predictions were not retained, so their identity is not established.",
+    "FP32 and BF16 remain separate; matching native metrics do not establish calibration or native BF16 acceleration.",
+    "Source labels and silver Kazakh meaning remain incompletely reviewed. Independent label/translation review and fresh reviewed evaluation remain pending.",
+    "Returned hashes and metadata identify Windows weights/tokenizers but those files were not loaded or independently replayed locally. Recorded execution/source fingerprints are not hardware attestation.",
+    "Token counts are checked for canonical counts, cross-cell consistency and native-run truncation totals, without independently rerunning tokenizer assets.",
+    "Only extracted JSON/log records were supplied; no returned result ZIP was independently verified.",
+    "Inference timings include tokenization and allocator state. They are not training costs or a warmed latency benchmark and do not replace historical Model B measurements."
+  ]
+}

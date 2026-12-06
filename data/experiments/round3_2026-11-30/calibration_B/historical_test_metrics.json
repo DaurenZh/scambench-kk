@@ -1,0 +1,414 @@
+{
+  "status": "Exploratory historical-test evaluation after dev-only policy freeze",
+  "selection_sha256": "9b274fa110a34452d9b53e4c247336969228a3aa2fd98df88fa2b2c836635126",
+  "verified_original_B_predictions": {
+    "test_en": 300,
+    "test_kk": 300
+  },
+  "total_original_labels_verified": 600,
+  "temperature": 1.6083118142169148,
+  "attack_threshold": 0.23500000000000001,
+  "metrics": {
+    "test_en": {
+      "n": 300,
+      "families": 273,
+      "three_class_unchanged": {
+        "macro_f1": 0.7690016662317768,
+        "accuracy": 0.7833333333333333
+      },
+      "raw_calibration": {
+        "nll": 0.8432765724447544,
+        "multiclass_brier": 0.37658772123186735,
+        "top_label_ece_10_bins": 0.17184612928472429,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 6,
+            "accuracy": 0.5,
+            "mean_confidence": 0.5462581344090834
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 10,
+            "accuracy": 0.6,
+            "mean_confidence": 0.6521897411278241
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 7,
+            "accuracy": 0.2857142857142857,
+            "mean_confidence": 0.7645676545310816
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 20,
+            "accuracy": 0.65,
+            "mean_confidence": 0.8599832625107846
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 257,
+            "accuracy": 0.8210116731517509,
+            "mean_confidence": 0.989115773290861
+          }
+        ]
+      },
+      "temperature_calibration": {
+        "nll": 0.5892534937029084,
+        "multiclass_brier": 0.3387125913702165,
+        "top_label_ece_10_bins": 0.1416534340698224,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 12,
+            "accuracy": 0.6666666666666666,
+            "mean_confidence": 0.5529755851272004
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 11,
+            "accuracy": 0.2727272727272727,
+            "mean_confidence": 0.649417009850822
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 21,
+            "accuracy": 0.6666666666666666,
+            "mean_confidence": 0.7555849210426769
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 34,
+            "accuracy": 0.4117647058823529,
+            "mean_confidence": 0.8574169774686735
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 222,
+            "accuracy": 0.8828828828828829,
+            "mean_confidence": 0.9728319349472205
+          }
+        ]
+      },
+      "primary_merged_argmax": {
+        "binary_macro_f1": 0.9524848012280851,
+        "accuracy": 0.9566666666666667,
+        "attack_precision": 0.9947089947089947,
+        "attack_recall": 0.94,
+        "attack_misses": 12,
+        "legitimate_false_alarms": 1,
+        "attack_support": 200,
+        "legitimate_support": 100,
+        "confusion": {
+          "TN": 99,
+          "FP": 1,
+          "FN": 12,
+          "TP": 188
+        }
+      },
+      "proposed_temperature_plus_threshold": {
+        "binary_macro_f1": 0.9487179487179487,
+        "accuracy": 0.9533333333333334,
+        "attack_precision": 0.9894736842105263,
+        "attack_recall": 0.94,
+        "attack_misses": 12,
+        "legitimate_false_alarms": 2,
+        "attack_support": 200,
+        "legitimate_support": 100,
+        "confusion": {
+          "TN": 98,
+          "FP": 2,
+          "FN": 12,
+          "TP": 188
+        }
+      }
+    },
+    "test_kk": {
+      "n": 300,
+      "families": 273,
+      "three_class_unchanged": {
+        "macro_f1": 0.7174673061585692,
+        "accuracy": 0.7333333333333333
+      },
+      "raw_calibration": {
+        "nll": 1.3486459159877586,
+        "multiclass_brier": 0.4925325076086739,
+        "top_label_ece_10_bins": 0.2298212404703343,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 8,
+            "accuracy": 0.5,
+            "mean_confidence": 0.5524927909008347
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 6,
+            "accuracy": 0.6666666666666666,
+            "mean_confidence": 0.6686474653739619
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 7,
+            "accuracy": 0.42857142857142855,
+            "mean_confidence": 0.7577922177443686
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 10,
+            "accuracy": 0.6,
+            "mean_confidence": 0.8721617966729498
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 269,
+            "accuracy": 0.7546468401486989,
+            "mean_confidence": 0.9906631283669508
+          }
+        ]
+      },
+      "temperature_calibration": {
+        "nll": 0.8975292195395416,
+        "multiclass_brier": 0.4561336787592583,
+        "top_label_ece_10_bins": 0.19239185246522628,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 11,
+            "accuracy": 0.5454545454545454,
+            "mean_confidence": 0.5411007984051278
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 10,
+            "accuracy": 0.5,
+            "mean_confidence": 0.6461698193717176
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 11,
+            "accuracy": 0.5454545454545454,
+            "mean_confidence": 0.7663778890266375
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 27,
+            "accuracy": 0.5555555555555556,
+            "mean_confidence": 0.8605554150875391
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 241,
+            "accuracy": 0.7800829875518672,
+            "mean_confidence": 0.9690573167703342
+          }
+        ]
+      },
+      "primary_merged_argmax": {
+        "binary_macro_f1": 0.9051740906438437,
+        "accuracy": 0.9133333333333333,
+        "attack_precision": 0.9627659574468085,
+        "attack_recall": 0.905,
+        "attack_misses": 19,
+        "legitimate_false_alarms": 7,
+        "attack_support": 200,
+        "legitimate_support": 100,
+        "confusion": {
+          "TN": 93,
+          "FP": 7,
+          "FN": 19,
+          "TP": 181
+        }
+      },
+      "proposed_temperature_plus_threshold": {
+        "binary_macro_f1": 0.9086246177463175,
+        "accuracy": 0.9166666666666666,
+        "attack_precision": 0.9629629629629629,
+        "attack_recall": 0.91,
+        "attack_misses": 18,
+        "legitimate_false_alarms": 7,
+        "attack_support": 200,
+        "legitimate_support": 100,
+        "confusion": {
+          "TN": 93,
+          "FP": 7,
+          "FN": 18,
+          "TP": 182
+        }
+      }
+    }
+  },
+  "definitions": {
+    "multiclass_brier": "Mean sum of squared class-probability errors across all three classes, range 0..2",
+    "ece": "10 fixed equal-width top-label confidence bins; sum count/N * abs(bin accuracy - bin mean confidence)",
+    "nll": "Mean negative log probability assigned to the reference class"
+  },
+  "limitations": [
+    "Exploratory analysis on the repeatedly consulted historical test, not fresh confirmation.",
+    "Original pooled development was already used to select the B checkpoint; its new subsets are not wholly independent model-selection data.",
+    "Development contains English and machine-translated Kazakh, with inherited labels and incomplete independent semantic/label review.",
+    "Temperature and threshold may not transfer to the native/reference Kazakh distribution or deployment prevalence.",
+    "Ten-bin top-label ECE is a descriptive estimate, not proof of calibrated classwise or attack probabilities.",
+    "No new model training, CUDA timing or deployment-policy activation is performed."
+  ]
+}

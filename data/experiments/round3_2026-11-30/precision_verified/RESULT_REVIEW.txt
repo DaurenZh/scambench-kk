@@ -1,0 +1,29 @@
+ROUND 3 — VERIFIED DEVELOPMENT PRECISION AUDIT
+
+Status: COMPLETED_BF16_AGGREGATES_MATCH_LOGS
+All 13 extracted return JSON files are archived byte-for-byte. No returned ZIP was verified.
+BF16 rerun aggregates match recorded Trainer metrics. Original Trainer per-item predictions remain unavailable.
+Original FP32 score partitions and logits are exactly preserved.
+BF16 versus FP32: 7 three-class / 3 binary label changes across 6428 run-example predictions.
+
+data_base_s42: pooled F1 BF16 0.916831 / FP32 0.918771; EN BF16 0.924521; silver KK BF16 0.893879.
+data_en_plus_s42: pooled F1 BF16 0.917454 / FP32 0.916784; EN BF16 0.922157; silver KK BF16 0.902173.
+data_kk_plus_s42: pooled F1 BF16 0.912707 / FP32 0.912146; EN BF16 0.920080; silver KK BF16 0.889202.
+data_both_s42: pooled F1 BF16 0.901269 / FP32 0.901225; EN BF16 0.903931; silver KK BF16 0.890113.
+
+Paired-family bootstrap: English additions minus base; BF16, 2,000 draws, seed 42.
+pooled/three_class: delta +0.000623; 95% interval [-0.015341, +0.015440].
+pooled/binary: delta +0.008609; 95% interval [+0.000686, +0.018920].
+en/three_class: delta -0.002364; 95% interval [-0.022698, +0.014282].
+en/binary: delta +0.008601; 95% interval [+0.001655, +0.018740].
+silver_kk/three_class: delta +0.008294; 95% interval [-0.013295, +0.030701].
+silver_kk/binary: delta +0.008877; 95% interval [-0.008604, +0.026497].
+
+LIMITATIONS
+- All comparisons use development data already used for checkpoint selection; these are exploratory, not independent test confirmation.
+- One fitted training seed per configuration. Family-bootstrap intervals exclude training-seed and annotation uncertainty and are not selection/multiplicity adjusted.
+- Silver Kazakh references inherit source labels; independent semantic and label review remains incomplete.
+- BF16 rerun aggregates match recorded Trainer values. Original Trainer per-item predictions are unavailable, so their per-item identity is not established.
+- Model weights, saved model configuration and checkpoint trainer-state files remain on Windows; their returned fingerprints are recorded, not independently replayed locally.
+- The importer verifies extracted JSON files only. No returned result ZIP was supplied or verified.
+- Reported BF16 autocast does not establish native BF16 hardware acceleration. FP32 reuse preserves the prior exported values.

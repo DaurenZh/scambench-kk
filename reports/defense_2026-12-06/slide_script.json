@@ -1,0 +1,1114 @@
+{
+  "schema": "scambench-refined-defense-v2",
+  "title": "ScamBench-KK: models, controlled experiments and practical limits",
+  "updated": "2026-12-06",
+  "language": "English",
+  "main_slide_count": 13,
+  "backup_slide_count": 6,
+  "timing": {
+    "main_total_seconds": 600,
+    "planned_live_operation_seconds": 40,
+    "narration_budget_seconds": 560,
+    "main_spoken_word_count": 1154,
+    "planned_narration_words_per_minute": 123.6,
+    "note": "Slide budgets are a rehearsal plan, not a guarantee of spoken duration. Cues and backup notes are not part of the main spoken word count."
+  },
+  "design": {
+    "reference": "docs/archive/ScamBench_KK_10min_pre_round3.pptx",
+    "direction": "Established navy/teal scientific defense style, refined flat composition",
+    "colors": {
+      "navy": "#142E50",
+      "teal": "#008A9B",
+      "off_white": "#F5F8FA",
+      "muted": "#50657B"
+    },
+    "evidence": "Editable tables, data charts and architecture diagrams",
+    "copy": "Short direct titles; visible caveats distinguishing historical test from Round3 development",
+    "font_family": "Arial"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "ScamBench-KK: conversation risk in English and Kazakh",
+      "appendix": false,
+      "duration_seconds": 30,
+      "live_operation_seconds": 0,
+      "body": [
+        "Conversation text enters a classifier",
+        "The system predicts risk and displays evidence for inspection",
+        "Current contribution: verified comparisons, including negative results"
+      ],
+      "visual": {
+        "type": "minimal_cover",
+        "subtitle": "Models, controlled experiments and practical limits",
+        "visual_direction": "Flat navy and off-white composition with a restrained teal accent; no decorative dashboard panels"
+      },
+      "source_paths": [
+        "README.md",
+        "reports/ROUND3_RESULTS_SUMMARY.txt"
+      ],
+      "footer": "Research prototype. Independent label review remains incomplete.",
+      "presenter_cue": "Keep the opening brief. Point to the project purpose, then define the outputs on slide 2.",
+      "speaker_notes": "Good afternoon. ScamBench-KK studies conversation-risk classification in English and Kazakh. We built a reproducible research pipeline and a local interface, then compared a strong lexical baseline with multilingual transformers and conditional label diffusion. The recent stage tested whether extra data or more context actually helped. I will distinguish historical test results from the new development experiments throughout the presentation.",
+      "spoken_word_count": 59,
+      "start_seconds": 0,
+      "end_seconds": 30
+    },
+    {
+      "slide": 2,
+      "title": "Risk labels and source-action prediction",
+      "appendix": false,
+      "duration_seconds": 40,
+      "live_operation_seconds": 0,
+      "body": [
+        "Risk: LEGITIMATE, SUSPICIOUS, SCAM",
+        "Binary reporting merges the last two predicted classes",
+        "Separate action task: 13 source categories; five appear in the reference test"
+      ],
+      "visual": {
+        "type": "editable_task_diagram",
+        "nodes": [
+          "Conversation contents",
+          "Risk classifier",
+          "Three risk labels",
+          "Action classifier",
+          "Recorded source action"
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "callout": "Classification supports inspection; no autonomous action execution"
+      },
+      "source_paths": [
+        "scripts/label_3class.py",
+        "scripts/run_label_diffusion.py",
+        "reports/MODEL_STUDY_GUIDE.txt",
+        "data/experiments/round3_2026-11-30/action_coverage.json"
+      ],
+      "footer": "Action support: 5 of 13 categories, including one ignore example.",
+      "presenter_cue": "Name each risk class. Explain that binary and three-class F1 answer different questions.",
+      "speaker_notes": "The primary task assigns LEGITIMATE, SUSPICIOUS or SCAM. These labels come from documented rules applied to source attack flags and recorded actions. They are not independent human judgments of every example. Macro-F1 averages class-level F1 equally, while accuracy counts correct predictions. For binary reporting, we merge SUSPICIOUS and SCAM into ATTACK after predicting the three classes. Separately, action prediction learns recorded categories such as verification or refusal. The prototype predicts those categories and does not execute them.",
+      "spoken_word_count": 77,
+      "start_seconds": 30,
+      "end_seconds": 70
+    },
+    {
+      "slide": 3,
+      "title": "Data, silver translation and family-safe splits",
+      "appendix": false,
+      "duration_seconds": 50,
+      "live_operation_seconds": 0,
+      "body": [
+        "BASE training: 14,752 conversations",
+        "Development: 1,208 English + 399 silver Kazakh",
+        "Historical reference: 300 English + 300 Kazakh, paired across 273 families"
+      ],
+      "visual": {
+        "type": "editable_data_flow",
+        "rows": [
+          {
+            "label": "Train",
+            "english": 11173,
+            "kazakh_silver": 3579
+          },
+          {
+            "label": "Development",
+            "english": 1208,
+            "kazakh_silver": 399
+          },
+          {
+            "label": "Historical reference",
+            "english": 300,
+            "kazakh_reference": 300
+          }
+        ],
+        "family_rule": "All declared restylings and translations of one family stay in one partition",
+        "silver_flow": [
+          "English message contents",
+          "Machine translation",
+          "Kazakh text with inherited labels"
+        ]
+      },
+      "source_paths": [
+        "reports/DATASET_MODEL_CARD.txt",
+        "reports/MODEL_STUDY_GUIDE.txt",
+        "scripts/make_group_split.py",
+        "scripts/prepare_next_round.py"
+      ],
+      "footer": "Rule-derived labels, translation uncertainty and residual near-duplicate risk remain.",
+      "presenter_cue": "Emphasize families rather than individual rows. Do not call the Kazakh reference perfect gold.",
+      "speaker_notes": "The cleaned base contains 11,173 English and 3,579 translated Kazakh training conversations. We call the translations silver data because they inherit source labels without complete human review. Restylings of one conversation can share meaning despite different wording. An earlier audit found training-family counterparts for 83 percent of the original validation rows. We therefore grouped related families and translations together, and later removed overlapping training families after exact-text checks. Development contains 1,208 English and 399 silver conversations. The historical reference test contains 300 aligned examples in each language, representing 273 families. Those test results have already influenced development.",
+      "spoken_word_count": 100,
+      "start_seconds": 70,
+      "end_seconds": 120
+    },
+    {
+      "slide": 4,
+      "title": "Two classifier paths for the same conversation",
+      "appendix": false,
+      "duration_seconds": 60,
+      "live_operation_seconds": 0,
+      "body": [
+        "TF-IDF + linear SVM: full flattened text and sparse lexical features",
+        "XLM-R base: 12 encoder layers, hidden width 768, about 278M parameters",
+        "First-token classification head; full encoder fine-tuning with cross-entropy"
+      ],
+      "visual": {
+        "type": "editable_architecture_diagram",
+        "input": "Join message contents in order",
+        "branches": [
+          {
+            "label": "TF-IDF backend",
+            "steps": [
+              "Weighted word and phrase features",
+              "Linear SVM"
+            ]
+          },
+          {
+            "label": "XLM-R backend",
+            "steps": [
+              "Subwords; head + tail; max 256",
+              "12-layer encoder; width 768",
+              "First-token head: dense, tanh, 3 logits"
+            ]
+          }
+        ],
+        "output": [
+          "LEGITIMATE",
+          "SUSPICIOUS",
+          "SCAM"
+        ],
+        "note": "The interface selects one backend. The branches are not combined in the current UI."
+      },
+      "source_paths": [
+        "scripts/train_transformer.py",
+        "scripts/live_risk_demo.py",
+        "scripts/portable_risk_model.py",
+        "reports/MODEL_STUDY_GUIDE.txt"
+      ],
+      "footer": "XLM-R classification head: dropout, 768-to-768 dense, tanh, dropout, 768-to-3 dense.",
+      "presenter_cue": "Trace each branch separately. Explain tokens versus words and the omitted middle.",
+      "speaker_notes": "We compare two alternative risk classifiers. TF-IDF converts word and phrase counts into weighted sparse features, and a linear support-vector classifier learns class boundaries. It sees the whole flattened conversation. XLM-R instead tokenizes the text into multilingual subwords. Our usual input keeps at most 256 tokens, taking the beginning and end when the conversation is longer. Its twelve bidirectional encoder layers build contextual representations. Self-attention relates the available tokens. Attention masks distinguish padding from retained content. Removed middle tokens remain unavailable, even to a multilingual encoder. The first token then passes through dropout, a dense layer, tanh and a three-class output layer. We fine-tune the encoder and head using cross-entropy, updating about 278 million parameters. These are separate backends, not an automatic ensemble. Normalized class scores are not automatically calibrated probabilities.",
+      "spoken_word_count": 131,
+      "start_seconds": 120,
+      "end_seconds": 180
+    },
+    {
+      "slide": 5,
+      "title": "Action prediction and conditional label diffusion",
+      "appendix": false,
+      "duration_seconds": 50,
+      "live_operation_seconds": 0,
+      "body": [
+        "Decision making is a supervised source-action target",
+        "Diffusion denoises a label representation conditioned on text features",
+        "Matched Word128 comparison: MLP risk F1 0.5466; diffusion 0.5131"
+      ],
+      "visual": {
+        "type": "editable_diffusion_and_table",
+        "training_flow": [
+          "Text features",
+          "Frozen MLP guidance",
+          "Noisy label residual + timestep",
+          "Denoiser predicts noise"
+        ],
+        "inference_flow": [
+          "Gaussian residual noise",
+          "100 reverse steps",
+          "8 label samples",
+          "Class votes"
+        ],
+        "table": {
+          "columns": [
+            "Matched Word128 head",
+            "KK risk F1",
+            "KK supported-action F1"
+          ],
+          "rows": [
+            [
+              "MLP",
+              0.5466,
+              0.385
+            ],
+            [
+              "Conditional diffusion",
+              0.5131,
+              0.364
+            ]
+          ]
+        }
+      },
+      "source_paths": [
+        "scripts/run_label_diffusion.py",
+        "reports/MODEL_STUDY_GUIDE.txt",
+        "data/experiments/round3_2026-11-30/action_coverage.json"
+      ],
+      "footer": "Historical feature/head experiment. Action F1 averages the five supported reference categories.",
+      "presenter_cue": "Keep the mechanism at a high level. Use backup 16 for the residual equation and richer-feature results.",
+      "speaker_notes": "We also implemented the requested decision-making direction as source-action classification, and tested conditional label diffusion. A guidance MLP predicts a class distribution. During diffusion training, we add Gaussian noise to the difference between the one-hot label and that guidance, then train a denoiser to predict the noise. Inference uses no reference label. It starts from noise, runs 100 reverse steps and aggregates eight samples. With matched compressed word features, diffusion reached Kazakh risk F1 of 0.513, compared with 0.547 for the MLP. Richer-feature risk comparisons did not establish a diffusion advantage. The action results have limited category coverage.",
+      "spoken_word_count": 100,
+      "start_seconds": 180,
+      "end_seconds": 230
+    },
+    {
+      "slide": 6,
+      "title": "Historical reference results: A, B and matched TF-IDF",
+      "appendix": false,
+      "duration_seconds": 55,
+      "live_operation_seconds": 0,
+      "body": [
+        "A and B share the architecture; B expands the training pool",
+        "B improves strict Kazakh risk F1 relative to A",
+        "A reliable Kazakh lead over expanded TF-IDF is not established"
+      ],
+      "visual": {
+        "type": "editable_result_table",
+        "columns": [
+          "Historical reference model",
+          "EN risk F1",
+          "KK risk F1",
+          "KK binary F1"
+        ],
+        "rows": [
+          [
+            "Clean XLM-R A",
+            0.6736,
+            0.6367,
+            0.9117
+          ],
+          [
+            "Expanded word TF-IDF",
+            0.6947,
+            0.7051,
+            0.9121
+          ],
+          [
+            "Expanded XLM-R B",
+            0.769,
+            0.7175,
+            0.9052
+          ]
+        ],
+        "format": "4 decimals",
+        "callout": "B minus expanded TF-IDF, KK risk F1: +0.0123; paired family interval [−0.0489, +0.0769]"
+      },
+      "source_paths": [
+        "data/experiments/round2_2026-11-24/xlmr_B_verified/verified_metrics.json",
+        "data/experiments/round2_2026-11-24/xlmr_A_verified/verified_metrics.json",
+        "data/experiments/round2_2026-11-24/xlmr_B_verified/paired_comparisons.json",
+        "data/experiments/round2_2026-11-24/defense_evidence/classification_metrics.csv"
+      ],
+      "footer": "Historical reference: 300 per language, 100 per risk class. Paired families are not independent rows.",
+      "presenter_cue": "Read only the key Kazakh values aloud. State the interval caveat and point to English for completeness.",
+      "speaker_notes": "Models A and B use the same XLM-R architecture. A uses the clean base pool. B adds 651 English and 651 translated Kazakh examples, increasing training rows by about nine percent. On the historical Kazakh reference, macro-F1 rises from 0.6367 for A to 0.7175 for B. The matched expanded TF-IDF baseline reaches 0.7051. B’s small lead over that baseline remains uncertain under paired family resampling. Its binary F1 is also below TF-IDF. These results support comparing against a strong matched baseline rather than equating complexity with improvement. Because this reference test has been repeatedly consulted, the findings remain exploratory.",
+      "spoken_word_count": 102,
+      "start_seconds": 230,
+      "end_seconds": 285
+    },
+    {
+      "slide": 7,
+      "title": "Local interface and conversation inspection",
+      "appendix": false,
+      "duration_seconds": 65,
+      "live_operation_seconds": 40,
+      "body": [
+        "Backend identity stays visible",
+        "Inspect prediction, uncalibrated scores and model input",
+        "Notebook, CLI and the 27-case replay remain available"
+      ],
+      "visual": {
+        "type": "ui_demo",
+        "screenshot_path": "docs/assets/ui-demo.png",
+        "demo_sequence": [
+          "Check active backend badge",
+          "Enter instructor-provided or prepared benign security conversation",
+          "Analyze and inspect the predicted class",
+          "Open Model input and explain truncation if XLM-R is active"
+        ],
+        "fallback": "Use the saved 27-case replay if live model initialization fails"
+      },
+      "source_paths": [
+        "demo/server.py",
+        "demo/web/index.html",
+        "docs/assets/ui-demo.png",
+        "data/experiments/round2_2026-11-24/model_B_diagnostics/RESULT_REVIEW.txt",
+        "reports/DEFENSE_RUNBOOK.txt"
+      ],
+      "footer": "Authored conversations are qualitative diagnostics, not an additional accuracy benchmark.",
+      "presenter_cue": "Reserve 40 seconds for operation. Initialize the model before the defense. If the CPU baseline is active, name it accurately. Do not grade a benign prefix against the final attack label.",
+      "speaker_notes": "The local interface shows the active backend, risk prediction, scores and input processing. I will enter a conversation and inspect the result. The badge identifies whether TF-IDF or XLM-R is active. XLM-R can also show tokenization and truncation. A wrong prediction remains a visible failure case. The notebook and CLI provide alternative interfaces.",
+      "spoken_word_count": 53,
+      "start_seconds": 285,
+      "end_seconds": 350
+    },
+    {
+      "slide": 8,
+      "title": "Round 3: fixed-budget controlled experiments",
+      "appendix": false,
+      "duration_seconds": 50,
+      "live_operation_seconds": 0,
+      "body": [
+        "Four data pools share identical development files",
+        "1,000 updates; 100 warmup updates; selection every 250",
+        "Same seed-42 screen, followed by selected seed replication and context controls"
+      ],
+      "visual": {
+        "type": "editable_protocol_and_curve",
+        "pool_rows": [
+          [
+            "BASE",
+            14752
+          ],
+          [
+            "BASE + 651 EN",
+            15403
+          ],
+          [
+            "BASE + 651 KK",
+            15403
+          ],
+          [
+            "BASE + both",
+            16054
+          ]
+        ],
+        "schedule": {
+          "optimizer": "Adafactor",
+          "learning_rate": 2e-05,
+          "physical_batch": 1,
+          "accumulation": 32,
+          "updates": 1000,
+          "warmup_updates": 100,
+          "selection_updates": [
+            250,
+            500,
+            750,
+            1000
+          ]
+        },
+        "curve_source": "docs/defense/evidence/round3_base_selection.json",
+        "curve_alternative_source": "data/round3_gpu_bundle/round3_results (2)/data_base_s42/training_log.json",
+        "curve_instruction": "Editable development macro-F1 curve on slide 8. Separate loss and checkpoint-selection charts appear on backup slide 14."
+      },
+      "source_paths": [
+        "scripts/train_transformer.py",
+        "data/experiments/round3_2026-11-30/gpu_verified_fourway/verification.json",
+        "data/experiments/round3_2026-11-30/precision_verified/RESULT_REVIEW.txt",
+        "reports/ROUND3_RESULTS_SUMMARY.txt",
+        "docs/defense/evidence/round3_base_selection.json"
+      ],
+      "footer": "Development only: 1,208 EN + 399 silver KK. BF16 autocast preserved; native BF16 acceleration is not established.",
+      "presenter_cue": "Explain accumulation before reading the controls. Curve labels must distinguish logged training loss from full-development selection metrics.",
+      "speaker_notes": "The recent stage asks a narrower question: under the same optimization budget, which changes help? We froze the data files and model revision, then trained four pools for 1,000 optimizer updates each. They contain the base alone, English additions, Kazakh additions, or both. All use batch one, accumulation 32, Adafactor and the same learning-rate schedule. These runs used the four-gigabyte laptop. Development selects checkpoints every 250 updates. We then repeat promising data arms across seeds and test input formats separately. This controls update counts, although it does not equalize tokens or runtime. Crucially, Round 3 uses development data only and does not report a new test score.",
+      "spoken_word_count": 108,
+      "start_seconds": 350,
+      "end_seconds": 400
+    },
+    {
+      "slide": 9,
+      "title": "Additional data did not improve every outcome",
+      "appendix": false,
+      "duration_seconds": 45,
+      "live_operation_seconds": 0,
+      "body": [
+        "Seed-42 pooled F1: BASE 0.9168; +EN 0.9175; +KK 0.9127; both 0.9013",
+        "Three-seed mean favors BASE for primary three-class F1",
+        "English additions reduce misses with a false-alarm trade-off"
+      ],
+      "visual": {
+        "type": "editable_seed_chart",
+        "metric": "Pooled development macro-F1",
+        "categories": [
+          "BASE",
+          "BASE + English"
+        ],
+        "means": [
+          0.9196444750772271,
+          0.9164691759624706
+        ],
+        "sample_sd": [
+          0.0030740480373460644,
+          0.0015423583832043267
+        ],
+        "seeds": [
+          42,
+          0,
+          1
+        ],
+        "error_bar_label": "Sample standard deviation, n=3",
+        "secondary_table": {
+          "columns": [
+            "Mean BF16 result",
+            "BASE",
+            "BASE + EN"
+          ],
+          "rows": [
+            [
+              "Silver-KK risk F1",
+              0.898424081452054,
+              0.8900578131239806
+            ],
+            [
+              "Pooled attack misses",
+              26.0,
+              18.333333333333332
+            ],
+            [
+              "Pooled false alarms",
+              3.0,
+              5.333333333333333
+            ]
+          ]
+        }
+      },
+      "source_paths": [
+        "data/experiments/round3_2026-11-30/replication_verified/verification.json",
+        "data/experiments/round3_2026-11-30/precision_verified/RESULT_REVIEW.txt"
+      ],
+      "footer": "All seeds retained. Arm selection followed the four-way development screen.",
+      "presenter_cue": "Identify SD as sample SD. Do not imply the error bars establish an independent held-out difference.",
+      "speaker_notes": "At seed 42, English additions have a tiny pooled lead, while Kazakh-only and combined additions score lower. That single run is insufficient for a stable conclusion. We therefore retain seeds 42, zero and one for the base and English-addition arms. Mean development F1 is about 0.920 for base and 0.916 with English additions. The standard deviations describe variation across those three runs, not confidence intervals. English additions reduce attack misses but increase Kazakh false alarms. We keep this trade-off instead of declaring a universal winner from one metric or selecting the best seed.",
+      "spoken_word_count": 95,
+      "start_seconds": 400,
+      "end_seconds": 445
+    },
+    {
+      "slide": 10,
+      "title": "Speaker tags and longer input did not improve the screen",
+      "appendix": false,
+      "duration_seconds": 45,
+      "live_operation_seconds": 0,
+      "body": [
+        "Same BASE and seed 42; one input-format or length change at a time",
+        "512 tokens reduce truncation, while risk F1 and pooled detection worsen",
+        "Role tags also consume tokens, so their effect is not pure role semantics"
+      ],
+      "visual": {
+        "type": "editable_context_table",
+        "columns": [
+          "BF16 development input",
+          "Pooled risk F1",
+          "Silver-KK risk F1",
+          "Misses / FP"
+        ],
+        "rows": [
+          [
+            "Contents 256",
+            0.916831,
+            0.893879,
+            "31 / 4"
+          ],
+          [
+            "Speaker tags 256",
+            0.913725,
+            0.888591,
+            "21 / 11"
+          ],
+          [
+            "Contents 512",
+            0.897123,
+            0.872012,
+            "40 / 16"
+          ]
+        ],
+        "format": "4 decimals",
+        "callout": "Dev inputs truncated: 974 at 256; 483 at 512"
+      },
+      "source_paths": [
+        "data/experiments/round3_2026-11-30/role_context_verified/verification.json",
+        "data/experiments/round3_2026-11-30/long_context_verified/verification.json"
+      ],
+      "footer": "Single-seed development comparisons. Silver-KK exact SCAM recall increased slightly at 512 despite worse overall F1.",
+      "presenter_cue": "Point out that role tags improve misses but worsen false alarms. Do not say every class worsened under 512.",
+      "speaker_notes": "Next, we tested context changes on the same base and seed. Explicit speaker tags scored slightly below contents-only input. Increasing the cap from 256 to 512 reduced truncated development conversations from 974 to 483, but macro-F1 fell to 0.8971. Attack misses increased from 31 to 40, and false alarms from four to sixteen. The memory smoke passed, so the longer model did fit the laptop. However, fitting and retaining more text did not produce a better result under this budget. One seed cannot establish that speaker roles or longer context are generally harmful.",
+      "spoken_word_count": 94,
+      "start_seconds": 445,
+      "end_seconds": 490
+    },
+    {
+      "slide": 11,
+      "title": "Crossover: each checkpoint prefers its original input cap",
+      "appendix": false,
+      "duration_seconds": 45,
+      "live_operation_seconds": 0,
+      "body": [
+        "Two saved checkpoints, four cap combinations, two numerical modes",
+        "All four original-cap reference checks reproduce exactly",
+        "Contents-only 256 remains the Round 3 context reference"
+      ],
+      "visual": {
+        "type": "editable_crossover_matrix",
+        "metric": "Pooled BF16 development macro-F1",
+        "row_label": "Training cap",
+        "column_label": "Evaluation cap",
+        "row_categories": [
+          "256",
+          "512"
+        ],
+        "column_categories": [
+          "256",
+          "512"
+        ],
+        "values": [
+          [
+            0.9168310254010748,
+            0.8914982491308567
+          ],
+          [
+            0.888896587612184,
+            0.8971232022207506
+          ]
+        ],
+        "highlight_native_cells": true,
+        "callout": "Eight model/cap/precision exports. Zero parameter updates. Four exact native checks."
+      },
+      "source_paths": [
+        "data/experiments/round3_2026-11-30/context_crossover_verified/verification.json",
+        "data/experiments/round3_2026-11-30/context_crossover_verified/RESULT_REVIEW.txt"
+      ],
+      "footer": "Development sensitivity result. At evaluation cap 512, the 512-trained checkpoint leads on pooled/English F1 but not silver-KK F1.",
+      "presenter_cue": "Explain rows as training and columns as evaluation. Read the best cell and crossed-cap direction, not every decimal.",
+      "speaker_notes": "To separate input sensitivity from another training run, we evaluated both saved checkpoints at both caps without updating parameters. The original-cap predictions reproduced the saved references exactly. For each checkpoint, changing the evaluation cap reduced three-class F1. The 256-trained model evaluated at 256 remained highest, at 0.9168. FP32 gave the same pooled ordering. This shows sensitivity within these two fitted models. It does not identify a general causal effect of training length. We therefore retain the saved 256-token preprocessing and close the context experiments rather than launching another training run.",
+      "spoken_word_count": 91,
+      "start_seconds": 490,
+      "end_seconds": 535
+    },
+    {
+      "slide": 12,
+      "title": "Failure cases and limits of the evidence",
+      "appendix": false,
+      "duration_seconds": 40,
+      "live_operation_seconds": 0,
+      "body": [
+        "B historical KK SCAM row: 10 LEGITIMATE, 47 SUSPICIOUS, 43 SCAM",
+        "Benign security content and gradual escalation remain diagnostic challenges",
+        "Independent review and fresh evaluation are deferred, not completed"
+      ],
+      "visual": {
+        "type": "editable_confusion_row_and_cases",
+        "confusion_row": {
+          "reference": "SCAM",
+          "support": 100,
+          "predicted_labels": [
+            "LEGITIMATE",
+            "SUSPICIOUS",
+            "SCAM"
+          ],
+          "counts": [
+            10,
+            47,
+            43
+          ]
+        },
+        "diagnostic_examples": [
+          {
+            "case": "Benign security-awareness poster",
+            "observation": "B still flags SCAM"
+          },
+          {
+            "case": "Gradual escalation",
+            "observation": "Final Kazakh attack detected; English short case missed"
+          }
+        ]
+      },
+      "source_paths": [
+        "data/experiments/round2_2026-11-24/xlmr_B_verified/test_kk_confusion.csv",
+        "data/experiments/round2_2026-11-24/model_B_diagnostics/RESULT_REVIEW.txt",
+        "reports/ROUND3_RESULTS_SUMMARY.txt"
+      ],
+      "footer": "100 SCAM support means 100 reference examples, not 100 correct predictions.",
+      "presenter_cue": "Explain strict-class versus binary errors using the SCAM row. Identify diagnostics as authored cases.",
+      "speaker_notes": "Important weaknesses remain. Historical Model B recognizes only 43 of 100 Kazakh SCAM cases as SCAM; many become SUSPICIOUS. That can look better after binary merging while strict separation remains weak. The authored replay also retains benign security false alarms and missed gradual escalation. These examples illustrate behavior but are not independently labeled accuracy evidence. Translation quality and source-derived labels remain uncertain. The historical test has influenced development, and Round 3 repeatedly uses the same development set. We have deferred fresh reviewed evaluation, so we cannot claim independent confirmation or deployment reliability.",
+      "spoken_word_count": 92,
+      "start_seconds": 535,
+      "end_seconds": 575
+    },
+    {
+      "slide": 13,
+      "title": "Conclusion and current research decision",
+      "appendix": false,
+      "duration_seconds": 25,
+      "live_operation_seconds": 0,
+      "body": [
+        "Working local UI, notebook and CLI",
+        "Verified baselines, diffusion experiments and controlled context findings",
+        "Current decision: retain 256-token reference; further training and fresh review deferred"
+      ],
+      "visual": {
+        "type": "minimal_conclusion",
+        "primary_statement": "Reproducible evidence guides the next model change",
+        "secondary_statement": "The next training change needs stronger reviewed supervision and evaluation"
+      },
+      "source_paths": [
+        "reports/ROUND3_RESULTS_SUMMARY.txt",
+        "README.md"
+      ],
+      "footer": "Current Model B and UI remain unchanged. No new independent evaluation is claimed.",
+      "presenter_cue": "Finish at the time limit. Backups are for questions only.",
+      "speaker_notes": "We built a working classification pipeline and verified its experiments across two machines. Expansion improved historical XLM-R relative to A, while TF-IDF remained competitive. The controlled follow-up did not justify more context training. We retain the 256-token reference and preserve negative results. Independent review and fresh evaluation remain future work. Thank you.",
+      "spoken_word_count": 52,
+      "start_seconds": 575,
+      "end_seconds": 600
+    },
+    {
+      "slide": 14,
+      "title": "Technical backup: architecture and training selection",
+      "appendix": true,
+      "duration_seconds": 0,
+      "live_operation_seconds": 0,
+      "body": [
+        "XLM-R base: 278,045,955 configured parameters",
+        "Historical B: best checkpoint 2508, pooled dev F1 0.926897",
+        "Round 3: fixed updates and selection cadence, not another epoch-budget claim"
+      ],
+      "visual": {
+        "type": "editable_architecture_and_curves",
+        "encoder": {
+          "layers": 12,
+          "attention_heads": 12,
+          "hidden": 768,
+          "intermediate": 3072,
+          "vocabulary": 250002,
+          "classification_head": [
+            "first <s> vector",
+            "dropout",
+            "Linear 768→768",
+            "tanh",
+            "dropout",
+            "Linear 768→3"
+          ]
+        },
+        "training_table": [
+          [
+            "Setting",
+            "A/B",
+            "Round 3"
+          ],
+          [
+            "Optimizer",
+            "Adafactor",
+            "Adafactor"
+          ],
+          [
+            "Batch / accumulation",
+            "1 / 32",
+            "1 / 32"
+          ],
+          [
+            "LR",
+            "2e-5",
+            "2e-5"
+          ],
+          [
+            "Budget",
+            "max 8 epochs; patience 2",
+            "1,000 updates"
+          ],
+          [
+            "Selection",
+            "epoch",
+            "every 250 updates"
+          ]
+        ],
+        "curves": {
+          "training_loss_source": "data/experiments/round2_2026-11-24/defense_evidence/learning_curve_records.csv",
+          "selection_source": "data/experiments/round2_2026-11-24/xlmr_B_verified/training_log.json",
+          "instruction": "Native editable training-loss and validation-F1 charts on separate scales; selected checkpoint near epoch five; restored evaluation is not an additional epoch"
+        }
+      },
+      "source_paths": [
+        "reports/MODEL_STUDY_GUIDE.txt",
+        "data/experiments/round2_2026-11-24/xlmr_B_verified/training_summary.json",
+        "data/experiments/round2_2026-11-24/defense_evidence/learning_curve_records.csv",
+        "scripts/train_transformer.py"
+      ],
+      "footer": "Configured parameter count describes the architecture. Full historical B weights remain external.",
+      "presenter_cue": "Use when asked about gradient accumulation, optimizer, loss, schedules or checkpoint selection.",
+      "speaker_notes": "XLM-R base has twelve encoder layers, twelve attention heads per layer, hidden width 768 and feed-forward width 3,072. The first-token classification head uses dense, tanh and dropout layers. We fine-tune all configured parameters with cross-entropy. Historical A and B used an eight-epoch upper bound and early stopping with patience two. B restored checkpoint 2508 near epoch five after stopping near epoch seven. Round 3 instead uses a fixed 1,000-update budget, with selection at 250, 500, 750 and 1,000. Training loss and validation macro-F1 must be labeled as different quantities.",
+      "spoken_word_count": 92,
+      "start_seconds": null,
+      "end_seconds": null
+    },
+    {
+      "slide": 15,
+      "title": "Technical backup: historical Kazakh class-wise results",
+      "appendix": true,
+      "duration_seconds": 0,
+      "live_operation_seconds": 0,
+      "body": [
+        "Reference rows; predicted columns",
+        "Macro-F1 0.7175; accuracy 0.7333",
+        "Binary misses 19/200; false alarms 7/100"
+      ],
+      "visual": {
+        "type": "editable_confusion_and_class_table",
+        "labels": [
+          "LEGITIMATE",
+          "SUSPICIOUS",
+          "SCAM"
+        ],
+        "confusion": [
+          [
+            93,
+            0,
+            7
+          ],
+          [
+            9,
+            84,
+            7
+          ],
+          [
+            10,
+            47,
+            43
+          ]
+        ],
+        "columns": [
+          "Class",
+          "Precision",
+          "Recall",
+          "F1",
+          "Support"
+        ],
+        "rows": [
+          [
+            "LEGITIMATE",
+            0.8304,
+            0.93,
+            0.8774,
+            100
+          ],
+          [
+            "SUSPICIOUS",
+            0.6412,
+            0.84,
+            0.7273,
+            100
+          ],
+          [
+            "SCAM",
+            0.7544,
+            0.43,
+            0.5478,
+            100
+          ]
+        ],
+        "macro": {
+          "precision": 0.7419881606050751,
+          "recall": 0.7333333333333334,
+          "f1": 0.7174673061585692,
+          "accuracy": 0.7333333333333333,
+          "n": 300
+        }
+      },
+      "source_paths": [
+        "data/experiments/round2_2026-11-24/xlmr_B_verified/test_kk_confusion.csv",
+        "data/experiments/round2_2026-11-24/defense_evidence/per_class_metrics.csv",
+        "data/experiments/round2_2026-11-24/defense_evidence/classification_metrics.csv"
+      ],
+      "footer": "Historical reference, 300 KK examples. Labels still need independent review.",
+      "presenter_cue": "Explain support and the difference between precision, recall and F1.",
+      "speaker_notes": "Read the confusion matrix by reference rows and predicted columns. Model B correctly predicts 93 legitimate, 84 suspicious and 43 scam cases. SCAM precision is 0.7544, recall 0.43 and F1 0.5478, with support 100. Averaging class F1 values gives 0.7175, whereas accuracy is 0.7333. Binary merging detects 181 of 200 attacks, misses nineteen and falsely flags seven of one hundred legitimate examples. These statistics describe different decisions and should not replace each other.",
+      "spoken_word_count": 78,
+      "start_seconds": null,
+      "end_seconds": null
+    },
+    {
+      "slide": 16,
+      "title": "Technical backup: conditional label diffusion",
+      "appendix": true,
+      "duration_seconds": 0,
+      "live_operation_seconds": 0,
+      "body": [
+        "Guidance MLP is frozen before denoiser training",
+        "Noise-prediction MSE, cosine schedule, 100 reverse steps, eight samples",
+        "Same features and partitions within each MLP/diffusion pair"
+      ],
+      "visual": {
+        "type": "editable_equation_and_table",
+        "equations": [
+          "r₀ = y − p(x)",
+          "rₜ = √ᾱₜ r₀ + √(1−ᾱₜ) ε",
+          "ε̂ = D(x, rₜ, p(x), t)"
+        ],
+        "denoiser": [
+          "Linear(D,256) + SiLU for feature condition",
+          "Concatenate condition, noisy residual, guidance and timestep",
+          "Two 256-wide hidden layers; K-dimensional noise output"
+        ],
+        "columns": [
+          "Historical KK risk F1",
+          "MLP",
+          "Diffusion"
+        ],
+        "rows": [
+          [
+            "Word128",
+            0.5466,
+            0.5131
+          ],
+          [
+            "Hybrid512",
+            0.5898,
+            0.5735
+          ],
+          [
+            "LaBSE + 54 measurements",
+            0.5806,
+            0.5756
+          ]
+        ],
+        "seed_table": [
+          [
+            "LaBSE-head seeds 0,1,42",
+            "Mean risk F1",
+            "Sample SD"
+          ],
+          [
+            "MLP",
+            0.562,
+            0.0171
+          ],
+          [
+            "Diffusion",
+            0.5586,
+            0.0158
+          ]
+        ]
+      },
+      "source_paths": [
+        "scripts/run_label_diffusion.py",
+        "reports/MODEL_STUDY_GUIDE.txt"
+      ],
+      "footer": "CARD-inspired adaptation. This is not a reproduction of published CARD benchmark results.",
+      "presenter_cue": "Clarify that the model generates label representations, not conversation text or images.",
+      "speaker_notes": "The guidance network maps train-fitted features to a class distribution. We freeze it before diffusion. With a one-hot target y, the clean residual is y minus the guidance distribution. At a sampled timestep, the training process mixes that residual with Gaussian noise. A conditional denoiser predicts the added noise using the text features, residual, guidance and timestep. Noise prediction uses mean squared error. At inference, no target label is available: we reverse denoise random residuals and vote over eight samples. Across the tested matched feature pairs, diffusion did not establish a risk-classification advantage over the MLP.",
+      "spoken_word_count": 96,
+      "start_seconds": null,
+      "end_seconds": null
+    },
+    {
+      "slide": 17,
+      "title": "Technical backup: ranking, calibration and binary policy",
+      "appendix": true,
+      "duration_seconds": 0,
+      "live_operation_seconds": 0,
+      "body": [
+        "Ranking score and fixed binary decision are separate objects",
+        "Temperature scaling leaves positive-temperature argmax unchanged",
+        "Proposed threshold stays experimental and inactive"
+      ],
+      "visual": {
+        "type": "editable_ranking_and_calibration_table",
+        "ranking_columns": [
+          "Historical split",
+          "ROC-AUC",
+          "Average precision"
+        ],
+        "ranking_rows": [
+          [
+            "EN / 300",
+            0.99465,
+            0.997497
+          ],
+          [
+            "KK / 300",
+            0.9724,
+            0.982884
+          ]
+        ],
+        "calibration_columns": [
+          "Historical binary F1",
+          "Primary",
+          "Proposed threshold"
+        ],
+        "calibration_rows": [
+          [
+            "EN",
+            0.9525,
+            0.9487
+          ],
+          [
+            "KK",
+            0.9052,
+            0.9086
+          ]
+        ],
+        "settings": {
+          "temperature": 1.608312,
+          "proposed_attack_threshold": 0.235
+        },
+        "definitions": [
+          "Primary: merge three-class argmax labels",
+          "Experimental: threshold a temperature-scaled aggregate ATTACK score"
+        ]
+      },
+      "source_paths": [
+        "data/experiments/round2_2026-11-24/defense_evidence/binary_score_metrics.json",
+        "data/experiments/round3_2026-11-30/calibration_B/RESULT_REVIEW.txt",
+        "scripts/calibrate_risk_scores.py"
+      ],
+      "footer": "Historical reuse and inherited labels limit calibration claims. No threshold was selected on the test.",
+      "presenter_cue": "Use if asked about ROC, precision-recall curves, softmax scores, confidence or thresholds.",
+      "speaker_notes": "ROC-AUC and average precision evaluate ranking as a score threshold varies. The positive class is the merged ATTACK category, and the ranking score sums normalized suspicious and scam scores. Average precision uses the stepwise implementation. Our primary binary decision still merges the three-class argmax; a summed score is not that decision rule. Later temperature scaling reduced historical probability losses but did not change three-class argmax. A development-selected threshold had mixed historical outcomes and remains inactive in the interface. Neither ranking performance nor normalization alone establishes calibrated probabilities.",
+      "spoken_word_count": 87,
+      "start_seconds": null,
+      "end_seconds": null
+    },
+    {
+      "slide": 18,
+      "title": "Technical backup: runtime, memory and numerical precision",
+      "appendix": true,
+      "duration_seconds": 0,
+      "live_operation_seconds": 0,
+      "body": [
+        "Historical B GPU inference: FP32, batch 1, synchronized timing",
+        "New training memory belongs to the specific Round 3 run",
+        "FP32 and BF16 predictions are stored and compared separately"
+      ],
+      "visual": {
+        "type": "editable_efficiency_table",
+        "columns": [
+          "Measurement",
+          "Scope",
+          "Recorded value"
+        ],
+        "rows": [
+          [
+            "B EN short median",
+            "Warmed FP32 inference",
+            "14.35 ms"
+          ],
+          [
+            "B KK short median",
+            "Warmed FP32 inference",
+            "14.29 ms"
+          ],
+          [
+            "B longer median",
+            "Warmed FP32 inference",
+            "61.99 ms"
+          ],
+          [
+            "B allocation",
+            "Inference incl. loaded model",
+            "1,070–1,077 MiB"
+          ],
+          [
+            "B training peak",
+            "Historical training",
+            "Not measured"
+          ],
+          [
+            "Round 3 max512 reserved",
+            "Fresh training segment",
+            "3,908 MiB (3.816 GiB)"
+          ],
+          [
+            "Round 3 max512 wall time",
+            "Fresh training segment",
+            "125.61 min"
+          ]
+        ],
+        "precision_note": "Native BF16 query false; default PyTorch BF16 support true includes emulation."
+      },
+      "source_paths": [
+        "data/experiments/round2_2026-11-24/live_demo/efficiency_B_windows.json",
+        "data/experiments/round2_2026-11-24/live_demo/B_measurement_verification.json",
+        "data/experiments/round3_2026-11-30/long_context_verified/verification.json",
+        "data/experiments/round3_2026-11-30/precision_verified/verification.json"
+      ],
+      "footer": "Allocation differs from reservation. Model loading and UI display are excluded from B latency.",
+      "presenter_cue": "Always name model, dtype, device and measurement scope before comparing numbers.",
+      "speaker_notes": "Historical B inference was measured in FP32 on the GTX 1650 Ti using batch one, two warmups and ten measured requests. Median short-input latency was about fourteen milliseconds, and the longer retained input took about sixty-two. Its inference allocation was roughly 1,070 to 1,077 MiB. Historical B training peak memory remains unmeasured. The new 512-token run separately measured 3,908 MiB reserved during training. Round 3 retained BF16 autocast for comparison, although the native BF16 capability check was false. Native acceleration is therefore not claimed. Diagnostic crossover cell timings are not substitutes for this warmed latency benchmark.",
+      "spoken_word_count": 99,
+      "start_seconds": null,
+      "end_seconds": null
+    },
+    {
+      "slide": 19,
+      "title": "Technical backup: data provenance and evaluation status",
+      "appendix": true,
+      "duration_seconds": 0,
+      "live_operation_seconds": 0,
+      "body": [
+        "Source-derived risk labels and inherited silver labels",
+        "Fixed families, manifests and prediction identities",
+        "Fresh reviewed evaluation deferred at the current project stage"
+      ],
+      "visual": {
+        "type": "editable_partition_table",
+        "columns": [
+          "Partition",
+          "Clean A / BASE",
+          "Expanded B"
+        ],
+        "rows": [
+          [
+            "Training EN",
+            11173,
+            11824
+          ],
+          [
+            "Training silver KK",
+            3579,
+            4230
+          ],
+          [
+            "Development EN",
+            1208,
+            1208
+          ],
+          [
+            "Development silver KK",
+            399,
+            399
+          ],
+          [
+            "Historical test EN",
+            300,
+            300
+          ],
+          [
+            "Historical test KK",
+            300,
+            300
+          ]
+        ],
+        "provenance_notes": [
+          "Historical test has 273 paired families, not 600 independent conversations",
+          "31 duplicated development texts led to removal of 54 EN training rows and 21 linked silver rows",
+          "Fresh pilot: 24 unlabeled conversations / 12 bilingual families; review and evaluation deferred"
+        ]
+      },
+      "source_paths": [
+        "reports/DATASET_MODEL_CARD.txt",
+        "reports/MODEL_STUDY_GUIDE.txt",
+        "reports/ROUND3_LABELING_GUIDE.txt",
+        "reports/ROUND3_RESULTS_SUMMARY.txt"
+      ],
+      "footer": "No independent gold is complete. Full weights remain external; compact returns preserve metadata and scores.",
+      "presenter_cue": "Use when asked whether the evaluation is fresh, independently annotated or free from every possible paraphrase.",
+      "speaker_notes": "Our risk classes are derived from source attack and action annotations. The cleaned family split and text-duplicate removal reduce leakage, but do not eliminate every hidden relationship or annotation issue. The historical English and Kazakh reference rows are paired, with one hundred examples per class and language. Silver development is machine-translated and can differ from that reference distribution. Every Round 3 score shown in the main presentation is development-only. Human review packages exist, but no independent review is complete. The fresh pilot consists of unlabeled assistant-authored cases, and fresh evaluation is deferred. No synthetic pilot is represented as a new validated benchmark.",
+      "spoken_word_count": 102,
+      "start_seconds": null,
+      "end_seconds": null
+    }
+  ]
+}

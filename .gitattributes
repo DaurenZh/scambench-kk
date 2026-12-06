@@ -1,0 +1,2 @@
+# Preserve hashed experiment records and permit their Windows line endings.
+data/experiments/round3_2026-11-30/** -text whitespace=cr-at-eol

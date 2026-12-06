@@ -1,0 +1,1763 @@
+{
+  "schema": "round3-precision-return-verification-v1",
+  "status": "COMPLETED_BF16_AGGREGATES_MATCH_LOGS",
+  "verified": "Canonical development alignment, source/score fingerprints, both numerical-mode metric arithmetic, original FP32 preservation and BF16 aggregate reproduction",
+  "source_file_sha256": {
+    "comparison.json": "32f81633861b4d68b35109516a199919c778b56a461ad2babdd98825788e5ab8",
+    "data_kk_plus_s42/dev_scores_fp32.json": "b79d62aabe9314cb4a4324d033420c5f96913f3a32127d17a288f5157029231c",
+    "data_kk_plus_s42/dev_scores_bf16.json": "7b813e0f263cd8fbe18bd45335fefba6eef5aa7998656bfa0ac56c11cb0f9dfd",
+    "data_kk_plus_s42/comparison.json": "4b89cee9b6af13fd1854beb7c080e93b5d2b366fe1367f4488619e10a8b05d58",
+    "data_en_plus_s42/dev_scores_fp32.json": "ecf08c4d8f1ecb9e961840336a003543aa2d70cb52b2e5be7801b2da0f3c9cf4",
+    "data_en_plus_s42/dev_scores_bf16.json": "cc66e3fe25d8a913a91f5e75a515e8a23466d8ef39372f2dfca741e874ba1418",
+    "data_en_plus_s42/comparison.json": "10a738fdf284fd2fb0401b97707c9a60bcffd619daf065fe651e15b314bf7ec9",
+    "data_both_s42/dev_scores_fp32.json": "88914131a5fb9d1e69bf1e5aaeeb0be58003a13e67fa9fde6e503e246e408877",
+    "data_both_s42/dev_scores_bf16.json": "b97dceef1ebd538b36b56699ac99e6dbb168052aa637fce333d508af46d4d591",
+    "data_both_s42/comparison.json": "a560874526d31e14cf07e05648e467c336b81615f0fc2be9926072b5ef92a348",
+    "data_base_s42/dev_scores_fp32.json": "7a05bbfb80e892c88cde87d924922d8c7f3ac11b8eeef10c3e26ab433827718d",
+    "data_base_s42/dev_scores_bf16.json": "0e500cf2b4b1426b7c645287f69a0552fdfa5ddb3f738c7b48df56b6497dc812",
+    "data_base_s42/comparison.json": "0027382083ac14b3bdf59890ec34571b7844d2a8ef0afc05af04645cfb3b161d"
+  },
+  "original_run_file_sha256": {
+    "data_base_s42/run.json": "acf66afc8acb91f20366f44384188ff89ed32ad2da62227a3c23faa6df506d2a",
+    "data_base_s42/training_summary.json": "7584ff54ab796bd36f8b18f4545f5cdd144eca14ae60423a452a262fc9a2cf7c",
+    "data_base_s42/training_resources.json": "3e081d1e463a9acc5e36efee5c358c6692811abeb6f03f85683e4e5b97a5d51a",
+    "data_base_s42/validation_metrics.json": "e9c09b5f5317c563b728f05ed6381bf3e3366dd661b625a8324df073f125454c",
+    "data_base_s42/training_log.json": "1eee1bc8fa90201f52d1ad5838629a1611baf0498dfd15f69b65b341d36353cb",
+    "data_base_s42/dev_scores.json": "8b99d0cf11480c758313cd46eb3af5a888dc5aff0f66c573384e649c3be4a463",
+    "data_en_plus_s42/run.json": "7f0b7dd22183b03cacb91ba619d350f3b26b32a9aaa8541de5a28ef7e812b532",
+    "data_en_plus_s42/training_summary.json": "4e348a3df7d38273c06e90477e1b51d7d4d97e247a5994af2ebebf1d054b4d56",
+    "data_en_plus_s42/training_resources.json": "1700ec488430f62dfba766078c6e595e9d47173621fbb4501dc51fe72d90be89",
+    "data_en_plus_s42/validation_metrics.json": "95ffa7f5c34cd17780fe883ecb28d0acb7e5a33c3e91dd61c86cbf7715c23b9a",
+    "data_en_plus_s42/training_log.json": "792923b0b50caa5838bb730bb03de5898713f8ab5634da112f69930146f4fb1a",
+    "data_en_plus_s42/dev_scores.json": "24b58e601e223482be9c6d53054bd87bf959bbcc2bcbec5392fdb11310d3e8aa",
+    "data_kk_plus_s42/run.json": "f3455d31a49a0f8522383e86fb7f16dee29074a08bf40159c942d70474fc4157",
+    "data_kk_plus_s42/training_summary.json": "e02c91db565e5cd1ff9427a9314523f1f2004ea9ea9541579ffd373683b0e850",
+    "data_kk_plus_s42/training_resources.json": "453f111f97fa05977a18ef74cdf9d1f6216d4129f915ad420e538d3d93aff2ca",
+    "data_kk_plus_s42/validation_metrics.json": "9b25272e2a360ea094cdd67b68426af79a3ee40f4129bf1822eb17626918e63e",
+    "data_kk_plus_s42/training_log.json": "60df3ea7a111c5b58f279f7f3aaa4b956dbd0857ab983cea9366b9ff16475c43",
+    "data_kk_plus_s42/dev_scores.json": "ebafb471933e8bf6e4e4ab100763dd1e0b43ad3f116ef2faf38ce2f4f744c7fd",
+    "data_both_s42/run.json": "8a4be8dbfc91a1bcdd05a95329f94ed4b141fe016743c277f5b1fde691749570",
+    "data_both_s42/training_summary.json": "78157532839aa339e7771a29802134fac1a7bd5413ce1f7efacb93af211376a1",
+    "data_both_s42/training_resources.json": "98ebd48d60ed3ce09231dc34f0d4c65332fec056bf8816b03010e679e2022b06",
+    "data_both_s42/validation_metrics.json": "e1b717068717f972adb6a7b87aed4b8a3372d639cd844194dd04d882487f7e0d",
+    "data_both_s42/training_log.json": "9a554567eede987eb45964ff7d14028da67be3cb51b8566db90d51dca9e66a8a",
+    "data_both_s42/dev_scores.json": "a25ea227f46e18c07794c1c52c1ed56b94bcd214baedda3407c81f9d43778177"
+  },
+  "pinned_bundle_source_sha256": {
+    "plan.json": "1c75a09c4afb11b3aa0c1158ca59c72de6fccd85529ded465b1fd98e9ff9bc67",
+    "checksums.json": "53eed22b77016deabb7f3102cda851c259ce75eac28ebdc0b0aaa76ec8b629e9",
+    "train_transformer.py": "c9ed88dd36a01c233c298c7cbd2c2df7bee7b58ab174aca43ed96f27b57cdf5d",
+    "export_xlmr_scores.py": "5ebd0a226f8bd9d141a3bf0c4f5a393b361cc4d2e38ed2fa9f05726826816428",
+    "run_round3.py": "ac84bc74257a87e330734eb086220b26e95e998587cbc59cb36b53eded76aa8f",
+    "gpu_launcher.py": "bf71a4ce04c5b5d1719dc373d1646640bf8b89cf070a6bd0b567a0e38656fb84",
+    "datasets/base/manifest.json": "251642d3559966f66ed1ff2d11c8b62b7553ac1f06572b2e0dac6fd7d8e314b8",
+    "datasets/base/dev_en.jsonl": "5fa64601a4f822c64c79c28d4415e8da9a298ca2164d581d0ee205f7277e8023",
+    "datasets/base/dev_silver.jsonl": "2f7ca0bcf616b83fd9b9ef4749e29f84f5ad1c0e08be1941aac8813426159cc2",
+    "datasets/en_plus/manifest.json": "5efcebf7c0b07268d53f831a934ca168662876383331484a016fdc89a0975ade",
+    "datasets/en_plus/dev_en.jsonl": "5fa64601a4f822c64c79c28d4415e8da9a298ca2164d581d0ee205f7277e8023",
+    "datasets/en_plus/dev_silver.jsonl": "2f7ca0bcf616b83fd9b9ef4749e29f84f5ad1c0e08be1941aac8813426159cc2",
+    "datasets/kk_plus/manifest.json": "0a8bc71f7784e987f33da19c9f2573f8439bac14e8005a6f82af882f39881de5",
+    "datasets/kk_plus/dev_en.jsonl": "5fa64601a4f822c64c79c28d4415e8da9a298ca2164d581d0ee205f7277e8023",
+    "datasets/kk_plus/dev_silver.jsonl": "2f7ca0bcf616b83fd9b9ef4749e29f84f5ad1c0e08be1941aac8813426159cc2",
+    "datasets/both/manifest.json": "60c3ff29db4a4427f2db604c5c97a169f272d3edf1a86a1ae98ed94105c3aaae",
+    "datasets/both/dev_en.jsonl": "5fa64601a4f822c64c79c28d4415e8da9a298ca2164d581d0ee205f7277e8023",
+    "datasets/both/dev_silver.jsonl": "2f7ca0bcf616b83fd9b9ef4749e29f84f5ad1c0e08be1941aac8813426159cc2"
+  },
+  "audit_script_sha256_reported": "5e6b7079b211246b64e12973e363cb8ac7ef336d5e2ad7b8826978a7ed92556e",
+  "reported_environment": {
+    "torch": "2.5.1+cu121",
+    "cuda_runtime": "12.1",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce GTX 1650 Ti",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "default_bf16_query": true,
+    "native_bf16": false,
+    "native_bf16_query": "including_emulation=False",
+    "native_scope": "Capability query only; requested BF16 autocast is not a native-hardware-speed claim.",
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true,
+    "packages": {
+      "transformers": "4.46.3",
+      "accelerate": "1.1.1",
+      "scikit-learn": "1.9.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "returned_json_files": 13,
+  "test_partitions_read": false,
+  "model_weights_read": false,
+  "archive_verification": "Extracted JSON directory verified; no returned result ZIP supplied or verified",
+  "original_trainer_per_item_predictions_available": false,
+  "original_trainer_per_item_identity_established": false,
+  "total_run_example_predictions": 6428,
+  "three_class_precision_flips": 7,
+  "binary_precision_flips": 3,
+  "runs": {
+    "data_base_s42": {
+      "dataset": "base",
+      "selected_checkpoint": "checkpoint-1000",
+      "model_weights_sha256_reported": "0b0adfcf2e0651d7ce88d96c32bce3e6aaa2ce69c1da4df6cb0a3e8aa3beacad",
+      "model_weights_locally_verified": false,
+      "metrics": {
+        "fp32": {
+          "macro_f1": 0.9187708200411452,
+          "binary_macro_f1": 0.9772993176250826,
+          "accuracy": 0.9215930304915992,
+          "attack_misses": 30,
+          "legitimate_false_alarms": 4,
+          "scam_recall": 0.858,
+          "en_macro_f1": 0.9253328620633683,
+          "en_binary_macro_f1": 0.9810001515641131,
+          "en_accuracy": 0.9304635761589404,
+          "en_attack_misses": 21,
+          "en_legitimate_false_alarms": 1,
+          "en_scam_recall": 0.8640226628895185,
+          "kk_macro_f1": 0.8985435464038932,
+          "kk_binary_macro_f1": 0.9629618169441179,
+          "kk_accuracy": 0.8947368421052632,
+          "kk_attack_misses": 9,
+          "kk_legitimate_false_alarms": 3,
+          "kk_scam_recall": 0.8435374149659864
+        },
+        "bf16": {
+          "macro_f1": 0.9168310254010748,
+          "binary_macro_f1": 0.9766397740605759,
+          "accuracy": 0.9197261978842564,
+          "attack_misses": 31,
+          "legitimate_false_alarms": 4,
+          "scam_recall": 0.856,
+          "en_macro_f1": 0.9245210750222531,
+          "en_binary_macro_f1": 0.9801434922840201,
+          "en_accuracy": 0.929635761589404,
+          "en_attack_misses": 22,
+          "en_legitimate_false_alarms": 1,
+          "en_scam_recall": 0.8640226628895185,
+          "kk_macro_f1": 0.8938794890001097,
+          "kk_binary_macro_f1": 0.9629618169441179,
+          "kk_accuracy": 0.8897243107769424,
+          "kk_attack_misses": 9,
+          "kk_legitimate_false_alarms": 3,
+          "kk_scam_recall": 0.8367346938775511
+        }
+      },
+      "comparisons_with_logged": {
+        "fp32": {
+          "all_metrics_match_logged": false,
+          "all_aggregate_error_counts_match_logged": false,
+          "scopes": {
+            "pooled": {
+              "n": 1607,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9187708200411452,
+                  "logged": 0.9168310254010748,
+                  "difference": 0.0019397946400704358,
+                  "matches": false
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9772993176250826,
+                  "logged": 0.9766397740605759,
+                  "difference": 0.0006595435645067038,
+                  "matches": false
+                },
+                "accuracy": {
+                  "computed": 0.9215930304915992,
+                  "logged": 0.9197261978842564,
+                  "difference": 0.0018668326073428831,
+                  "matches": false
+                },
+                "attack_misses": {
+                  "computed": 30.0,
+                  "logged": 31.0,
+                  "difference": -1.0,
+                  "matches": false
+                },
+                "legitimate_false_alarms": {
+                  "computed": 4.0,
+                  "logged": 4.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.858,
+                  "logged": 0.856,
+                  "difference": 0.0020000000000000018,
+                  "matches": false
+                }
+              },
+              "three_class_errors": {
+                "computed": 126,
+                "logged": 129,
+                "matches": false
+              },
+              "binary_errors": {
+                "computed": 34,
+                "logged": 35,
+                "matches": false
+              }
+            },
+            "en": {
+              "n": 1208,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9253328620633683,
+                  "logged": 0.9245210750222531,
+                  "difference": 0.0008117870411151751,
+                  "matches": false
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9810001515641131,
+                  "logged": 0.9801434922840201,
+                  "difference": 0.0008566592800930417,
+                  "matches": false
+                },
+                "accuracy": {
+                  "computed": 0.9304635761589404,
+                  "logged": 0.929635761589404,
+                  "difference": 0.0008278145695364003,
+                  "matches": false
+                },
+                "attack_misses": {
+                  "computed": 21.0,
+                  "logged": 22.0,
+                  "difference": -1.0,
+                  "matches": false
+                },
+                "legitimate_false_alarms": {
+                  "computed": 1.0,
+                  "logged": 1.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8640226628895185,
+                  "logged": 0.8640226628895185,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 84,
+                "logged": 85,
+                "matches": false
+              },
+              "binary_errors": {
+                "computed": 22,
+                "logged": 23,
+                "matches": false
+              }
+            },
+            "kk": {
+              "n": 399,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.8985435464038932,
+                  "logged": 0.8938794890001097,
+                  "difference": 0.004664057403783506,
+                  "matches": false
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9629618169441179,
+                  "logged": 0.9629618169441179,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.8947368421052632,
+                  "logged": 0.8897243107769424,
+                  "difference": 0.005012531328320802,
+                  "matches": false
+                },
+                "attack_misses": {
+                  "computed": 9.0,
+                  "logged": 9.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 3.0,
+                  "logged": 3.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8435374149659864,
+                  "logged": 0.8367346938775511,
+                  "difference": 0.006802721088435382,
+                  "matches": false
+                }
+              },
+              "three_class_errors": {
+                "computed": 42,
+                "logged": 44,
+                "matches": false
+              },
+              "binary_errors": {
+                "computed": 12,
+                "logged": 12,
+                "matches": true
+              }
+            }
+          },
+          "scope": "Aggregate metric/count comparison only. Logged Trainer per-item predictions are unavailable; equal counts do not prove identical labels."
+        },
+        "bf16": {
+          "all_metrics_match_logged": true,
+          "all_aggregate_error_counts_match_logged": true,
+          "scopes": {
+            "pooled": {
+              "n": 1607,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9168310254010748,
+                  "logged": 0.9168310254010748,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9766397740605759,
+                  "logged": 0.9766397740605759,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.9197261978842564,
+                  "logged": 0.9197261978842564,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 31.0,
+                  "logged": 31.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 4.0,
+                  "logged": 4.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.856,
+                  "logged": 0.856,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 129,
+                "logged": 129,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 35,
+                "logged": 35,
+                "matches": true
+              }
+            },
+            "en": {
+              "n": 1208,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9245210750222531,
+                  "logged": 0.9245210750222531,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9801434922840201,
+                  "logged": 0.9801434922840201,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.929635761589404,
+                  "logged": 0.929635761589404,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 22.0,
+                  "logged": 22.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 1.0,
+                  "logged": 1.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8640226628895185,
+                  "logged": 0.8640226628895185,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 85,
+                "logged": 85,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 23,
+                "logged": 23,
+                "matches": true
+              }
+            },
+            "kk": {
+              "n": 399,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.8938794890001097,
+                  "logged": 0.8938794890001097,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9629618169441179,
+                  "logged": 0.9629618169441179,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.8897243107769424,
+                  "logged": 0.8897243107769424,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 9.0,
+                  "logged": 9.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 3.0,
+                  "logged": 3.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8367346938775511,
+                  "logged": 0.8367346938775511,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 44,
+                "logged": 44,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 12,
+                "logged": 12,
+                "matches": true
+              }
+            }
+          },
+          "scope": "Aggregate metric/count comparison only. Logged Trainer per-item predictions are unavailable; equal counts do not prove identical labels."
+        }
+      },
+      "precision_flips": {
+        "dev_en": {
+          "n": 1208,
+          "changed_three_class_predictions": 1,
+          "changed_binary_predictions": 1,
+          "bf16_fixes_vs_fp32": 0,
+          "bf16_regressions_vs_fp32": 1,
+          "max_absolute_logit_difference": 0.17174220085144043
+        },
+        "dev_silver": {
+          "n": 399,
+          "changed_three_class_predictions": 2,
+          "changed_binary_predictions": 0,
+          "bf16_fixes_vs_fp32": 0,
+          "bf16_regressions_vs_fp32": 2,
+          "max_absolute_logit_difference": 0.11388659477233887
+        }
+      },
+      "original_fp32_partitions_exactly_preserved": true
+    },
+    "data_en_plus_s42": {
+      "dataset": "en_plus",
+      "selected_checkpoint": "checkpoint-1000",
+      "model_weights_sha256_reported": "6bb142415dc32c3a5bfec13f3ed0c42de0199f5792fa43b9d6c75f698606de76",
+      "model_weights_locally_verified": false,
+      "metrics": {
+        "fp32": {
+          "macro_f1": 0.9167841374451182,
+          "binary_macro_f1": 0.9852488100245005,
+          "accuracy": 0.9203484754200373,
+          "attack_misses": 18,
+          "legitimate_false_alarms": 4,
+          "scam_recall": 0.822,
+          "en_macro_f1": 0.9221570426504536,
+          "en_binary_macro_f1": 0.9887447097483972,
+          "en_accuracy": 0.9288079470198676,
+          "en_attack_misses": 13,
+          "en_legitimate_false_alarms": 0,
+          "en_scam_recall": 0.8243626062322946,
+          "kk_macro_f1": 0.8998509865669974,
+          "kk_binary_macro_f1": 0.9718390489111256,
+          "kk_accuracy": 0.8947368421052632,
+          "kk_attack_misses": 5,
+          "kk_legitimate_false_alarms": 4,
+          "kk_scam_recall": 0.8163265306122449
+        },
+        "bf16": {
+          "macro_f1": 0.917453794973149,
+          "binary_macro_f1": 0.9852488100245005,
+          "accuracy": 0.9209707529558183,
+          "attack_misses": 18,
+          "legitimate_false_alarms": 4,
+          "scam_recall": 0.824,
+          "en_macro_f1": 0.9221570426504536,
+          "en_binary_macro_f1": 0.9887447097483972,
+          "en_accuracy": 0.9288079470198676,
+          "en_attack_misses": 13,
+          "en_legitimate_false_alarms": 0,
+          "en_scam_recall": 0.8243626062322946,
+          "kk_macro_f1": 0.9021731686633846,
+          "kk_binary_macro_f1": 0.9718390489111256,
+          "kk_accuracy": 0.8972431077694235,
+          "kk_attack_misses": 5,
+          "kk_legitimate_false_alarms": 4,
+          "kk_scam_recall": 0.8231292517006803
+        }
+      },
+      "comparisons_with_logged": {
+        "fp32": {
+          "all_metrics_match_logged": false,
+          "all_aggregate_error_counts_match_logged": false,
+          "scopes": {
+            "pooled": {
+              "n": 1607,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9167841374451182,
+                  "logged": 0.917453794973149,
+                  "difference": -0.0006696575280308315,
+                  "matches": false
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9852488100245005,
+                  "logged": 0.9852488100245005,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.9203484754200373,
+                  "logged": 0.9209707529558183,
+                  "difference": -0.0006222775357810351,
+                  "matches": false
+                },
+                "attack_misses": {
+                  "computed": 18.0,
+                  "logged": 18.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 4.0,
+                  "logged": 4.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.822,
+                  "logged": 0.824,
+                  "difference": -0.0020000000000000018,
+                  "matches": false
+                }
+              },
+              "three_class_errors": {
+                "computed": 128,
+                "logged": 127,
+                "matches": false
+              },
+              "binary_errors": {
+                "computed": 22,
+                "logged": 22,
+                "matches": true
+              }
+            },
+            "en": {
+              "n": 1208,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9221570426504536,
+                  "logged": 0.9221570426504536,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9887447097483972,
+                  "logged": 0.9887447097483972,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.9288079470198676,
+                  "logged": 0.9288079470198676,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 13.0,
+                  "logged": 13.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 0.0,
+                  "logged": 0.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8243626062322946,
+                  "logged": 0.8243626062322946,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 86,
+                "logged": 86,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 13,
+                "logged": 13,
+                "matches": true
+              }
+            },
+            "kk": {
+              "n": 399,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.8998509865669974,
+                  "logged": 0.9021731686633846,
+                  "difference": -0.0023221820963872375,
+                  "matches": false
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9718390489111256,
+                  "logged": 0.9718390489111256,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.8947368421052632,
+                  "logged": 0.8972431077694235,
+                  "difference": -0.0025062656641603454,
+                  "matches": false
+                },
+                "attack_misses": {
+                  "computed": 5.0,
+                  "logged": 5.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 4.0,
+                  "logged": 4.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8163265306122449,
+                  "logged": 0.8231292517006803,
+                  "difference": -0.006802721088435382,
+                  "matches": false
+                }
+              },
+              "three_class_errors": {
+                "computed": 42,
+                "logged": 41,
+                "matches": false
+              },
+              "binary_errors": {
+                "computed": 9,
+                "logged": 9,
+                "matches": true
+              }
+            }
+          },
+          "scope": "Aggregate metric/count comparison only. Logged Trainer per-item predictions are unavailable; equal counts do not prove identical labels."
+        },
+        "bf16": {
+          "all_metrics_match_logged": true,
+          "all_aggregate_error_counts_match_logged": true,
+          "scopes": {
+            "pooled": {
+              "n": 1607,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.917453794973149,
+                  "logged": 0.917453794973149,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9852488100245005,
+                  "logged": 0.9852488100245005,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.9209707529558183,
+                  "logged": 0.9209707529558183,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 18.0,
+                  "logged": 18.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 4.0,
+                  "logged": 4.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.824,
+                  "logged": 0.824,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 127,
+                "logged": 127,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 22,
+                "logged": 22,
+                "matches": true
+              }
+            },
+            "en": {
+              "n": 1208,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9221570426504536,
+                  "logged": 0.9221570426504536,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9887447097483972,
+                  "logged": 0.9887447097483972,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.9288079470198676,
+                  "logged": 0.9288079470198676,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 13.0,
+                  "logged": 13.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 0.0,
+                  "logged": 0.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8243626062322946,
+                  "logged": 0.8243626062322946,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 86,
+                "logged": 86,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 13,
+                "logged": 13,
+                "matches": true
+              }
+            },
+            "kk": {
+              "n": 399,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9021731686633846,
+                  "logged": 0.9021731686633846,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9718390489111256,
+                  "logged": 0.9718390489111256,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.8972431077694235,
+                  "logged": 0.8972431077694235,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 5.0,
+                  "logged": 5.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 4.0,
+                  "logged": 4.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8231292517006803,
+                  "logged": 0.8231292517006803,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 41,
+                "logged": 41,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 9,
+                "logged": 9,
+                "matches": true
+              }
+            }
+          },
+          "scope": "Aggregate metric/count comparison only. Logged Trainer per-item predictions are unavailable; equal counts do not prove identical labels."
+        }
+      },
+      "precision_flips": {
+        "dev_en": {
+          "n": 1208,
+          "changed_three_class_predictions": 0,
+          "changed_binary_predictions": 0,
+          "bf16_fixes_vs_fp32": 0,
+          "bf16_regressions_vs_fp32": 0,
+          "max_absolute_logit_difference": 0.1790376901626587
+        },
+        "dev_silver": {
+          "n": 399,
+          "changed_three_class_predictions": 1,
+          "changed_binary_predictions": 0,
+          "bf16_fixes_vs_fp32": 1,
+          "bf16_regressions_vs_fp32": 0,
+          "max_absolute_logit_difference": 0.07410669326782227
+        }
+      },
+      "original_fp32_partitions_exactly_preserved": true
+    },
+    "data_kk_plus_s42": {
+      "dataset": "kk_plus",
+      "selected_checkpoint": "checkpoint-1000",
+      "model_weights_sha256_reported": "fdc4ae536d89e03a6883834bb2a92b674c9642ca5445146aea2cad1d056c8faf",
+      "model_weights_locally_verified": false,
+      "metrics": {
+        "fp32": {
+          "macro_f1": 0.9121459716813964,
+          "binary_macro_f1": 0.978589605233356,
+          "accuracy": 0.9153702551337897,
+          "attack_misses": 26,
+          "legitimate_false_alarms": 6,
+          "scam_recall": 0.834,
+          "en_macro_f1": 0.9200802709892758,
+          "en_binary_macro_f1": 0.9844436813186813,
+          "en_accuracy": 0.9263245033112583,
+          "en_attack_misses": 18,
+          "en_legitimate_false_alarms": 0,
+          "en_scam_recall": 0.8356940509915014,
+          "kk_macro_f1": 0.8866579189159834,
+          "kk_binary_macro_f1": 0.9563156906906907,
+          "kk_accuracy": 0.8822055137844611,
+          "kk_attack_misses": 8,
+          "kk_legitimate_false_alarms": 6,
+          "kk_scam_recall": 0.8299319727891157
+        },
+        "bf16": {
+          "macro_f1": 0.9127073805021301,
+          "binary_macro_f1": 0.979266009148977,
+          "accuracy": 0.9159925326695706,
+          "attack_misses": 26,
+          "legitimate_false_alarms": 5,
+          "scam_recall": 0.834,
+          "en_macro_f1": 0.9200802709892758,
+          "en_binary_macro_f1": 0.9844436813186813,
+          "en_accuracy": 0.9263245033112583,
+          "en_attack_misses": 18,
+          "en_legitimate_false_alarms": 0,
+          "en_scam_recall": 0.8356940509915014,
+          "kk_macro_f1": 0.8892024528506518,
+          "kk_binary_macro_f1": 0.9595476701111327,
+          "kk_accuracy": 0.8847117794486216,
+          "kk_attack_misses": 8,
+          "kk_legitimate_false_alarms": 5,
+          "kk_scam_recall": 0.8299319727891157
+        }
+      },
+      "comparisons_with_logged": {
+        "fp32": {
+          "all_metrics_match_logged": false,
+          "all_aggregate_error_counts_match_logged": false,
+          "scopes": {
+            "pooled": {
+              "n": 1607,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9121459716813964,
+                  "logged": 0.9127073805021301,
+                  "difference": -0.0005614088207336332,
+                  "matches": false
+                },
+                "binary_macro_f1": {
+                  "computed": 0.978589605233356,
+                  "logged": 0.979266009148977,
+                  "difference": -0.00067640391562096,
+                  "matches": false
+                },
+                "accuracy": {
+                  "computed": 0.9153702551337897,
+                  "logged": 0.9159925326695706,
+                  "difference": -0.000622277535780924,
+                  "matches": false
+                },
+                "attack_misses": {
+                  "computed": 26.0,
+                  "logged": 26.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 6.0,
+                  "logged": 5.0,
+                  "difference": 1.0,
+                  "matches": false
+                },
+                "scam_recall": {
+                  "computed": 0.834,
+                  "logged": 0.834,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 136,
+                "logged": 135,
+                "matches": false
+              },
+              "binary_errors": {
+                "computed": 32,
+                "logged": 31,
+                "matches": false
+              }
+            },
+            "en": {
+              "n": 1208,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9200802709892758,
+                  "logged": 0.9200802709892758,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9844436813186813,
+                  "logged": 0.9844436813186813,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.9263245033112583,
+                  "logged": 0.9263245033112583,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 18.0,
+                  "logged": 18.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 0.0,
+                  "logged": 0.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8356940509915014,
+                  "logged": 0.8356940509915014,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 89,
+                "logged": 89,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 18,
+                "logged": 18,
+                "matches": true
+              }
+            },
+            "kk": {
+              "n": 399,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.8866579189159834,
+                  "logged": 0.8892024528506518,
+                  "difference": -0.002544533934668358,
+                  "matches": false
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9563156906906907,
+                  "logged": 0.9595476701111327,
+                  "difference": -0.003231979420442066,
+                  "matches": false
+                },
+                "accuracy": {
+                  "computed": 0.8822055137844611,
+                  "logged": 0.8847117794486216,
+                  "difference": -0.0025062656641604564,
+                  "matches": false
+                },
+                "attack_misses": {
+                  "computed": 8.0,
+                  "logged": 8.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 6.0,
+                  "logged": 5.0,
+                  "difference": 1.0,
+                  "matches": false
+                },
+                "scam_recall": {
+                  "computed": 0.8299319727891157,
+                  "logged": 0.8299319727891157,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 47,
+                "logged": 46,
+                "matches": false
+              },
+              "binary_errors": {
+                "computed": 14,
+                "logged": 13,
+                "matches": false
+              }
+            }
+          },
+          "scope": "Aggregate metric/count comparison only. Logged Trainer per-item predictions are unavailable; equal counts do not prove identical labels."
+        },
+        "bf16": {
+          "all_metrics_match_logged": true,
+          "all_aggregate_error_counts_match_logged": true,
+          "scopes": {
+            "pooled": {
+              "n": 1607,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9127073805021301,
+                  "logged": 0.9127073805021301,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.979266009148977,
+                  "logged": 0.979266009148977,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.9159925326695706,
+                  "logged": 0.9159925326695706,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 26.0,
+                  "logged": 26.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 5.0,
+                  "logged": 5.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.834,
+                  "logged": 0.834,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 135,
+                "logged": 135,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 31,
+                "logged": 31,
+                "matches": true
+              }
+            },
+            "en": {
+              "n": 1208,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9200802709892758,
+                  "logged": 0.9200802709892758,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9844436813186813,
+                  "logged": 0.9844436813186813,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.9263245033112583,
+                  "logged": 0.9263245033112583,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 18.0,
+                  "logged": 18.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 0.0,
+                  "logged": 0.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8356940509915014,
+                  "logged": 0.8356940509915014,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 89,
+                "logged": 89,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 18,
+                "logged": 18,
+                "matches": true
+              }
+            },
+            "kk": {
+              "n": 399,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.8892024528506518,
+                  "logged": 0.8892024528506518,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9595476701111327,
+                  "logged": 0.9595476701111327,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.8847117794486216,
+                  "logged": 0.8847117794486216,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 8.0,
+                  "logged": 8.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 5.0,
+                  "logged": 5.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8299319727891157,
+                  "logged": 0.8299319727891157,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 46,
+                "logged": 46,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 13,
+                "logged": 13,
+                "matches": true
+              }
+            }
+          },
+          "scope": "Aggregate metric/count comparison only. Logged Trainer per-item predictions are unavailable; equal counts do not prove identical labels."
+        }
+      },
+      "precision_flips": {
+        "dev_en": {
+          "n": 1208,
+          "changed_three_class_predictions": 0,
+          "changed_binary_predictions": 0,
+          "bf16_fixes_vs_fp32": 0,
+          "bf16_regressions_vs_fp32": 0,
+          "max_absolute_logit_difference": 0.16862773895263672
+        },
+        "dev_silver": {
+          "n": 399,
+          "changed_three_class_predictions": 1,
+          "changed_binary_predictions": 1,
+          "bf16_fixes_vs_fp32": 1,
+          "bf16_regressions_vs_fp32": 0,
+          "max_absolute_logit_difference": 0.2189500331878662
+        }
+      },
+      "original_fp32_partitions_exactly_preserved": true
+    },
+    "data_both_s42": {
+      "dataset": "both",
+      "selected_checkpoint": "checkpoint-1000",
+      "model_weights_sha256_reported": "2f9a0a4197122e66414ba8582ed3326c6293ed5100215f2e1fb6ce3087e5673e",
+      "model_weights_locally_verified": false,
+      "metrics": {
+        "fp32": {
+          "macro_f1": 0.9012246057723319,
+          "binary_macro_f1": 0.9653768259576851,
+          "accuracy": 0.9041692594897324,
+          "attack_misses": 43,
+          "legitimate_false_alarms": 9,
+          "scam_recall": 0.832,
+          "en_macro_f1": 0.9047452934642467,
+          "en_binary_macro_f1": 0.9698461569183743,
+          "en_accuracy": 0.9105960264900662,
+          "en_attack_misses": 31,
+          "en_legitimate_false_alarms": 4,
+          "en_scam_recall": 0.830028328611898,
+          "kk_macro_f1": 0.8877481797695461,
+          "kk_binary_macro_f1": 0.9476689014558275,
+          "kk_accuracy": 0.8847117794486216,
+          "kk_attack_misses": 12,
+          "kk_legitimate_false_alarms": 5,
+          "kk_scam_recall": 0.8367346938775511
+        },
+        "bf16": {
+          "macro_f1": 0.9012691232999455,
+          "binary_macro_f1": 0.9647229957226564,
+          "accuracy": 0.9041692594897324,
+          "attack_misses": 44,
+          "legitimate_false_alarms": 9,
+          "scam_recall": 0.832,
+          "en_macro_f1": 0.9039313052603828,
+          "en_binary_macro_f1": 0.9689951661889892,
+          "en_accuracy": 0.9097682119205298,
+          "en_attack_misses": 32,
+          "en_legitimate_false_alarms": 4,
+          "en_scam_recall": 0.830028328611898,
+          "kk_macro_f1": 0.8901132106335751,
+          "kk_binary_macro_f1": 0.9476689014558275,
+          "kk_accuracy": 0.8872180451127819,
+          "kk_attack_misses": 12,
+          "kk_legitimate_false_alarms": 5,
+          "kk_scam_recall": 0.8367346938775511
+        }
+      },
+      "comparisons_with_logged": {
+        "fp32": {
+          "all_metrics_match_logged": false,
+          "all_aggregate_error_counts_match_logged": false,
+          "scopes": {
+            "pooled": {
+              "n": 1607,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9012246057723319,
+                  "logged": 0.9012691232999455,
+                  "difference": -4.451752761358563e-05,
+                  "matches": false
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9653768259576851,
+                  "logged": 0.9647229957226564,
+                  "difference": 0.0006538302350287406,
+                  "matches": false
+                },
+                "accuracy": {
+                  "computed": 0.9041692594897324,
+                  "logged": 0.9041692594897324,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 43.0,
+                  "logged": 44.0,
+                  "difference": -1.0,
+                  "matches": false
+                },
+                "legitimate_false_alarms": {
+                  "computed": 9.0,
+                  "logged": 9.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.832,
+                  "logged": 0.832,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 154,
+                "logged": 154,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 52,
+                "logged": 53,
+                "matches": false
+              }
+            },
+            "en": {
+              "n": 1208,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9047452934642467,
+                  "logged": 0.9039313052603828,
+                  "difference": 0.0008139882038639135,
+                  "matches": false
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9698461569183743,
+                  "logged": 0.9689951661889892,
+                  "difference": 0.0008509907293851038,
+                  "matches": false
+                },
+                "accuracy": {
+                  "computed": 0.9105960264900662,
+                  "logged": 0.9097682119205298,
+                  "difference": 0.0008278145695364003,
+                  "matches": false
+                },
+                "attack_misses": {
+                  "computed": 31.0,
+                  "logged": 32.0,
+                  "difference": -1.0,
+                  "matches": false
+                },
+                "legitimate_false_alarms": {
+                  "computed": 4.0,
+                  "logged": 4.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.830028328611898,
+                  "logged": 0.830028328611898,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 108,
+                "logged": 109,
+                "matches": false
+              },
+              "binary_errors": {
+                "computed": 35,
+                "logged": 36,
+                "matches": false
+              }
+            },
+            "kk": {
+              "n": 399,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.8877481797695461,
+                  "logged": 0.8901132106335751,
+                  "difference": -0.0023650308640289497,
+                  "matches": false
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9476689014558275,
+                  "logged": 0.9476689014558275,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.8847117794486216,
+                  "logged": 0.8872180451127819,
+                  "difference": -0.0025062656641603454,
+                  "matches": false
+                },
+                "attack_misses": {
+                  "computed": 12.0,
+                  "logged": 12.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 5.0,
+                  "logged": 5.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8367346938775511,
+                  "logged": 0.8367346938775511,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 46,
+                "logged": 45,
+                "matches": false
+              },
+              "binary_errors": {
+                "computed": 17,
+                "logged": 17,
+                "matches": true
+              }
+            }
+          },
+          "scope": "Aggregate metric/count comparison only. Logged Trainer per-item predictions are unavailable; equal counts do not prove identical labels."
+        },
+        "bf16": {
+          "all_metrics_match_logged": true,
+          "all_aggregate_error_counts_match_logged": true,
+          "scopes": {
+            "pooled": {
+              "n": 1607,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9012691232999455,
+                  "logged": 0.9012691232999455,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9647229957226564,
+                  "logged": 0.9647229957226564,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.9041692594897324,
+                  "logged": 0.9041692594897324,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 44.0,
+                  "logged": 44.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 9.0,
+                  "logged": 9.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.832,
+                  "logged": 0.832,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 154,
+                "logged": 154,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 53,
+                "logged": 53,
+                "matches": true
+              }
+            },
+            "en": {
+              "n": 1208,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.9039313052603828,
+                  "logged": 0.9039313052603828,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9689951661889892,
+                  "logged": 0.9689951661889892,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.9097682119205298,
+                  "logged": 0.9097682119205298,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 32.0,
+                  "logged": 32.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 4.0,
+                  "logged": 4.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.830028328611898,
+                  "logged": 0.830028328611898,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 109,
+                "logged": 109,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 36,
+                "logged": 36,
+                "matches": true
+              }
+            },
+            "kk": {
+              "n": 399,
+              "metrics": {
+                "macro_f1": {
+                  "computed": 0.8901132106335751,
+                  "logged": 0.8901132106335751,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "binary_macro_f1": {
+                  "computed": 0.9476689014558275,
+                  "logged": 0.9476689014558275,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "accuracy": {
+                  "computed": 0.8872180451127819,
+                  "logged": 0.8872180451127819,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "attack_misses": {
+                  "computed": 12.0,
+                  "logged": 12.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "legitimate_false_alarms": {
+                  "computed": 5.0,
+                  "logged": 5.0,
+                  "difference": 0.0,
+                  "matches": true
+                },
+                "scam_recall": {
+                  "computed": 0.8367346938775511,
+                  "logged": 0.8367346938775511,
+                  "difference": 0.0,
+                  "matches": true
+                }
+              },
+              "three_class_errors": {
+                "computed": 45,
+                "logged": 45,
+                "matches": true
+              },
+              "binary_errors": {
+                "computed": 17,
+                "logged": 17,
+                "matches": true
+              }
+            }
+          },
+          "scope": "Aggregate metric/count comparison only. Logged Trainer per-item predictions are unavailable; equal counts do not prove identical labels."
+        }
+      },
+      "precision_flips": {
+        "dev_en": {
+          "n": 1208,
+          "changed_three_class_predictions": 1,
+          "changed_binary_predictions": 1,
+          "bf16_fixes_vs_fp32": 0,
+          "bf16_regressions_vs_fp32": 1,
+          "max_absolute_logit_difference": 0.22008049488067627
+        },
+        "dev_silver": {
+          "n": 399,
+          "changed_three_class_predictions": 1,
+          "changed_binary_predictions": 0,
+          "bf16_fixes_vs_fp32": 1,
+          "bf16_regressions_vs_fp32": 0,
+          "max_absolute_logit_difference": 0.14093011617660522
+        }
+      },
+      "original_fp32_partitions_exactly_preserved": true
+    }
+  },
+  "bf16_family_bootstrap": {
+    "pooled/three_class": {
+      "families": 476,
+      "rows": 1607,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "English-addition run minus base run",
+      "ci95": [
+        -0.015340951999527919,
+        0.015439537039043518
+      ],
+      "interval_includes_zero": true,
+      "seed": 42,
+      "point_delta": 0.0006227695720742998,
+      "precision": "BF16 autocast",
+      "scope": "Conditional development comparison of one fitted seed; not selection-adjusted, multiplicity-adjusted or independent confirmation"
+    },
+    "pooled/binary": {
+      "families": 476,
+      "rows": 1607,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "English-addition run minus base run",
+      "ci95": [
+        0.0006856966438209295,
+        0.01892013630550974
+      ],
+      "interval_includes_zero": false,
+      "seed": 42,
+      "point_delta": 0.008609035963924594,
+      "precision": "BF16 autocast",
+      "scope": "Conditional development comparison of one fitted seed; not selection-adjusted, multiplicity-adjusted or independent confirmation"
+    },
+    "en/three_class": {
+      "families": 476,
+      "rows": 1208,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "English-addition run minus base run",
+      "ci95": [
+        -0.022698308281259013,
+        0.014281945207776649
+      ],
+      "interval_includes_zero": true,
+      "seed": 42,
+      "point_delta": -0.002364032371799496,
+      "precision": "BF16 autocast",
+      "scope": "Conditional development comparison of one fitted seed; not selection-adjusted, multiplicity-adjusted or independent confirmation"
+    },
+    "en/binary": {
+      "families": 476,
+      "rows": 1208,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "English-addition run minus base run",
+      "ci95": [
+        0.0016550554523053012,
+        0.01873987026828441
+      ],
+      "interval_includes_zero": false,
+      "seed": 42,
+      "point_delta": 0.008601217464377142,
+      "precision": "BF16 autocast",
+      "scope": "Conditional development comparison of one fitted seed; not selection-adjusted, multiplicity-adjusted or independent confirmation"
+    },
+    "silver_kk/three_class": {
+      "families": 232,
+      "rows": 399,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "English-addition run minus base run",
+      "ci95": [
+        -0.013294580354111307,
+        0.030700974525552826
+      ],
+      "interval_includes_zero": true,
+      "seed": 42,
+      "point_delta": 0.008293679663274878,
+      "precision": "BF16 autocast",
+      "scope": "Conditional development comparison of one fitted seed; not selection-adjusted, multiplicity-adjusted or independent confirmation"
+    },
+    "silver_kk/binary": {
+      "families": 232,
+      "rows": 399,
+      "rounds": 2000,
+      "metric": "macro-F1 over the fixed set of classes present in the evaluation set",
+      "contrast": "English-addition run minus base run",
+      "ci95": [
+        -0.008603519151139405,
+        0.026497482759906727
+      ],
+      "interval_includes_zero": true,
+      "seed": 42,
+      "point_delta": 0.008877231967007737,
+      "precision": "BF16 autocast",
+      "scope": "Conditional development comparison of one fitted seed; not selection-adjusted, multiplicity-adjusted or independent confirmation"
+    }
+  },
+  "limitations": [
+    "All comparisons use development data already used for checkpoint selection; these are exploratory, not independent test confirmation.",
+    "One fitted training seed per configuration. Family-bootstrap intervals exclude training-seed and annotation uncertainty and are not selection/multiplicity adjusted.",
+    "Silver Kazakh references inherit source labels; independent semantic and label review remains incomplete.",
+    "BF16 rerun aggregates match recorded Trainer values. Original Trainer per-item predictions are unavailable, so their per-item identity is not established.",
+    "Model weights, saved model configuration and checkpoint trainer-state files remain on Windows; their returned fingerprints are recorded, not independently replayed locally.",
+    "The importer verifies extracted JSON files only. No returned result ZIP was supplied or verified.",
+    "Reported BF16 autocast does not establish native BF16 hardware acceleration. FP32 reuse preserves the prior exported values."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "round3-development-role-budget-v1",
+  "scope": "Local tokenizer-only development diagnostic; no training, inference, accuracy, or test evaluation.",
+  "source_sha256": {
+    "datasets/base/dev_en.jsonl": "5fa64601a4f822c64c79c28d4415e8da9a298ca2164d581d0ee205f7277e8023",
+    "datasets/base/dev_silver.jsonl": "2f7ca0bcf616b83fd9b9ef4749e29f84f5ad1c0e08be1941aac8813426159cc2"
+  },
+  "tokenizer_sha256": {
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "special_tokens_map.json": "8574792bfefae68f2ce2eae93a4145d95b1232c59e71094bcdcb49dbcb549c97",
+    "tokenizer.json": "3a56def25aa40facc030ea8b0b87f3688e4b3c39eb8b45d5702b3a1300fe2a20",
+    "tokenizer_config.json": "185f40a89596c504fd7dc7d91515b95844aab2994e778560df9215e0d1164264"
+  },
+  "transformers_version": "4.57.6",
+  "tokenizers_version": "0.22.2",
+  "environment_note": "Local Mac libraries differ from Windows training. The loader emitted a generic Mistral-regex warning for this saved XLM-R tokenizer; no corrective tokenizer flags were applied. These counts are a local diagnostic, not verified Windows token parity.",
+  "max_length": 512,
+  "special_tokens": 2,
+  "text_token_budget": 510,
+  "interpretation": "Role tags use ordinary subwords and consume the same fixed budget. Changes include speaker information and displaced content; this does not isolate pure role semantics. Head+tail still omits middle tokens for over-budget conversations.",
+  "views": {
+    "pooled": {
+      "contents": {
+        "n": 1607,
+        "over_budget": 483,
+        "mean_text_tokens": 596.5289359054138,
+        "median_text_tokens": 335.0,
+        "p90_text_tokens": 1255.8000000000002,
+        "mean_omitted_text_tokens": 270.18917237087743
+      },
+      "role_tags": {
+        "n": 1607,
+        "over_budget": 579,
+        "mean_text_tokens": 640.9950217797137,
+        "median_text_tokens": 367.0,
+        "p90_text_tokens": 1375.8000000000002,
+        "mean_omitted_text_tokens": 292.76353453640326
+      },
+      "newly_over_budget": 96,
+      "mean_token_length_change": 44.466085874299935
+    },
+    "en": {
+      "contents": {
+        "n": 1208,
+        "over_budget": 357,
+        "mean_text_tokens": 564.5190397350993,
+        "median_text_tokens": 333.0,
+        "p90_text_tokens": 1171.8999999999999,
+        "mean_omitted_text_tokens": 240.19039735099338
+      },
+      "role_tags": {
+        "n": 1208,
+        "over_budget": 432,
+        "mean_text_tokens": 608.3236754966888,
+        "median_text_tokens": 364.0,
+        "p90_text_tokens": 1255.0,
+        "mean_omitted_text_tokens": 262.1200331125828
+      },
+      "newly_over_budget": 75,
+      "mean_token_length_change": 43.8046357615894
+    },
+    "silver_kk": {
+      "contents": {
+        "n": 399,
+        "over_budget": 126,
+        "mean_text_tokens": 693.4411027568922,
+        "median_text_tokens": 343.0,
+        "p90_text_tokens": 1575.1999999999996,
+        "mean_omitted_text_tokens": 361.0125313283208
+      },
+      "role_tags": {
+        "n": 399,
+        "over_budget": 147,
+        "mean_text_tokens": 739.9097744360902,
+        "median_text_tokens": 378.0,
+        "p90_text_tokens": 1662.9999999999995,
+        "mean_omitted_text_tokens": 385.5388471177945
+      },
+      "newly_over_budget": 21,
+      "mean_token_length_change": 46.468671679197996
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-06",
+  "main_slides": 13,
+  "backup_slides": 6,
+  "planned_total_seconds": 600,
+  "live_operation_seconds": 40,
+  "main_spoken_words": 1154,
+  "files": {
+    "docs/defense/ScamBench_KK_Defense_2026-12-06.pptx": {
+      "bytes": 261341,
+      "sha256": "39fb3c1975243fba8bef7c06a3a659e9676e05176cf7f5c909369afadff5eb13"
+    },
+    "reports/defense_2026-12-06/speech.txt": {
+      "bytes": 15922,
+      "sha256": "95c7149161e45987cebe5279f3029358f65f9e807f22d98d31b1e4475902e87c"
+    },
+    "reports/defense_2026-12-06/slide_script.json": {
+      "bytes": 47862,
+      "sha256": "deeb6ec81deaac52248afb02adb69d8078b6c50c52d071ddeb8f6811ad2a57f8"
+    },
+    "reports/defense_2026-12-06/Q_AND_A.txt": {
+      "bytes": 11382,
+      "sha256": "fc9f6cdcd78cc97bd2b8264b36e8ce536554059ad0ae2dac83ef75be42e67207"
+    }
+  },
+  "runtime": "@oai/artifact-tool2.8.194",
+  "chart_precision": "Native chart source values rounded to6decimals forExcel; full evidence retained unchanged",
+  "scope": "Historical reference benchmark and Round3development are distinguished; review/freshevaluation deferred",
+  "validation": "Package/layout/native chart+table/workbook checks passed. Full final-file rendering reviewed separately; PowerPoint app execution not claimed.",
+  "native_chart_count": 4,
+  "embedded_chart_workbooks": 4,
+  "native_chart_slides": [
+    8,
+    9,
+    14
+  ],
+  "final_pptx_sha256_verified": "39fb3c1975243fba8bef7c06a3a659e9676e05176cf7f5c909369afadff5eb13",
+  "final_render_review": "All19slidesrenderedandreimported. Revision4visualsarepixel-identicaltoreviewedrevision3; onlysourcecitation provenance changed.",
+  "source_chart_evidence": "docs/defense/evidence/round3_base_selection.json and committed verified summaries"
+}

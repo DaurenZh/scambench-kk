@@ -1,0 +1,25 @@
+{
+  "status": "exploratory development-only CPU data ablation",
+  "device": "cpu",
+  "model": "Word TF-IDF + LinearSVC",
+  "selection": "No test files opened. Dev silver inherits source labels; independent semantic review pending.",
+  "vectorizer": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 3,
+    "max_features": 200000,
+    "sublinear_tf": true
+  },
+  "svm": {
+    "C": 1,
+    "random_state": 0
+  },
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "seed": 0,
+  "source_manifests": {
+    "gpu_round2_clean": "5e24d942e6d47970d5cb4e8e29a35dc2dcac899fa426a833081ed7e1ffbcd51f",
+    "gpu_round2_expanded": "7c23fa4dbf934b7b50354dd7ea131feadc8f60360d634922daa54b9f73412865"
+  }
+}

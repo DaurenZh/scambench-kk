@@ -1,0 +1,60 @@
+ROUND 3 INITIAL GPU RESULTS — 1 DECEMBER 2026
+
+VERIFIED COMPARISON: DEVELOPMENT ONLY
+                                 Base              Expanded
+Training rows                    14,752            16,054
+Optimizer updates                1,000             1,000
+Selected checkpoint              1000              1000
+Pooled development macro-F1       0.9168            0.9013
+English development macro-F1      0.9245            0.9039
+Silver KK development macro-F1    0.8939            0.8901
+Pooled binary macro-F1            0.9766            0.9647
+Pooled attack misses              31                44
+Pooled legitimate false alarms    4                 9
+Silver KK misses / false alarms   9 / 3             12 / 5
+Silver KK SCAM recall             123/147           123/147
+Train-loop wall time              88.25 min         87.90 min
+Peak allocated                   3618.65 MiB       3618.64 MiB
+Peak reserved                    3846 MiB          3846 MiB
+
+WHAT THIS MEANS
+Base leads pooled development macro-F1 by 0.0156; the silver-KK gap is only
+0.0038. The English gap contributes strongly to the pooled outcome.
+Pooled macro-F1 averages classes, not languages; the development pool has 1,208 EN
+and 399 silver-KK rows. This is one seed, and silver labels lack independent review.
+It does not establish that additional data is generally harmful or identify which
+addition caused the difference. Training order, sample exposure and source/label
+composition differ. Equal updates correspond to 2.169 vs 1.993 epochs.
+
+Both curves improve to the final scheduled update, with the lowest validation loss
+also at update1000. The selected endpoint is the budget boundary, not evidence of
+convergence. More updates could change the comparison, without a guaranteed gain.
+Completed runs have ended their LR schedule; a longer-budget experiment should be
+predefined and trained as a new matched run, not silently alter a completed resume.
+
+VERIFICATION SCOPE
+Returned plans/data audit, dataset manifests, pinned model revision, runner source
+hash, requested hyperparameters, update budget, evaluation opportunities, selected
+checkpoint and restored validation agree. Four evaluations:250/500/750/1000; the
+final restored reevaluation is not an additional selection opportunity. Binary F1
+is independently reconstructed from misses/false alarms and manifest supports.
+Three-class F1 cannot be recomputed without returned development predictions/logits.
+No weights or test artifacts were returned. No test inference was performed here.
+These development results cannot be compared directly with old B's .7175 test F1.
+Old B remains a separate historical result; no replacement/deployment is claimed.
+
+RESOURCE SCOPE
+The records report requested BF16 mixed precision on GTX1650Ti. Native BF16 hardware
+support was not established; follow-up captures a capability diagnostic without
+changing settings. Allocator peaks cover this Trainer.train segment, including
+scheduled validation and loaded weights, but exclude final serialization/test/UI.
+These new-run measurements do not fill historical B's missing training peak.
+
+NEXT ACTIONS, SELECTED USING DEVELOPMENT EVIDENCE ONLY
+1. Export base/both development logits (--partitions dev_only), preserving test isolation.
+2. Complete data_en_plus_s42 and data_kk_plus_s42 at the same fixed1000-update budget.
+3. Return all four run records plus development score exports for paired error analysis.
+4. Repeat the controlled endpoints across seeds0/1 before a robust general conclusion.
+5. Keep human review/fresh gold pending; authored unlabeled candidates are not a test.
+Context experiments remain optional and need memory smoke checks;512 tokens may not
+fit4GB. Finish the data controls before changing multiple parts of the experiment.

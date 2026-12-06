@@ -1,0 +1,23 @@
+{
+  "schema": "compact-round3-base-selection-v1",
+  "source_file": "data/experiments/round3_2026-11-30/gpu_verified_fourway/returned/data_base_s42/training_log.json",
+  "source_sha256": "1eee1bc8fa90201f52d1ad5838629a1611baf0498dfd15f69b65b341d36353cb",
+  "points": [
+    {
+      "step": 250,
+      "eval_macro_f1": 0.7512081350163354
+    },
+    {
+      "step": 500,
+      "eval_macro_f1": 0.9012519322066184
+    },
+    {
+      "step": 750,
+      "eval_macro_f1": 0.9077949030025708
+    },
+    {
+      "step": 1000,
+      "eval_macro_f1": 0.9168310254010748
+    }
+  ]
+}

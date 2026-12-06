@@ -69,11 +69,22 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Install CPU inference dependencies
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements/testing.txt
       - name: Live input, preprocessing, partition and result guards
         working-directory: scripts
         run: >-
           python -m unittest
           test_live_risk_demo.py test_gpu_bundle.py test_next_round.py
           test_import_gpu_results.py test_gpu_launcher.py test_risk_blend.py
-          test_import_live_measurements.py test_demo_ui.py
+          test_import_live_measurements.py test_demo_ui.py test_diagnostic_prefixes.py
+          test_round3_context.py test_round3_export.py test_round3_bundle.py
+          test_round3_review.py test_reviewed_evaluation.py test_calibration.py
+          test_package_model_B.py test_import_model_B.py
+          test_import_round3_results.py test_round3_followup.py
+          test_round3_development.py test_round3_precision.py
+          test_import_round3_precision.py test_round3_replication.py
+          test_import_round3_replication.py test_round3_role_context.py
+          test_round3_error_review.py
+          test_import_round3_role_context.py test_round3_long_context.py
+          test_import_round3_long_context.py test_round3_context_crossover.py
+          test_import_round3_context_crossover.py

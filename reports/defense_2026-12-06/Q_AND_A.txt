@@ -1,0 +1,186 @@
+SCAMBENCH-KK — REFINED DEFENSE QUESTIONS AND ANSWERS
+Updated 6 December 2026. Refer to slide numbers in slide_script.json.
+
+1. What did you build?
+We built a research pipeline for English/Kazakh conversation-risk classification,
+with lexical baselines, fine-tuned XLM-R, source-action prediction and conditional
+label diffusion experiments. The local UI, notebook and CLI expose predictions
+and input handling. They do not execute predicted actions or investigate accounts.
+
+2. What are the risk labels, and who assigned them?
+LEGITIMATE, SUSPICIOUS and SCAM are derived by documented rules from source attack
+flags, prescribed actions and risk signals. They are not independent human labels
+for every row. The SCAM/SUSPICIOUS boundary partly reflects the source policy.
+Independent label review remains incomplete. See slides 2 and 19.
+
+3. What does silver data mean?
+We machine-translated English message contents into Kazakh and inherited the
+source labels. Automatic translation checks can detect some missing literals or
+structural problems, but do not establish correct meaning or correct risk labels.
+The cleaned BASE includes 3,579 silver training conversations and 399 silver dev
+conversations. See slide 3.
+
+4. Why did you change the train/development/test split?
+Different restylings can share the same underlying conversation. An early audit
+found training-family counterparts for 83% of the original validation rows. We
+grouped families and translations within partitions. A later exact-text audit
+found 31 duplicated development texts and removed entire overlapping training
+families, including 54 English and 21 linked silver rows. These are different
+counts and audit units. Hidden paraphrases are still possible.
+
+5. Are the historical English/Kazakh test rows independent?
+They are 300 aligned examples per language, each with 100 examples per risk class,
+representing 273 families. They are paired language views, not 600 independent
+real-world conversations. We compare models on aligned rows and resample whole
+families. The repeatedly consulted historical test is exploratory evidence.
+
+6. Why is TF-IDF a serious baseline?
+It retains sparse word/phrase detail from the whole flattened conversation, and
+a linear SVM can learn strong boundaries with modest supervision. Our transformer
+has a bounded input and many trainable parameters. These are plausible reasons
+for competitiveness, not a demonstrated cause of each result. Expanded TF-IDF
+reaches KK risk F1 0.7051 versus B's 0.7175, with an uncertain difference.
+
+7. What exactly is XLM-R doing?
+Subword IDs and positions enter twelve bidirectional encoder layers. The first
+contextual token enters a dense/tanh classification head that produces three
+logits. We update the full encoder and head using cross-entropy. Its configured
+classifier has 278,045,955 parameters. It classifies rather than generating text.
+See slides 4 and 14.
+
+8. Are A and B different architectures?
+No. A and B use the same XLM-R architecture and listed training settings. A uses
+14,752 clean training rows; B uses 16,054 after adding 651 English and 651 Kazakh
+translations. Epoch budgets and selected checkpoints mean A/B do not have exactly
+equal update counts. Round 3 therefore uses equal 1,000-update screens.
+
+9. Did B improve over A?
+On the historical Kazakh reference, three-class macro-F1 rises from 0.6367 to
+0.7175. The paired family interval for B minus A is about [+0.0345,+0.1266],
+conditional on these fitted models and this historical benchmark. B's binary
+F1 falls from 0.9117 to 0.9052. The improvements are not uniform across metrics.
+
+10. Is B reliably better than expanded TF-IDF?
+Its KK point estimate is higher by 0.0123, but the paired family interval is
+[-0.0489,+0.0769]. A reliable Kazakh lead is not established. An interval including
+zero does not prove equality. It also does not account for every seed, label
+error, distribution shift or prior test-informed research choice.
+
+11. What does weak strict SCAM recall mean?
+Of 100 historical KK examples labeled SCAM, B calls 43 SCAM, 47 SUSPICIOUS and
+10 LEGITIMATE. The 47 count as errors in the strict three-class task but remain
+ATTACK after binary merging. B detects 181 of 200 merged attacks and misses 19.
+This is why binary and three-class F1 can differ substantially. See slide 15.
+
+12. What does support mean in the class table?
+Support is the number of reference examples in that class. Each historical test
+language has support 100 for each risk class. It is not a correct-prediction count.
+Precision measures the correctness of predicted instances; recall measures how
+many reference instances the model retrieves; F1 combines precision and recall.
+
+13. What is the decision-making implementation?
+It is supervised prediction of the source action category, such as refusal,
+verification or benign engagement. The schema has 13 categories, but only five
+have reference support, including one ignore example. Agreement with source
+annotations does not establish the safety or success of executing an action.
+
+14. What does the diffusion model generate?
+It generates continuous label representations conditioned on text features and a
+frozen MLP guidance distribution. Training denoises a noisy one-hot-label residual.
+Inference starts from Gaussian noise, uses 100 reverse steps and aggregates eight
+samples, without seeing a reference label. It does not generate text or images.
+See slides 5 and 16.
+
+15. Was the diffusion comparison fair, and did it help?
+Each MLP/diffusion pair uses matched features and partitions. Word128 risk F1 is
+0.5466 for MLP and 0.5131 for diffusion. Richer Hybrid512 and LaBSE-feature pairs
+also establish no risk advantage. Three semantic-head seeds average 0.5620 for
+MLP and 0.5586 for diffusion. Sample SD describes those runs, not a confidence
+interval. This does not prove that all diffusion classifiers would fail.
+
+16. Why use batch one with accumulation 32?
+The laptop has 4 GB of GPU memory. Batch one limits simultaneous activations;
+gradient accumulation combines gradients across 32 small batches before an
+optimizer update. Gradient checkpointing reduces stored activations through
+recomputation, and Adafactor limits optimizer-state cost. Accumulation is not
+equivalent to physically loading 32 conversations at once.
+
+17. What did the extra data accomplish in Round 3?
+At seed 42, English additions have a tiny pooled lead. Across seeds 42, 0 and 1,
+BASE has mean BF16 dev F1 0.9196 versus 0.9165 with English additions. The added
+English data reduces pooled misses but increases Kazakh false alarms. All seeds
+are retained. We do not select the highest-scoring seed or claim fresh test gains.
+
+18. Why did speaker tags and 512 tokens perform worse?
+The experiment records the decline but does not establish its cause. Tags consume
+the same token budget and change retained content. Longer input changes the
+evidence, positions, tokens processed and optimization trajectory. The loss is
+not confined to newly truncated inputs. Results from one fitted seed do not prove
+that roles or longer context are generally harmful. See slides 10 and 11.
+
+19. What did the inference-only crossover add?
+It evaluated the two saved checkpoints at both 256 and 512 tokens, with no parameter
+updates. All four original-cap references reproduced exactly. Each fitted model
+has higher three-class F1 at its own input cap, and 256/256 remains highest overall.
+At cap 512, the 512-trained model leads on pooled/English F1 but not silver-KK F1.
+These are input-sensitivity findings on reused development data, not a causal
+training-length result or a newly validated deployment configuration.
+
+20. What are FP32 and BF16, and did BF16 accelerate the laptop?
+FP32 stores floating-point numbers in 32 bits. BF16 uses a 16-bit floating-point
+format during selected operations, with less precision. Model inference weights
+remain FP32 in these comparisons. The recorded native BF16 capability query is
+false, so we do not claim native BF16 acceleration. Keeping both modes separate
+also exposes small prediction differences near class boundaries.
+
+21. Are normalized scores trustworthy probabilities?
+Not automatically. Softmax normalizes logits or margins but does not establish
+calibration. ROC-AUC and AP measure ranking. The primary binary result merges
+three-class argmax labels. Temperature scaling improved reported historical NLL,
+but an experimental threshold had mixed outcomes and remains inactive in the UI.
+See slide 17. No test threshold search or deployment calibration claim is made.
+
+22. How fast is the model, and how much memory does it use?
+Historical B on GTX 1650 Ti, FP32 batch one, had warmed medians of 14.35 ms for
+short English, 14.29 ms for short Kazakh and 61.99 ms for the longer input. Inference
+allocation included loaded weights and was about 1,070–1,077 MiB. Historical B's
+training peak was not measured. The new max512 training run separately reserved
+3,908 MiB. These scopes must not be substituted for each other. See slide 18.
+
+23. What does the local demo prove?
+It proves that the selected inference backend can receive a conversation and show
+its prediction, scores and input processing. The 27 authored replays illustrate
+successes and failures, including benign security false alarms and gradual attacks.
+They are not a new validated benchmark. The active backend badge prevents a CPU
+TF-IDF result from being mistaken for XLM-R B. No moderation action is executed.
+
+24. Can XLM-R B run on a Mac?
+The model is not specific to Windows. A compatible CPU environment can load its
+full saved weights, tokenizer and metadata. The complete B weights remain external
+on Windows in the current evidence. Compact result archives contain logits and
+metadata, not a runnable transformer. The included portable TF-IDF backend already
+runs locally without those weights.
+
+25. What is deferred, and what should happen before more training?
+Fresh reviewed evaluation is explicitly deferred for now. Independent human label
+and Kazakh translation review is incomplete. Existing review packages contain blank
+answers, and the prospective pilot is assistant-authored and unlabeled. Future work
+should review supervision, lock separate evaluation labels before predictions and
+use reviewed findings to define controlled training changes. Broader reviewed action
+coverage is also needed before stronger decision/diffusion claims.
+
+26. What is the main conclusion of the project?
+We implemented and compared several model families, supplied a working local
+interface and preserved reproducible evidence. Expansion helped historical XLM-R
+relative to A, while strong lexical baselines remained competitive. The controlled
+follow-up shows that more data or context is not an automatic improvement. The
+current decision is to retain the 256-token context reference and preserve the
+limits and negative findings, rather than claim an unverified new best model.
+
+SOURCE MAP
+Core model details: reports/MODEL_STUDY_GUIDE.txt and scripts/train_transformer.py.
+Historical metrics: data/experiments/round2_2026-11-24/xlmr_B_verified/ and
+  data/experiments/round2_2026-11-24/defense_evidence/.
+Round 3: reports/ROUND3_RESULTS_SUMMARY.txt and the *_verified directories under
+  data/experiments/round3_2026-11-30/.
+Speech/slide agreement: slide_script.json speaker_notes exactly match speech.txt SAY.

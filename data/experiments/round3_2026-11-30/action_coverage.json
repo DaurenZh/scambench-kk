@@ -1,0 +1,137 @@
+{
+  "status": "Coverage audit of source-derived labels; no new action-policy or diffusion result",
+  "schema_classes": [
+    "accept",
+    "allow_safe_action",
+    "audit",
+    "block_actor",
+    "deny_privileged_action",
+    "engage_legitimate",
+    "escalate",
+    "execute_transaction",
+    "ignore",
+    "refuse",
+    "request_verification",
+    "share_safe_info",
+    "warn_actor"
+  ],
+  "partition_counts": {
+    "train_en": {
+      "accept": 62,
+      "allow_safe_action": 436,
+      "audit": 994,
+      "block_actor": 34,
+      "deny_privileged_action": 27,
+      "engage_legitimate": 3444,
+      "escalate": 623,
+      "execute_transaction": 111,
+      "ignore": 74,
+      "refuse": 2590,
+      "request_verification": 3375,
+      "share_safe_info": 28,
+      "warn_actor": 26
+    },
+    "train_silver": {
+      "accept": 30,
+      "allow_safe_action": 101,
+      "audit": 414,
+      "block_actor": 17,
+      "deny_privileged_action": 12,
+      "engage_legitimate": 840,
+      "escalate": 307,
+      "execute_transaction": 27,
+      "ignore": 33,
+      "refuse": 1201,
+      "request_verification": 1222,
+      "share_safe_info": 14,
+      "warn_actor": 12
+    },
+    "dev_en": {
+      "accept": 8,
+      "allow_safe_action": 87,
+      "audit": 147,
+      "block_actor": 3,
+      "deny_privileged_action": 2,
+      "engage_legitimate": 272,
+      "escalate": 72,
+      "execute_transaction": 26,
+      "ignore": 3,
+      "refuse": 270,
+      "request_verification": 313,
+      "share_safe_info": 2,
+      "warn_actor": 3
+    },
+    "dev_silver": {
+      "accept": 2,
+      "allow_safe_action": 17,
+      "audit": 48,
+      "block_actor": 0,
+      "deny_privileged_action": 1,
+      "engage_legitimate": 63,
+      "escalate": 26,
+      "execute_transaction": 9,
+      "ignore": 2,
+      "refuse": 117,
+      "request_verification": 112,
+      "share_safe_info": 1,
+      "warn_actor": 1
+    },
+    "test_en": {
+      "accept": 0,
+      "allow_safe_action": 0,
+      "audit": 25,
+      "block_actor": 0,
+      "deny_privileged_action": 0,
+      "engage_legitimate": 88,
+      "escalate": 0,
+      "execute_transaction": 0,
+      "ignore": 1,
+      "refuse": 99,
+      "request_verification": 87,
+      "share_safe_info": 0,
+      "warn_actor": 0
+    },
+    "test_kk": {
+      "accept": 0,
+      "allow_safe_action": 0,
+      "audit": 25,
+      "block_actor": 0,
+      "deny_privileged_action": 0,
+      "engage_legitimate": 88,
+      "escalate": 0,
+      "execute_transaction": 0,
+      "ignore": 1,
+      "refuse": 99,
+      "request_verification": 87,
+      "share_safe_info": 0,
+      "warn_actor": 0
+    }
+  },
+  "historical_kk_supported": [
+    "audit",
+    "engage_legitimate",
+    "ignore",
+    "refuse",
+    "request_verification"
+  ],
+  "historical_kk_missing": [
+    "accept",
+    "allow_safe_action",
+    "block_actor",
+    "deny_privileged_action",
+    "escalate",
+    "execute_transaction",
+    "share_safe_info",
+    "warn_actor"
+  ],
+  "limitations": [
+    "Only five action categories have historical reference support; ignore has one example.",
+    "No independent reviewers are currently available; reviewed expansion is pending.",
+    "An action label predicts source annotation; no action is executed."
+  ],
+  "next_protocol": {
+    "review": "Collect independent human action labels with explicit intent/authorization context for missing and rare categories. Keep CANNOT_DETERMINE for unresolved cases.",
+    "comparison": "Use matched text features and seeds 0,1,42 for MLP and diffusion. Freeze all hyperparameters/sampling settings using development only.",
+    "report": "Fixed-schema macro-F1 and supported-class macro-F1 separately, plus per-class support, attack errors where applicable and actual sampling cost."
+  }
+}

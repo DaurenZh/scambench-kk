@@ -1,0 +1,1199 @@
+{
+  "date": "2026-11-30",
+  "target": "existing Windows GTX1650Ti4GB kernel",
+  "human_review": "deferred at user request, 6 December 2026; no completed human judgments",
+  "steps": {
+    "review": {
+      "status": "deferred at user request; existing human answer templates remain blank",
+      "blinded_items": 60,
+      "paired_families": 30,
+      "targeted_development_queue": {
+        "status": "Prepared; all human answers blank; no reviewers available",
+        "items": 24,
+        "paired_families": 12,
+        "scope": "Diagnostic sample of persistent development errors, not a fresh holdout",
+        "folder": "data/experiments/round3_2026-11-30/hard_case_review_v2/"
+      }
+    },
+    "fresh_evaluation": {
+      "status": "deferred at user request; 24 unlabeled assistant-authored pilot candidates remain, no locked reviewed gold",
+      "families": 12
+    },
+    "context": {
+      "status": "Complete: role/max512 screens and inference-only crossover verified. Contents-only256 retained as Round3 context reference; further context training deferred.",
+      "variants": [
+        "role_tags256",
+        "head_tail512",
+        "sliding256_overlap64"
+      ],
+      "next_run": null,
+      "baseline": "data_base_s42",
+      "changed_factor": "Completed evaluation-cap crossover; no further training/evaluation-cap override scheduled",
+      "guide": "reports/ROUND3_RESULTS_SUMMARY.txt",
+      "deferred_variants": [
+        "expanded-pool role_tags256",
+        "expanded-pool head_tail512",
+        "sliding256_overlap64",
+        "further context training"
+      ],
+      "tokenizer_diagnostic": "data/experiments/round3_2026-11-30/role_token_budget_v2/audit.json",
+      "completed_gpu": [
+        "context_roles_base_s42",
+        "context_long512_base_s42"
+      ],
+      "role_result": {
+        "verification": "data/experiments/round3_2026-11-30/role_context_verified/verification.json",
+        "review": "data/experiments/round3_2026-11-30/role_context_verified/RESULT_REVIEW.txt",
+        "seed": 42,
+        "optimizer_updates": 1000,
+        "bf16_macro_f1": {
+          "base": 0.9168310254010748,
+          "role_tags": 0.9137252199115075,
+          "delta": -0.0031058054895672926
+        },
+        "role_fp32_bf16_prediction_flips": 0,
+        "result_zip_verified": false,
+        "promotion": "Contents-only remains the reference; one seed does not establish general harm from roles."
+      },
+      "long_tokenizer_diagnostic": "data/experiments/round3_2026-11-30/context512_token_budget/audit.json",
+      "next_stage": {
+        "status": "Current handoff: repository cleanup and refined defense; human review and fresh evaluation deferred at user request",
+        "gpu_run_required_now": false,
+        "presentation": "docs/defense/ScamBench_KK_Defense_2026-12-06.pptx",
+        "speech": "reports/defense_2026-12-06/speech.txt",
+        "review_guide_for_future": "reports/ROUND3_LABELING_GUIDE.txt"
+      },
+      "current_reference": "data_base_s42",
+      "long_result": {
+        "verification": "data/experiments/round3_2026-11-30/long_context_verified/verification.json",
+        "review": "data/experiments/round3_2026-11-30/long_context_verified/RESULT_REVIEW.txt",
+        "seed": 42,
+        "optimizer_updates": 1000,
+        "smoke_status": "PASSED",
+        "bf16_macro_f1": {
+          "base": 0.9168310254010748,
+          "long512": 0.8971232022207506,
+          "delta": -0.019707823180324158
+        },
+        "bf16_binary_errors": {
+          "base": {
+            "attack_misses": 31,
+            "legitimate_false_alarms": 4
+          },
+          "long512": {
+            "attack_misses": 40,
+            "legitimate_false_alarms": 16
+          }
+        },
+        "truncation": {
+          "baseline_train": 8349,
+          "context_train": 4571,
+          "baseline_dev": 974,
+          "context_dev": 483
+        },
+        "long_fp32_bf16_prediction_flips": 2,
+        "result_zip_verified": false,
+        "promotion": "None. Contents-only256 retained as the context reference; no independent test evidence."
+      },
+      "completed_inference": [
+        "context_crossover_seed42"
+      ],
+      "pending_gpu_training": [],
+      "crossover_result": {
+        "verification": "data/experiments/round3_2026-11-30/context_crossover_verified/verification.json",
+        "review": "data/experiments/round3_2026-11-30/context_crossover_verified/RESULT_REVIEW.txt",
+        "scope": "Two fitted seed42 checkpoints, reused development, eight precision/cap cells",
+        "parameter_updates": 0,
+        "metrics_verified": 144,
+        "native_checks_passed": 4,
+        "native_class_comparisons": 6428,
+        "native_class_mismatches": 0,
+        "native_max_logit_difference": 0.0,
+        "bf16_pooled_matrix": [
+          [
+            0.9168310254010748,
+            0.8914982491308567
+          ],
+          [
+            0.888896587612184,
+            0.8971232022207506
+          ]
+        ],
+        "fp32_pooled_matrix": [
+          [
+            0.9187708200411452,
+            0.8908337903249001
+          ],
+          [
+            0.8894793174042445,
+            0.8971576894136147
+          ]
+        ],
+        "matrix_rows": "training cap256,512",
+        "matrix_columns": "evaluation cap256,512",
+        "result_zip_verified": false,
+        "promotion": "None; original ModelB/UI unchanged"
+      }
+    },
+    "data_ablation": {
+      "status": "Four fixed-1000-update seed42 controls complete. Matching BF16 audit reproduces all logged aggregates; FP32 metrics retained separately.",
+      "pools": [
+        "base",
+        "en_plus",
+        "kk_plus",
+        "both"
+      ],
+      "completed_gpu": [
+        "data_base_s42",
+        "data_en_plus_s42",
+        "data_kk_plus_s42",
+        "data_both_s42"
+      ],
+      "pending_gpu": [],
+      "verified_evidence": "data/experiments/round3_2026-11-30/gpu_verified_fourway/verification.json",
+      "development_analysis": "data/experiments/round3_2026-11-30/development_fourway/analysis.json",
+      "precision_verification": {
+        "status": "Verified matching BF16 aggregates and error counts for all four checkpoints; FP32 numerical differences quantified",
+        "audit_required": false,
+        "audit_is_training": false,
+        "original_trainer_per_item_identity_verified": false,
+        "three_class_flips_vs_fp32": 7,
+        "binary_flips_vs_fp32": 3,
+        "run_example_predictions": 6428,
+        "native_bf16_query": false,
+        "default_bf16_query": true,
+        "verified_evidence": "data/experiments/round3_2026-11-30/precision_verified/verification.json"
+      }
+    },
+    "replication": {
+      "status": "Complete: base/en_plus seeds42,0,1, 1000 updates each; both precision modes independently verified; descriptive development evidence only",
+      "seeds": [
+        42,
+        0,
+        1
+      ],
+      "completed_seeds": [
+        42,
+        0,
+        1
+      ],
+      "pending_seeds": [],
+      "selected_datasets": [
+        "base",
+        "en_plus"
+      ],
+      "guide": "reports/ROUND3_REPLICATION_PLAN.txt",
+      "pending_runs": [],
+      "smoke_policy": "reuse_verified_completed_seed42_same_configuration",
+      "verified_evidence": "data/experiments/round3_2026-11-30/replication_verified/verification.json",
+      "result_review": "data/experiments/round3_2026-11-30/replication_verified/RESULT_REVIEW.txt",
+      "mean_sample_sd": {
+        "base": {
+          "selection_bf16": {
+            "macro_f1": {
+              "n": 3,
+              "mean": 0.9196444750772271,
+              "sample_sd": 0.0030740480373460644
+            },
+            "binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9806209466591792,
+              "sample_sd": 0.0036915817884240905
+            },
+            "accuracy": {
+              "n": 3,
+              "mean": 0.9226301597179009,
+              "sample_sd": 0.003132061578623
+            },
+            "attack_misses": {
+              "n": 3,
+              "mean": 26,
+              "sample_sd": 5.0
+            },
+            "legitimate_false_alarms": {
+              "n": 3,
+              "mean": 3,
+              "sample_sd": 1.0
+            },
+            "scam_recall": {
+              "n": 3,
+              "mean": 0.8606666666666667,
+              "sample_sd": 0.009865765724632504
+            },
+            "en_macro_f1": {
+              "n": 3,
+              "mean": 0.9264352914672426,
+              "sample_sd": 0.0019724936857193733
+            },
+            "en_binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9853008341214841,
+              "sample_sd": 0.004547865980470328
+            },
+            "en_accuracy": {
+              "n": 3,
+              "mean": 0.9318432671081678,
+              "sample_sd": 0.002083287647701641
+            },
+            "en_attack_misses": {
+              "n": 3,
+              "mean": 16.333333333333332,
+              "sample_sd": 5.131601439446884
+            },
+            "en_legitimate_false_alarms": {
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "sample_sd": 0.5773502691896257
+            },
+            "en_scam_recall": {
+              "n": 3,
+              "mean": 0.8715769593956563,
+              "sample_sd": 0.015602182853501725
+            },
+            "kk_macro_f1": {
+              "n": 3,
+              "mean": 0.898424081452054,
+              "sample_sd": 0.010478334699830302
+            },
+            "kk_binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9630975627740893,
+              "sample_sd": 0.0029755884228254573
+            },
+            "kk_accuracy": {
+              "n": 3,
+              "mean": 0.8947368421052632,
+              "sample_sd": 0.010924558755741023
+            },
+            "kk_attack_misses": {
+              "n": 3,
+              "mean": 9.666666666666666,
+              "sample_sd": 1.1547005383792515
+            },
+            "kk_legitimate_false_alarms": {
+              "n": 3,
+              "mean": 2.3333333333333335,
+              "sample_sd": 0.5773502691896257
+            },
+            "kk_scam_recall": {
+              "n": 3,
+              "mean": 0.8344671201814059,
+              "sample_sd": 0.003927552851630112
+            }
+          },
+          "inference_fp32": {
+            "macro_f1": {
+              "n": 3,
+              "mean": 0.9207214017707217,
+              "sample_sd": 0.002537116135555961
+            },
+            "binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9810613973727392,
+              "sample_sd": 0.003404673375275362
+            },
+            "accuracy": {
+              "n": 3,
+              "mean": 0.9236672889442025,
+              "sample_sd": 0.002590747976933608
+            },
+            "attack_misses": {
+              "n": 3,
+              "mean": 25.333333333333332,
+              "sample_sd": 4.509249752822894
+            },
+            "legitimate_false_alarms": {
+              "n": 3,
+              "mean": 3,
+              "sample_sd": 1.0
+            },
+            "scam_recall": {
+              "n": 3,
+              "mean": 0.862,
+              "sample_sd": 0.008717797887081356
+            },
+            "en_macro_f1": {
+              "n": 3,
+              "mean": 0.9272898088708349,
+              "sample_sd": 0.0019764424182391323
+            },
+            "en_binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9858733210522346,
+              "sample_sd": 0.004241795018221296
+            },
+            "en_accuracy": {
+              "n": 3,
+              "mean": 0.9326710816777042,
+              "sample_sd": 0.002083287647701641
+            },
+            "en_attack_misses": {
+              "n": 3,
+              "mean": 15.666666666666666,
+              "sample_sd": 4.725815626252608
+            },
+            "en_legitimate_false_alarms": {
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "sample_sd": 0.5773502691896257
+            },
+            "en_scam_recall": {
+              "n": 3,
+              "mean": 0.8725212464589236,
+              "sample_sd": 0.014719978534579696
+            },
+            "kk_macro_f1": {
+              "n": 3,
+              "mean": 0.8999787672533152,
+              "sample_sd": 0.009790321845114568
+            },
+            "kk_binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9630975627740893,
+              "sample_sd": 0.0029755884228254573
+            },
+            "kk_accuracy": {
+              "n": 3,
+              "mean": 0.8964076858813701,
+              "sample_sd": 0.010128952091046061
+            },
+            "kk_attack_misses": {
+              "n": 3,
+              "mean": 9.666666666666666,
+              "sample_sd": 1.1547005383792515
+            },
+            "kk_legitimate_false_alarms": {
+              "n": 3,
+              "mean": 2.3333333333333335,
+              "sample_sd": 0.5773502691896257
+            },
+            "kk_scam_recall": {
+              "n": 3,
+              "mean": 0.8367346938775511,
+              "sample_sd": 0.006802721088435382
+            }
+          }
+        },
+        "en_plus": {
+          "selection_bf16": {
+            "macro_f1": {
+              "n": 3,
+              "mean": 0.9164691759624706,
+              "sample_sd": 0.001542358383204327
+            },
+            "binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9841254126761294,
+              "sample_sd": 0.0010281299332360546
+            },
+            "accuracy": {
+              "n": 3,
+              "mean": 0.9197261978842564,
+              "sample_sd": 0.0016463916061385273
+            },
+            "attack_misses": {
+              "n": 3,
+              "mean": 18.333333333333332,
+              "sample_sd": 0.5773502691896257
+            },
+            "legitimate_false_alarms": {
+              "n": 3,
+              "mean": 5.333333333333333,
+              "sample_sd": 1.1547005383792515
+            },
+            "scam_recall": {
+              "n": 3,
+              "mean": 0.8453333333333333,
+              "sample_sd": 0.018583146486355156
+            },
+            "en_macro_f1": {
+              "n": 3,
+              "mean": 0.9252900951723816,
+              "sample_sd": 0.0027235025231416962
+            },
+            "en_binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9884491636714522,
+              "sample_sd": 0.0013227274108896523
+            },
+            "en_accuracy": {
+              "n": 3,
+              "mean": 0.9312913907284769,
+              "sample_sd": 0.002190191482669364
+            },
+            "en_attack_misses": {
+              "n": 3,
+              "mean": 12.333333333333334,
+              "sample_sd": 1.1547005383792515
+            },
+            "en_legitimate_false_alarms": {
+              "n": 3,
+              "mean": 1,
+              "sample_sd": 1.0
+            },
+            "en_scam_recall": {
+              "n": 3,
+              "mean": 0.8508026440037771,
+              "sample_sd": 0.02307231675707386
+            },
+            "kk_macro_f1": {
+              "n": 3,
+              "mean": 0.8900578131239806,
+              "sample_sd": 0.010942128314116333
+            },
+            "kk_binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9677307590464512,
+              "sample_sd": 0.004732320258034719
+            },
+            "kk_accuracy": {
+              "n": 3,
+              "mean": 0.8847117794486216,
+              "sample_sd": 0.011485152117683785
+            },
+            "kk_attack_misses": {
+              "n": 3,
+              "mean": 6,
+              "sample_sd": 1.0
+            },
+            "kk_legitimate_false_alarms": {
+              "n": 3,
+              "mean": 4.333333333333333,
+              "sample_sd": 0.5773502691896257
+            },
+            "kk_scam_recall": {
+              "n": 3,
+              "mean": 0.8321995464852607,
+              "sample_sd": 0.01571021140652038
+            }
+          },
+          "inference_fp32": {
+            "macro_f1": {
+              "n": 3,
+              "mean": 0.916029516012716,
+              "sample_sd": 0.0011617844998929345
+            },
+            "binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9841254126761294,
+              "sample_sd": 0.0010281299332360546
+            },
+            "accuracy": {
+              "n": 3,
+              "mean": 0.9193113461937357,
+              "sample_sd": 0.0012953739884667816
+            },
+            "attack_misses": {
+              "n": 3,
+              "mean": 18.333333333333332,
+              "sample_sd": 0.5773502691896257
+            },
+            "legitimate_false_alarms": {
+              "n": 3,
+              "mean": 5.333333333333333,
+              "sample_sd": 1.1547005383792515
+            },
+            "scam_recall": {
+              "n": 3,
+              "mean": 0.8446666666666667,
+              "sample_sd": 0.019731531449265007
+            },
+            "en_macro_f1": {
+              "n": 3,
+              "mean": 0.9252900951723816,
+              "sample_sd": 0.0027235025231416962
+            },
+            "en_binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9884491636714522,
+              "sample_sd": 0.0013227274108896523
+            },
+            "en_accuracy": {
+              "n": 3,
+              "mean": 0.9312913907284769,
+              "sample_sd": 0.002190191482669364
+            },
+            "en_attack_misses": {
+              "n": 3,
+              "mean": 12.333333333333334,
+              "sample_sd": 1.1547005383792515
+            },
+            "en_legitimate_false_alarms": {
+              "n": 3,
+              "mean": 1,
+              "sample_sd": 1.0
+            },
+            "en_scam_recall": {
+              "n": 3,
+              "mean": 0.8508026440037771,
+              "sample_sd": 0.02307231675707386
+            },
+            "kk_macro_f1": {
+              "n": 3,
+              "mean": 0.8885018120386365,
+              "sample_sd": 0.01001686145086461
+            },
+            "kk_binary_macro_f1": {
+              "n": 3,
+              "mean": 0.9677307590464512,
+              "sample_sd": 0.004732320258034719
+            },
+            "kk_accuracy": {
+              "n": 3,
+              "mean": 0.8830409356725146,
+              "sample_sd": 0.010434416037424224
+            },
+            "kk_attack_misses": {
+              "n": 3,
+              "mean": 6,
+              "sample_sd": 1.0
+            },
+            "kk_legitimate_false_alarms": {
+              "n": 3,
+              "mean": 4.333333333333333,
+              "sample_sd": 0.5773502691896257
+            },
+            "kk_scam_recall": {
+              "n": 3,
+              "mean": 0.8299319727891157,
+              "sample_sd": 0.017998308238534586
+            }
+          }
+        }
+      },
+      "paired_seed_deltas": {
+        "selection_bf16": {
+          "macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.0006227695720742998,
+              -0.004485203858535236,
+              -0.0056634630578087375
+            ],
+            "mean": -0.003175299114756558,
+            "sample_sd": 0.003341566698059754,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "binary_macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.008609035963924594,
+              0.0019389835645905462,
+              -3.4621477664420475e-05
+            ],
+            "mean": 0.0035044660169502397,
+            "sample_sd": 0.00452948727488762,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "accuracy": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.001244555071561959,
+              -0.00435594275046669,
+              -0.005600497822028649
+            ],
+            "mean": -0.0029039618336444604,
+            "sample_sd": 0.003646213613616903,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "attack_misses": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -13,
+              -7,
+              -3
+            ],
+            "mean": -7.666666666666667,
+            "sample_sd": 5.033222956847167,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "legitimate_false_alarms": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0,
+              4,
+              3
+            ],
+            "mean": 2.3333333333333335,
+            "sample_sd": 2.081665999466133,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "scam_recall": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.03200000000000003,
+              -0.018000000000000016,
+              0.0040000000000000036
+            ],
+            "mean": -0.015333333333333346,
+            "sample_sd": 0.018147543451754948,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.002364032371799496,
+              -0.0018401689556467593,
+              0.0007686124428631924
+            ],
+            "mean": -0.001145196294861021,
+            "sample_sd": 0.001677976797556499,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_binary_macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.008601217464377142,
+              -1.883927757839743e-05,
+              0.0008626104631055398
+            ],
+            "mean": 0.003148329549968095,
+            "sample_sd": 0.004742860778756755,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_accuracy": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.0008278145695364003,
+              -0.0016556291390728006,
+              0.0008278145695364003
+            ],
+            "mean": -0.0005518763796909335,
+            "sample_sd": 0.0012645076420959465,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_attack_misses": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -9,
+              -2,
+              -1
+            ],
+            "mean": -4,
+            "sample_sd": 4.358898943540674,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_legitimate_false_alarms": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -1,
+              2,
+              0
+            ],
+            "mean": 0.3333333333333333,
+            "sample_sd": 1.5275252316519468,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_scam_recall": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.03966005665722383,
+              -0.022662889518413665,
+              0.0
+            ],
+            "mean": -0.020774315391879166,
+            "sample_sd": 0.019897363083763456,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.008293679663274878,
+              -0.010090585599948576,
+              -0.023301899047546537
+            ],
+            "mean": -0.008366268328073412,
+            "sample_sd": 0.015868210392432195,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_binary_macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.008877231967007737,
+              0.008604751485777884,
+              -0.0035823946356997594
+            ],
+            "mean": 0.004633196272361954,
+            "sample_sd": 0.007116214715678029,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_accuracy": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.007518796992481147,
+              -0.012531328320801949,
+              -0.02506265664160401
+            ],
+            "mean": -0.010025062656641603,
+            "sample_sd": 0.01643468301830072,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_attack_misses": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -4,
+              -5,
+              -2
+            ],
+            "mean": -3.6666666666666665,
+            "sample_sd": 1.5275252316519468,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_legitimate_false_alarms": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              1,
+              2,
+              3
+            ],
+            "mean": 2,
+            "sample_sd": 1.0,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_scam_recall": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.013605442176870763,
+              -0.006802721088435382,
+              0.013605442176870652
+            ],
+            "mean": -0.0022675736961451642,
+            "sample_sd": 0.014160993193647114,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          }
+        },
+        "inference_fp32": {
+          "macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.0019866825960269674,
+              -0.005112053505318626,
+              -0.0069769211726714575
+            ],
+            "mean": -0.004691885758005683,
+            "sample_sd": 0.0025215126342870526,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "binary_macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.00794949239941789,
+              0.0012771749884171735,
+              -3.4621477664420475e-05
+            ],
+            "mean": 0.0030640153033902142,
+            "sample_sd": 0.004281485412092899,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "accuracy": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.001244555071561959,
+              -0.004978220286247725,
+              -0.0068450528935906085
+            ],
+            "mean": -0.004355942750466764,
+            "sample_sd": 0.002851633910986845,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "attack_misses": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -12,
+              -6,
+              -3
+            ],
+            "mean": -7,
+            "sample_sd": 4.58257569495584,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "legitimate_false_alarms": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0,
+              4,
+              3
+            ],
+            "mean": 2.3333333333333335,
+            "sample_sd": 2.081665999466133,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "scam_recall": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.03600000000000003,
+              -0.018000000000000016,
+              0.0020000000000000018
+            ],
+            "mean": -0.01733333333333335,
+            "sample_sd": 0.019008769905844353,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.003175819412914671,
+              -0.0026640483437930795,
+              -0.00015927333865239923
+            ],
+            "mean": -0.0019997136984533834,
+            "sample_sd": 0.00161427784017676,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_binary_macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.0077445581842841005,
+              -0.0008796407897370129,
+              0.0008626104631055398
+            ],
+            "mean": 0.0025758426192175423,
+            "sample_sd": 0.004560216584925419,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_accuracy": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.0016556291390728006,
+              -0.002483443708609201,
+              0.0
+            ],
+            "mean": -0.001379690949227334,
+            "sample_sd": 0.0012645076420959465,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_attack_misses": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -8,
+              -1,
+              -1
+            ],
+            "mean": -3.3333333333333335,
+            "sample_sd": 4.041451884327381,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_legitimate_false_alarms": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -1,
+              2,
+              0
+            ],
+            "mean": 0.3333333333333333,
+            "sample_sd": 1.5275252316519468,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "en_scam_recall": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.03966005665722383,
+              -0.022662889518413665,
+              -0.0028328611898017497
+            ],
+            "mean": -0.021718602455146414,
+            "sample_sd": 0.018431748154809375,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.0013074401631041344,
+              -0.010090585599948576,
+              -0.025647720207191416
+            ],
+            "mean": -0.011476955214678619,
+            "sample_sd": 0.013530952781625282,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_binary_macro_f1": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.008877231967007737,
+              0.008604751485777884,
+              -0.0035823946356997594
+            ],
+            "mean": 0.004633196272361954,
+            "sample_sd": 0.007116214715678029,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_accuracy": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              0.0,
+              -0.012531328320801949,
+              -0.027568922305764354
+            ],
+            "mean": -0.013366750208855435,
+            "sample_sd": 0.013803434955604238,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_attack_misses": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -4,
+              -5,
+              -2
+            ],
+            "mean": -3.6666666666666665,
+            "sample_sd": 1.5275252316519468,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_legitimate_false_alarms": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              1,
+              2,
+              3
+            ],
+            "mean": 2,
+            "sample_sd": 1.0,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          },
+          "kk_scam_recall": {
+            "seeds": [
+              42,
+              0,
+              1
+            ],
+            "differences": [
+              -0.027210884353741527,
+              -0.006802721088435382,
+              0.013605442176870652
+            ],
+            "mean": -0.006802721088435419,
+            "sample_sd": 0.02040816326530609,
+            "contrast": "English additions minus base, paired by seed",
+            "scope": "Descriptive n=3 differences; no inferential confidence interval"
+          }
+        }
+      },
+      "result_zip_verified": false
+    },
+    "reliability": {
+      "status": "saved B calibration completed, experimental threshold remains inactive; 5/13 action coverage audited",
+      "primary_policy_changed": false
+    }
+  },
+  "artifacts": {
+    "windows_zip": "data/round3_gpu_bundle.zip",
+    "windows_zip_sha256": "5ab55f1c26e9a03654b9c3dfda433b9c3bbf56c128137e063eeae32aae9cea3d",
+    "guide": "reports/ROUND3_EXECUTION_PLAN.txt",
+    "calibration": "data/experiments/round3_2026-11-30/calibration_B/RESULT_REVIEW.txt",
+    "followup_guide": "data/experiments/round3_2026-11-30/gpu_verified_initial/RESULT_REVIEW.txt",
+    "followup_windows_zip": "data/round3_followup_tools.zip",
+    "followup_windows_zip_sha256": "a9f15d1ac018301ca7adc8e718e298bc64f3d84e344727adba397091b3a2cc0d",
+    "latest_analysis": "data/experiments/round3_2026-11-30/context_crossover_verified/RESULT_REVIEW.txt",
+    "precision_windows_zip": "data/round3_precision_tools.zip",
+    "precision_windows_zip_sha256": "a2247ea1c1caf0acd4cbdafd65f7617f7638d81eddf09c67f606e6c9a8f6345e",
+    "replication_windows_zip": "data/round3_replication_tools.zip",
+    "precision_verified": "data/experiments/round3_2026-11-30/precision_verified/verification.json",
+    "replication_windows_zip_sha256": "97338947b5a085a5cd9261320513318740a8bf8273397908420ce329029e26b2",
+    "replication_sidecar_sha256": "866b9defbe80f4ec798863646c7b5c4e8c6ecf835247106208b29bc5d7ce3999",
+    "role_context_windows_zip": "data/round3_role_context_tools.zip",
+    "role_context_windows_zip_sha256": "968933c56c1660fdf6933937728ed94db8283cabccec6b01a377841174cbc624",
+    "role_context_sidecar_sha256": "7ae472c3553772cfedb80c5efa76e890adc5bd19c731d68d602fec2a8e4c4f7b",
+    "role_context_guide": "reports/ROUND3_ROLE_CONTEXT_PLAN.txt",
+    "role_context_verified": "data/experiments/round3_2026-11-30/role_context_verified/verification.json",
+    "long_context_windows_zip": "data/round3_long_context_tools.zip",
+    "long_context_windows_zip_sha256": "7fb702b25a1a8152a2ea6af5166055a9c7df3142fc06964837ba70ee01c13c10",
+    "long_context_sidecar_sha256": "fc722abdde7f3a21678b556d12816fdeb3872506dfef38bd891dce8c248887b2",
+    "long_context_guide": "reports/ROUND3_LONG_CONTEXT_PLAN.txt",
+    "long_context_verified": "data/experiments/round3_2026-11-30/long_context_verified/verification.json",
+    "context_comparison_figure": "data/experiments/round3_2026-11-30/long_context_verified/figures/context_comparison_bf16.png",
+    "context_crossover_windows_zip": "data/round3_context_crossover_tools.zip",
+    "context_crossover_windows_zip_sha256": "d18c5808ddb656b37c71d8f0f0c9df3edd12ec35e3e3b3fbc582999941836b8e",
+    "context_crossover_sidecar_sha256": "49fae456089f1c3f18077f62b3fa2b8a615051f5ba8c50019b277d6c85eee8c0",
+    "context_crossover_guide": "reports/ROUND3_CONTEXT_CROSSOVER_PLAN.txt",
+    "context_crossover_verified": "data/experiments/round3_2026-11-30/context_crossover_verified/verification.json",
+    "results_summary": "reports/ROUND3_RESULTS_SUMMARY.txt",
+    "context_crossover_figure": "data/experiments/round3_2026-11-30/context_crossover_verified/figures/crossover_heatmaps.png"
+  },
+  "limitations": [
+    "Four data controls, four new seed-replication runs, one role-format run and one max512 run completed on Windows; weights remain external. Reused development results do not establish historical-test or fresh-gold gains.",
+    "Existing source labels/translations not independently reviewed.",
+    "Existing historical benchmarks remain exploratory.",
+    "Matching BF16 reproduces original aggregate metrics; original per-item Trainer predictions are unavailable, and both numerical modes remain documented.",
+    "Seed-stage candidates were chosen after development screening; all three seeds are retained with sample SD, not inferential confidence intervals.",
+    "Resumed base seed0 resources describe the final execution segment. Optimizer/RNG state and weights were not independently replayed locally.",
+    "Role markers change both speaker information and text retention within the same token cap; the one-seed result does not isolate a causal role-semantics effect.",
+    "The max512 screen improves coverage but lowers overall development scores under the single-seed fixed-update protocol. This does not establish the cause or a general effect of longer context.",
+    "The inference crossover holds each checkpoint fixed but changes retained tokens and positions; results on two fitted models and reused development labels are not causal training-length estimates or new independent evaluation."
+  ],
+  "updated": "2026-12-06"
+}

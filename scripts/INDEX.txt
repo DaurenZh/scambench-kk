@@ -38,3 +38,56 @@ REGRESSION CHECKS
 Run: python -m unittest discover -s scripts -p "test_*.py"
 Translation checks are also in .github/workflows/ci.yml.
 Generated bundle copies are not canonical source; edit these scripts instead.
+
+ROUND 3 — CONTROLLED FOLLOW-UP
+prepare_round3_review.py / fresh_evaluation.py
+                         Blinded review, unlabeled synthetic pilot, human adjudication and evaluation locking
+evaluate_reviewed_holdout.py
+                         Gated reviewed-pilot inference; rejects pending candidate packages
+prepare_round3_bundle.py / run_round3.py
+                         Fixed-update data/context/seed matrix for the existing 4 GB CUDA environment
+run_round3_baselines.py   Completed training/development-only CPU data ablations
+calibrate_risk_scores.py  Dev-family-only temperature/threshold selection, frozen before historical evaluation
+audit_round3_actions.py   Source-manifest action support audit; no new policy-performance claim
+See reports/ROUND3_EXECUTION_PLAN.txt for measured results, commands and pending work.
+
+MODEL B TRANSFER
+package_model_B.py        Standard-library Windows exporter; pins recorded B identity and copies inference assets only
+import_model_B.py         Verified Mac import into ignored local storage, with optional CPU load/prediction smoke
+Guide: reports/MODEL_B_ON_MAC.txt. Actual B CPU inference awaits the transferred weights.
+
+RETURNED ROUND 3 RESULTS
+import_round3_results.py  Frozen-protocol verification of development-only GPU returns
+summarize_round3_results.py
+                         Curves and interpretation from verified logs; no test evaluation
+prepare_round3_followup.py / followup_round3.py
+                         Small Windows follow-up notebook: dev-only exports and remaining data controls
+analyze_round3_development.py / plot_round3_development.py
+                         Four-way FP32 development metrics, family bootstrap contrasts and separate logged BF16 metrics
+audit_round3_precision.py / prepare_round3_precision.py
+                         Additive Windows inference-only BF16 reproduction audit; no retraining or test evaluation
+import_round3_precision.py
+                         Independent returned-score/hash/metric verification; preserves BF16/FP32 and aggregate scope
+replicate_round3.py / prepare_round3_replication.py
+                         Additive prospectively frozen seed0/1 comparison of base and English additions
+import_round3_replication.py / plot_round3_replication.py
+                         Immutable six-run development import; all-seed means/sample SD and separate precision figures
+round3_role_context.py / prepare_round3_role_context.py
+                         One controlled base seed42 role-tag run; original budget and matching numerical modes
+import_round3_role_context.py
+                         Immutable role-return verification, matching precision and paired development error analysis
+round3_long_context.py / prepare_round3_long_context.py
+                         One base seed42 max512 screen, gated by long-input GPU smoke; no automatic OOM fallback
+import_round3_long_context.py
+                         Immutable max512 result/smoke verification and paired development errors
+plot_round3_contexts.py    Static comparison of verified single-seed context scores and binary errors
+round3_context_crossover.py / prepare_round3_context_crossover.py
+                         Inference-only2x2 input-length diagnostic on saved256/512 models; native references gate cross cells
+import_round3_context_crossover.py
+                         Immutable eight-cell development import; native class/metric reproduction and explicit input caps
+plot_round3_crossover.py  Static verified 2x2 score matrices by language and numerical mode
+build_refined_defense.mjs Current connected 10-minute defense, including verified Round 3; native editable PPTX
+audit_round3_role_budget.py
+                         Local tokenizer-only development budget diagnostic; no model performance claim
+prepare_round3_error_review.py
+                         Blinded paired development hard cases; blank human answers, private model/source key

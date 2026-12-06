@@ -1,0 +1,342 @@
+CURRENT HANDOFF — 6 DECEMBER 2026
+Independent review and fresh evaluation are deferred at the user's request.
+No human judgments or new evaluation labels have been fabricated. The review
+materials remain local for possible future use; no review run is required now.
+The current handoff is repository cleanup and the refined project defense:
+  docs/defense/ScamBench_KK_Defense_2026-12-06.pptx
+  reports/defense_2026-12-06/speech.txt
+  reports/defense_2026-12-06/Q_AND_A.txt
+These include the completed context/crossover findings. The missing independent
+evaluation remains a limitation. Dated research priorities below are history.
+
+CROSSOVER VERIFIED; CONTEXT SCREEN CLOSED — 6 DECEMBER 2026
+Both saved models were evaluated at 256 and 512 tokens under FP32 and BF16, with
+zero parameter updates. All four native reference checks reproduce saved exported
+class predictions, all 18 metrics and logits exactly. All eight cells are present.
+
+Pooled BF16 development macro-F1:
+  Training cap       Evaluate at 256       Evaluate at 512
+  256                0.916831              0.891498
+  512                0.888897              0.897123
+Both checkpoints have higher three-class F1 at their native cap in both numerical
+modes and all language slices. The 256/256 cell remains the Round 3 reference.
+This is a descriptive result for two fitted models on reused development data,
+not a general architecture claim or independent evaluation. No old test was run.
+
+CURRENT DECISION AND NEXT WORK
+1. Close the role/length/crossover screen and retain the contents-only 256-token
+   reference with its saved input settings. Further context/window/epoch training
+   is deferred; there is no next GPU training notebook to launch now.
+2. Complete independent label and Kazakh meaning review when reviewers are available.
+   Existing blinded packages have blank answers. Start with the targeted 24-item
+   development review; keep model predictions and private keys hidden.
+3. Review and lock a separate evaluation before obtaining predictions. The existing
+   24 unlabeled assistant-authored pilot candidates are not completed gold or
+   independently collected external confirmation.
+4. Use reviewed findings to design the next training change, then compare against
+   the same baseline and replicate promising configurations. Broader action and
+   diffusion coverage also needs reviewed examples; its current coverage is limited.
+
+No model, threshold or UI policy has been promoted. Native BF16 acceleration is not
+claimed. Human review/fresh evaluation remain pending because reviewers are absent.
+The returned ZIP itself was not present locally; extracted records are independently
+verified and archived. The duplicate old role folder is not used as crossover evidence.
+Summary: reports/ROUND3_RESULTS_SUMMARY.txt.
+Evidence: data/experiments/round3_2026-11-30/context_crossover_verified/RESULT_REVIEW.txt.
+The dated notes below retain the sequence of completed work, not new run instructions.
+
+512-TOKEN EXPERIMENT COMPLETE — 5 DECEMBER 2026
+The required512-token smoke passed; full training completed1,000updates and selected
+checkpoint1000. Matching BF16 reproduces the logged development aggregates.
+
+Matching BF16 development comparison (contents BASE256 -> contents BASE512):
+  Pooled three-class macro-F1       .916831 -> .897123
+  English macro-F1                 .924521 -> .904449
+  Silver-Kazakh macro-F1           .893879 -> .872012
+  Pooled attack misses             31      -> 40
+  Pooled legitimate false alarms   4       -> 16
+  Silver-KK binary macro-F1        .962962 -> .935695
+Exact SCAM recall improves slightly on silverKK123->126/147 while overall Kazakh
+classification/detection worsens. Avoid saying every class got worse.
+The512 run fixes22 predictions and breaks54, with4 wrong-to-wrong changes.
+Development truncation decreases974->483/1607. This one-seed result does not prove
+that512 tokens are generally harmful or establish a causal reason for the loss.
+Fresh execution took125.61minutes. Peak PyTorch allocation:3634.93MiB; reservation:
+3908MiB (3.8164GiB). No historical Model B memory measurement is filled by this.
+Verified evidence: data/experiments/round3_2026-11-30/long_context_verified/RESULT_REVIEW.txt.
+
+CURRENT DECISION
+Keep the contents-only256-token BASE as the Round3 context reference. Further role,
+length and window training is deferred while we inspect the saved models. No test
+evaluation, threshold selection or Model B/UI replacement has occurred.
+
+NEXT: inference-only2x2 comparison of the existing256/512 checkpoints at both input
+lengths. Native256->256 and512->512 predictions must reproduce saved references
+before the cross-length cells are interpreted. No training or installation.
+Extract data/round3_context_crossover_tools.zip into the original Windows root;
+open21_round3_context_crossover.ipynb using the existing CUDA kernel.
+See reports/ROUND3_CONTEXT_CROSSOVER_PLAN.txt. Human review and a fresh reviewed
+evaluation remain pending. The dated sections below are historical progress notes.
+
+ROLE-FORMAT EXPERIMENT COMPLETE — 4 DECEMBER 2026
+The new BASE seed42 role-tag run completed 1,000 updates and selected checkpoint1000.
+Development score verification retains the matching BF16 and FP32 paths separately.
+
+Matching BF16 development comparison (contents BASE -> role tags):
+  Pooled three-class macro-F1       .916831 -> .913725
+  English macro-F1                 .924521 -> .921359
+  Silver-Kazakh macro-F1           .893879 -> .888591
+  Pooled exact SCAM recall         .856    -> .840
+  Pooled attack misses             31      -> 21
+  Pooled legitimate false alarms   4       -> 11
+  Silver-KK binary macro-F1        .962962 -> .953065
+Role tags fix23 predictions and break28, with3 wrong-to-wrong changes. They do not
+provide a clear improvement for our primary three-class/Kazakh goal. Keep the
+contents-only reference. One seed on reused development data does not prove that
+roles are generally harmful. Tags also change content retention under the same cap;
+the loss is not confined to the inputs newly truncated by tags.
+
+Role inputs truncate1074/1607 dev conversations, versus974 for contents. The completed
+role run took91.24minutes, with3618.65MiB allocated and3846MiB reserved. These are this
+new run's measured values, not historical Model B's missing training measurements.
+Evidence: data/experiments/round3_2026-11-30/role_context_verified/RESULT_REVIEW.txt.
+
+NEXT: contents-only BASE seed42 at max512, retaining all other training controls.
+The existing256 setup nearly fills4GB, so a separate long-input two-update GPU smoke
+check must succeed before full training. OOM is a recorded result: stop, preserve
+logs and return the failure package; never silently change batch or precision.
+See reports/ROUND3_LONG_CONTEXT_PLAN.txt and data/round3_long_context_tools.zip.
+This stage has not run on Windows. Human review and fresh evaluation remain pending.
+The dated notes below describe prior completed stages, not instructions to rerun them.
+
+SEED REPLICATION COMPLETE — 3 DECEMBER 2026
+The four new seed0/1 runs completed 1,000 updates, retaining the seed42 pair.
+All six runs selected checkpoint1000. Development exports were independently checked
+against frozen data identities, source fingerprints and logged BF16 aggregates.
+All returned extracted records are archived; the actual returned ZIP was not present
+locally, so archive-level verification is not claimed.
+
+Three-seed BF16 means and sample SD (seeds42,0,1):
+  Pool                    Pooled dev F1       Silver KK dev F1
+  Bilingual base          .9196 +/- .0031     .8984 +/- .0105
+  Base +651 EN            .9165 +/- .0015     .8901 +/- .0109
+FP32 is summarized separately: pooled .9207/.9160; silver KK .9000/.8885.
+English additions reduce pooled attack misses at every seed, but increase silver-KK
+false alarms at every seed. Mean pooled SCAM recall falls .8607 -> .8453.
+There is no universal winner or new independent test evidence. Three-seed SD measures
+observed training variation on this development split; it is not a confidence interval.
+Base seed0 was resumed; its recorded resources describe the final execution segment,
+not reconstructed total time or proof of fresh-run numerical equivalence.
+Details: data/experiments/round3_2026-11-30/replication_verified/RESULT_REVIEW.txt.
+
+NEXT: one speaker-role experiment on BASE, retaining max256 and all other controls.
+Extract data/round3_role_context_tools.zip into the original Windows bundle and run
+19_round3_role_context.ipynb in the existing CUDA kernel. Do not rerun notebooks15–18.
+See reports/ROUND3_ROLE_CONTEXT_PLAN.txt. Longer input/window runs stay deferred.
+Human label/translation review and an independently reviewed fresh evaluation remain
+pending. A targeted blinded development error-review queue has blank answers; it is
+not a new benchmark. No Round3 test evaluation or local UI policy change occurred.
+The dated notes below retain the earlier sequence of work.
+
+PRECISION AUDIT RESOLVED — 2 DECEMBER 2026
+All four BF16 development aggregates/error counts reproduce the training logs.
+FP32 changes 7 three-class / 3 binary predictions across 6,428 run-example pairs.
+Native BF16 support query is negative; no native-acceleration claim is made.
+No retraining or test evaluation occurred. The earlier discrepancy is explained
+by matching versus different numerical inference paths for these checkpoints.
+Next: controlled seed replication of base and English additions; see
+reports/ROUND3_REPLICATION_PLAN.txt and data/round3_replication_tools.zip.
+The dated progress notes below retain the earlier sequence of work.
+
+UPDATE — 2 DECEMBER 2026
+All four predeclared data controls have completed 1,000 updates (seed 42).
+Logged pooled dev macro-F1: base .916831; +EN .917454; +KK .912707; both .901269.
+All configurations retain the bilingual base; EN/KK describe only the additions.
+Returned dev logits align canonical IDs/families/labels, but FP32 recomputation
+slightly differs from Trainer's BF16 validation. The tiny base/+EN order reverses.
+Their FP32 macro-F1 difference interval includes zero. +EN reduces pooled binary
+misses from 30 to 18 at 4 false alarms, while strict SCAM correct labels fall from 429 to 411 of 500: a trade-off.
+These are one-seed development findings. No test evaluation was run.
+Latest analysis: data/experiments/round3_2026-11-30/development_fourway/RESULT_REVIEW.txt.
+NEXT: extract data/round3_precision_tools.zip into the original Windows bundle;
+run 17_round3_precision_audit.ipynb using the existing CUDA kernel. This reuses the
+same four checkpoints and performs only development inference under explicit
+BF16 autocast to compare with the FP32 exports and logged selection metrics.
+No retraining or installation. Return round3_precision_audit.zip, including any
+retained mismatch. The steps dated1December below are historical progress notes.
+
+ROUND 3 — CONTROLLED FOLLOW-UP, 30 NOVEMBER 2026
+
+CURRENT STATUS
+The six priorities have executable tooling, completed CPU analyses and two verified
+Windows GPU runs (update 1 December 2026). Base/both completed 1,000 updates each.
+Pooled development F1: .9168/.9013; silver-KK development F1: .8939/.8901.
+No test evaluation was run. New checkpoint weights remain on Windows.
+Details: data/experiments/round3_2026-11-30/gpu_verified_initial/RESULT_REVIEW.txt.
+NEXT: extract data/round3_followup_tools.zip into the ORIGINAL Windows bundle and
+open 16_round3_followup.ipynb to export dev scores and finish EN-only/KK-only controls.
+The initial 15 notebook steps below describe the already completed first pair.
+No new XLM-R checkpoint has been trained on this Mac. CUDA/MPS are unavailable.
+The target is the existing GTX 1650 Ti 4 GB Windows machine and its working kernel.
+No independent reviewers are currently available. Human review and a reviewed fresh
+holdout are pending; no automated answers are represented as human labels.
+The existing model B, historical metrics, 27 authored diagnostics and primary UI
+merged-argmax decisions remain the reference. This follow-up is a separate version.
+
+WHAT HAS ACTUALLY RUN
+1. Word TF-IDF + LinearSVC was retrained for four data pools. Evaluation used ONLY
+   existing development rows: 1,208 EN + 399 machine-translated Kazakh.
+   No test files were opened by this experiment. Training source labels remain
+   independently unreviewed. The vectorizer is fitted separately on each pool.
+
+   Pool                 Train rows   Pooled dev F1   EN dev F1   Silver dev F1
+   A/base               14,752       .8749           .8825      .8485
+   Base + 651 EN        15,403       .8702           .8788      .8407
+   Base + 651 KK        15,403       .8741           .8808      .8506
+   Base + both          16,054       .8726           .8797      .8481
+
+   Adding examples did not automatically raise development scores. These results
+   concern the lexical model and source-derived silver dev set, not a newly trained
+   XLM-R or independently reviewed Kazakh evaluation. Fit CPU wall time is recorded;
+   CPU memory was not measured. It must not substitute for B GPU timing.
+   Evidence: data/experiments/round3_2026-11-30/cpu_ablations/.
+
+2. Model B's saved logits were checked against its manifest, model fingerprint and
+   all 600 saved reference predictions. Calibration/selection split whole dev
+   families: 846 rows / 238 families for fitting and 761 / 238 for threshold selection.
+   Scalar temperature T=1.608312 minimizes fit-subset multiclass NLL. A fixed 201-point
+   threshold grid chooses .235 by binary macro-F1 on the disjoint selection subset.
+   The choice is frozen and hashed BEFORE historical test inspection.
+
+   Historical test             Primary binary F1   Proposed threshold-policy F1
+   EN                          .9525               .9487
+   KK                          .9052               .9086
+
+   KK attack misses: 19 -> 18; legitimate false alarms stay 7.
+   EN attack misses stay 12; false alarms: 1 -> 2.
+   Three-class labels and macro-F1 remain UNCHANGED by positive temperature scaling.
+   KK NLL: 1.3486 -> .8975; ten-bin top-label ECE: .2298 -> .1924.
+   EN NLL: .8433 -> .5893; ECE: .1718 -> .1417.
+   This is not an across-language classification improvement or proof of reliable
+   probabilities. The threshold is an EXPERIMENTAL policy and is not enabled in UI.
+   The source dev set already selected B's checkpoint; its new subsets are not wholly
+   independent model-selection data. Historical-test reuse and label uncertainty remain.
+   Evidence: data/experiments/round3_2026-11-30/calibration_B/RESULT_REVIEW.txt.
+
+3. The action-coverage audit confirms only 5/13 source action categories have KK
+   reference support. ignore has one example. No new action/diffusion performance is
+   claimed. Broader independently reviewed coverage remains a human-data task.
+   Evidence: data/experiments/round3_2026-11-30/action_coverage.json.
+
+PRIORITIES 1–2: REVIEW AND FRESH EVALUATION
+Prepared existing-data review: 60 blinded items / 30 EN–KK pairs from train/dev,
+source-label-stratified, with blank answers for two distinct human reviewers.
+HTML/CSV omit source labels and model predictions. Coordinator keys stay private.
+
+Prepared prospective pilot: 24 NEW UNLABELED conversations / 12 bilingual families.
+These are assistant-authored synthetic candidates, NOT independently authored human
+conversations, representative sampling, completed gold or fresh confirmation.
+Family/ID and normalized full-text checks found no exact overlap with prior source
+partitions or the frozen diagnostics; hidden semantic relationships remain possible.
+Do not obtain predictions before completing and locking the intended review.
+
+Human reviewers independently label risk, clarity and Kazakh quality. Record
+CANNOT_DETERMINE instead of forcing an uncertain answer. Disputes/major language
+issues need independent third-person adjudication. Software records declarations;
+it cannot authenticate reviewer identities or guarantee label truth.
+
+Review materials:
+  data/experiments/round3_2026-11-30/review/reviewer_materials.zip
+  data/experiments/round3_2026-11-30/fresh_evaluation_candidates/reviewer_materials.zip
+Guide: reports/ROUND3_LABELING_GUIDE.txt.
+Both real answer templates remain blank. There is NO locked fresh evaluation yet.
+
+After completed independent reviews:
+  python scripts/fresh_evaluation.py validate --package <package> --reviewer-1 <completed1.csv> --reviewer-2 <completed2.csv> --adjudication <completed.csv>
+  python scripts/fresh_evaluation.py finalize --package <fresh-package> --reviewer-1 <completed1.csv> --reviewer-2 <completed2.csv> --adjudication <completed.csv> --evaluation-only --out <new-locked-folder>
+  python scripts/evaluate_reviewed_holdout.py --holdout <locked-folder> --backend tfidf --model models/tfidf_expanded --device cpu --out <new-results-folder>
+For B use --backend xlmr --model <complete-B-folder> --device cuda.
+The evaluator rejects pending candidates before model initialization. It makes no
+threshold choice and never writes prompts into its compact result records.
+A reviewed synthetic pilot remains a small synthetic pilot after labeling.
+A larger independently collected/authored evaluation is still needed for confirmation.
+
+PRIORITIES 3–5: CONTROLLED GPU EXPERIMENTS
+Transfer data/round3_gpu_bundle.zip (approximately 41 MB) to Windows.
+Extract into a NEW folder. Retain previous B weights and the existing CUDA kernel.
+Open 15_round3_controlled.ipynb. There is NO installation/retraining of dependencies.
+The bundled source model revision is pinned to the original XLM-R revision.
+
+First run:
+  base smoke -> data_base_s42 full training
+  expanded smoke -> data_both_s42 full training
+Then run the EN-only and KK-only additions, each after its own smoke check.
+
+All four pools receive the SAME 1,000 optimizer updates, learning rate 2e-5,
+100 warmup updates, development selection every 250 updates, batch 1, accumulation
+32, Adafactor and no early stopping. Recovery saves occur every 50 updates.
+A 1,000-update run is a budget-controlled screen, not an exact repeat of the old
+8-epoch A/B experiments. Do not promise that it will beat a selected older model.
+Both original train/dev texts and labels are unchanged. Exact role/content messages
+were recovered for ALL 18,261 expanded train/dev/test records and checked against
+original flattening. The original source annotation fields do not enter input text.
+All pools preserve matching dev/test contents, labels, IDs and declared families.
+
+Optional context runs, each changing one factor on the expanded pool:
+  context_roles_s42    Exact [SYSTEM]/[USER]/[ASSISTANT]/[TOOL] tags, max256.
+  context_long512_s42  Contents only, max512 with head+tail.
+  context_windows_s42 Contents only, max256 windows, 64-token overlap.
+
+Longer-input configurations may exceed 4 GB; smoke each separately. Do not silently
+change its settings after OOM. Record the resource limit. Sliding windows repeat
+conversation labels during training; long conversations receive more windows.
+At evaluation, mean window logits produce ONE prediction per conversation. Matched
+updates do not equal matched tokens, time or FLOPs. Report window counts and runtime.
+Selection macro-F1 is conversation-level; logged eval loss remains window-level.
+Development reports also include EN/KK slices, SCAM recall, attack misses and false alarms.
+
+Replication runs add seeds 0 and 1 for base/both; seed 42 comes from the data runs.
+Retain all runs and report missing seeds plus mean/sample SD. Do not choose a seed
+from test results. Context runs can be screened before committing to more replication.
+New training resource files measure actual allocated/reserved CUDA peaks for that
+execution segment, including scheduled validation. They do not fill historical B's
+unmeasured training peak. Resumed segments are identified explicitly.
+
+WINDOWS COMMANDS (from extracted root)
+  python run_round3.py list
+  python run_round3.py smoke --run data_base_s42
+  python run_round3.py train --run data_base_s42
+  python run_round3.py smoke --run data_both_s42
+  python run_round3.py train --run data_both_s42
+If interrupted:
+  python run_round3.py resume --run <affected-full-run>
+After completed runs:
+  python run_round3.py summarize
+  python run_round3.py export
+Return round3_results.zip: compact config/dev metrics/logs/resources, no model weights.
+Notebook calls the wrapper in-process so interrupt handling reaches the one training
+child; it does not nest notebook launcher processes. Resume checks the original run,
+complete checkpoint files, data fingerprint and unchanged settings.
+
+Reference tests are a separate EXPLICIT action after choices are frozen:
+  python run_round3.py evaluate --run <id> --historical-test
+This remains historical/exploratory. The notebook does not automatically run tests.
+Score export supports --partitions dev_only for future dev-only selection tooling.
+
+PRIORITY 6: RELIABILITY AND ACTION/DIFFUSION
+Completed saved-score calibration analysis is described above. The primary decision
+rule remains three-class argmax merged to LEGITIMATE/ATTACK. Positive-temperature
+softmax changes scores but not three-class argmax. Aggregate-score thresholding is
+explicitly a separate proposed binary policy; never substitute its scores silently.
+For new action data, review rare/missing categories under explicit authorization
+context. Compare matched MLP/diffusion features with seeds 0,1,42, fixed sampling and
+measured runtime/memory. Report schema-wide and supported-category scores separately.
+Without reviewers, no broader reviewed action set or new policy claim is possible.
+
+REBUILD / VERIFICATION
+  python -m pip install -r requirements/testing.txt
+  python -m unittest discover -s scripts -p 'test_*.py'
+The full local suite includes torch-dependent historical tests; the selected GitHub
+CPU job requires no torch wheel. Windows smoke checks remain the real CUDA validation.
+Builders reject existing versioned outputs. Use a new --out destination to reproduce.
+Do not replace old A/B evidence or presentation claims with pending experiment rows.

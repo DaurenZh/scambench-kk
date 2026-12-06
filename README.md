@@ -6,6 +6,12 @@
 
 The interface accepts conversation turns and shows the predicted risk, uncalibrated scores, input processing and active model. The screenshot is an illustrative CPU-baseline prediction.
 
+The [Round 3 summary](reports/ROUND3_RESULTS_SUMMARY.txt) records completed data controls, precision checks, three-seed replication and context experiments. Base averages **0.9196 ± 0.0031** development macro-F1 versus **0.9165 ± 0.0015** with English additions (sample SD, seeds 42/0/1). At seed 42, contents-only 256 scored **0.9168**, speaker tags 256 **0.9137**, and contents-only 512 **0.8971**, using matching BF16.
+
+The [inference-only crossover](data/experiments/round3_2026-11-30/context_crossover_verified/RESULT_REVIEW.txt) reproduced all native references. Each saved model had higher three-class F1 at its original input cap; 256-trained → 256-evaluated remained highest. Contents-only 256 remains the Round 3 reference. Further training, independent label/translation review and fresh evaluation are deferred. These development findings do not replace the historical test results below.
+
+The current defense includes the complete project and Round 3: **[presentation](docs/defense/ScamBench_KK_Defense_2026-12-06.pptx)**, **[connected 10-minute speech](reports/defense_2026-12-06/speech.txt)** and [defense Q&A](reports/defense_2026-12-06/Q_AND_A.txt).
+
 ## Run the local demo
 
 Python 3.11 is recommended for the pinned CPU environment. From the repository root:
@@ -27,6 +33,8 @@ python demo/server.py --backend xlmr --model "<complete B model folder>" --devic
 ```
 
 The folder must include weights, tokenizer files, `run.json` and `training_summary.json`. Large XLM-R weights are external to this repository. The selected backend stays visible on screen.
+
+To copy the existing Windows Model B to your Mac for CPU inference, use the [verified transfer instructions](reports/MODEL_B_ON_MAC.txt). The exporter transfers inference files without optimizer/checkpoint copies; the importer checks the recorded B weight fingerprint.
 
 The CLI and existing notebooks remain available:
 
@@ -71,9 +79,10 @@ The UI reuses the existing inference code. It runs on loopback, holds the conver
 
 ## Report, documentation and defense
 
-- **[Project report](docs/ScamBench_KK_Project_Report.docx)** — problem, data, architecture, experiments, figures, results, errors and improvements.
-- **[Technical documentation](docs/ScamBench_KK_Technical_Documentation.docx)** — setup, artifacts, model contracts, commands, local API, reproduction and troubleshooting.
-- **[10-minute slides](data/experiments/round2_2026-11-24/submission_10min/ScamBench_KK_10min.pptx)** and [connected speech](data/experiments/round2_2026-11-24/submission_10min/defense_speech.txt).
+- **[Refined presentation](docs/defense/ScamBench_KK_Defense_2026-12-06.pptx)** and **[connected speech](reports/defense_2026-12-06/speech.txt)** — 13 main slides, a 10-minute rehearsal plan and six technical backups.
+- **[Round 3 supplement](reports/ROUND3_RESULTS_SUMMARY.txt)** — controlled data, seed, context and inference findings through 6 December.
+- **[Project report](docs/ScamBench_KK_Project_Report.docx)** and **[technical documentation](docs/ScamBench_KK_Technical_Documentation.docx)** — the detailed baseline/Model B report and implementation reference from 29 November. Read the Round 3 supplement for subsequent experiments.
+- [Defense Q&A](reports/defense_2026-12-06/Q_AND_A.txt), [slide script](reports/defense_2026-12-06/slide_script.json) and [previous deck](docs/archive/ScamBench_KK_10min_pre_round3.pptx).
 - [Reproduction guide](reports/REPRODUCIBILITY.txt), [dataset/model card](reports/DATASET_MODEL_CARD.txt), [model study guide](reports/MODEL_STUDY_GUIDE.txt), [defense runbook](reports/DEFENSE_RUNBOOK.txt).
 - [Documentation map](docs/INDEX.txt), [script map](scripts/INDEX.txt), [historical engineering journal](docs/archive/EXPLANATION.md).
 
@@ -90,7 +99,7 @@ The UI reuses the existing inference code. It runs on loopback, holds the conver
 | `data/experiments/` | Verified metrics, comparisons, plots and defense materials |
 | `requirements/` | CPU, analysis, presentation and recorded Windows versions |
 
-Generated transfer copies, raw corpora, caches and large local weights stay outside Git. Compact experimental evidence, including negative results, is retained. Moved paths are documented in [REPOSITORY_LAYOUT.txt](docs/REPOSITORY_LAYOUT.txt).
+Generated transfer copies, raw corpora, detailed Windows exports, caches and large local weights stay outside Git. Compact verification receipts, summaries, hashes and negative results are retained. Moved paths are documented in [REPOSITORY_LAYOUT.txt](docs/REPOSITORY_LAYOUT.txt).
 
 ## Rebuild and verify
 
@@ -100,10 +109,9 @@ python -m unittest discover -s scripts -p "test_*.py"
 python -m pip install -r requirements/analysis.txt -r requirements/presentation.txt
 python scripts/build_project_documents.py
 python scripts/prepare_ui_bundle.py
-python scripts/build_10min_defense.py
 ```
 
-Some data-preparation and training commands need external source data or local artifacts; see the reproduction guide. Rebuilding presentation packs also requires the documented generated live-demo bundles. GitHub Actions runs translation integrity checks and CPU inference/regression tests.
+Some data-preparation and training commands need external source data or local artifacts; see the reproduction guide. The refined deck's editable source is [build_refined_defense.mjs](scripts/build_refined_defense.mjs), with build instructions in [docs/defense](docs/defense/README.txt). Historical presentation builders retain their original data requirements. GitHub Actions runs translation integrity checks and CPU inference/regression tests.
 
 Reported GTX 1650 Ti B inference medians are **14.35 ms** English short, **14.29 ms** Kazakh short and **61.99 ms** at 256 tokens. These use two warmups and ten requests per case; setup and UI are excluded. Peak inference allocation is 1,070–1,077 MiB. Training peak memory was not measured; raw timing samples were not supplied.
 

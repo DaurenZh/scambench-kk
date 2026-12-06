@@ -1,0 +1,92 @@
+ROUND 3 — FOUR-WAY DEVELOPMENT ANALYSIS
+
+All four models retain the same bilingual base pool. English/Kazakh addition arms
+add 651 examples in that language; they are not monolingual models.
+
+Two numerical evaluations must remain distinct:
+1. Trainer checkpoint selection uses reported BF16 mixed precision.
+2. Returned logits were exported using the default FP32 inference path.
+The exported predictions differ slightly. Selection metrics are preserved;
+the following comparisons use the recomputed exported-score predictions.
+
+ORIGINAL CHECKPOINT-SELECTION MACRO-F1 (POOLED DEVELOPMENT)
+  base     0.916831
+  en_plus  0.917454
+  kk_plus  0.912707
+  both     0.901269
+
+EXPORTED-SCORE DEVELOPMENT METRICS
+variant    view       macro-F1  binary-F1  misses  false alarms  SCAM correct/support
+base       pooled     0.918771  0.977299      30             4  429/500
+en_plus    pooled     0.916784  0.985249      18             4  411/500
+kk_plus    pooled     0.912146  0.978590      26             6  417/500
+both       pooled     0.901225  0.965377      43             9  416/500
+base       en         0.925333  0.981000      21             1  305/353
+en_plus    en         0.922157  0.988745      13             0  291/353
+kk_plus    en         0.920080  0.984444      18             0  295/353
+both       en         0.904745  0.969846      31             4  293/353
+base       silver_kk  0.898544  0.962962       9             3  124/147
+en_plus    silver_kk  0.899851  0.971839       5             4  120/147
+kk_plus    silver_kk  0.886658  0.956316       8             6  122/147
+both       silver_kk  0.887748  0.947669      12             5  123/147
+
+SELECTED EXPLORATORY CONTRASTS
+Delta = named addition/configuration minus its comparator; units are F1.
+  pooled     macro_f1        en_plus_minus_base     -0.001987  [-0.019250, +0.013043]
+  pooled     binary_macro_f1 en_plus_minus_base     +0.007949  [+0.000676, +0.016995]
+  pooled     macro_f1        kk_plus_minus_base     -0.006625  [-0.023803, +0.007372]
+  pooled     binary_macro_f1 kk_plus_minus_base     +0.001290  [-0.006257, +0.009488]
+  pooled     macro_f1        both_minus_base        -0.017546  [-0.035360, -0.003622]
+  pooled     binary_macro_f1 both_minus_base        -0.011922  [-0.022330, -0.002777]
+  pooled     macro_f1        interaction            -0.008935  [-0.030384, +0.012829]
+  pooled     binary_macro_f1 interaction            -0.021162  [-0.037900, -0.007875]
+  en         macro_f1        en_plus_minus_base     -0.003176  [-0.022902, +0.012412]
+  en         binary_macro_f1 en_plus_minus_base     +0.007745  [+0.001612, +0.016198]
+  en         macro_f1        kk_plus_minus_base     -0.005253  [-0.024646, +0.008446]
+  en         binary_macro_f1 kk_plus_minus_base     +0.003444  [-0.002712, +0.010759]
+  en         macro_f1        both_minus_base        -0.020588  [-0.041805, -0.004458]
+  en         binary_macro_f1 both_minus_base        -0.011154  [-0.022704, -0.000914]
+  en         macro_f1        interaction            -0.012159  [-0.033965, +0.010647]
+  en         binary_macro_f1 interaction            -0.022342  [-0.038495, -0.009254]
+  silver_kk  macro_f1        en_plus_minus_base     +0.001307  [-0.021560, +0.023418]
+  silver_kk  binary_macro_f1 en_plus_minus_base     +0.008877  [-0.008604, +0.026497]
+  silver_kk  macro_f1        kk_plus_minus_base     -0.011886  [-0.037875, +0.012250]
+  silver_kk  binary_macro_f1 kk_plus_minus_base     -0.006646  [-0.029927, +0.012922]
+  silver_kk  macro_f1        both_minus_base        -0.010795  [-0.028706, +0.007204]
+  silver_kk  binary_macro_f1 both_minus_base        -0.015293  [-0.030449, -0.003316]
+  silver_kk  macro_f1        interaction            -0.000217  [-0.032493, +0.032699]
+  silver_kk  binary_macro_f1 interaction            -0.017524  [-0.046291, +0.010832]
+
+INTERPRETATION AND LIMITS
+The pooled macro-F1 ordering of base and English-additions reverses between Trainer mixed precision and FP32 export.
+Their paired macro-F1 interval includes zero.
+English additions change pooled attack misses 30 -> 18
+and legitimate false alarms 4 -> 4.
+Strict SCAM recognition changes 429/500 -> 411/500 in the FP32 exports.
+Inspect this balance of errors rather than assigning a universal winning configuration.
+The pooled both-minus-base FP32 interval is negative, conditional on these fitted models.
+It does not establish a general harmful effect of additional bilingual data.
+The matrix was frozen before training. These contrasts/bootstrap analyses were formulated
+after aggregate development summaries were inspected; they are exploratory.
+Whole-family bootstrap: 2000 draws, seed 42; shared English/silver
+families stay together in pooled draws. Six pairwise contrasts plus one factorial
+interaction are examined over correlated metrics/views, without multiplicity correction.
+Intervals condition on one fitted seed and development-selected checkpoints. They do not
+include full seed, annotation, checkpoint-selection or new-domain uncertainty.
+No historical test files were opened or evaluated. Independent reviewed holdout is pending.
+Silver Kazakh and inherited source labels remain incompletely reviewed.
+Weight fingerprints are returned identities, not independent local replay of those weights.
+FP32-vs-Trainer per-ID prediction flips are unknown because original Trainer predictions
+were not returned. fp32_error_case_changes.json describes differences among FP32 models only.
+
+NEXT EVIDENCE
+First export development scores with the matching recorded mixed-precision inference path
+from the existing checkpoints. Compare both precision paths without retraining or test use.
+Then complete independent language/label review and fresh evaluation. Additional fixed seeds
+can assess run variability. Any new budget or context experiment should be separately versioned.
+
+FILES
+analysis.json: full provenance, confusion matrices, original selection metrics and discrepancies.
+metrics.csv: independently recomputed FP32-export metrics.
+comparisons.csv: all pairwise/interaction deltas and family-bootstrap intervals.
+fp32_error_case_changes.json: case IDs/labels/predictions only; no raw conversation text.

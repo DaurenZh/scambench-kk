@@ -1,0 +1,131 @@
+SCAMBENCH-KK — ROUND 3 RESULTS AND NEXT PRIORITIES
+Updated 6 December 2026. Supplement to the historical project report.
+
+SCOPE
+Round 3 tests controlled data and input changes under a fixed training budget.
+It does not replace the old A/B historical benchmark. Training and inference ran
+on the Windows GTX 1650 Ti 4 GB; returned metadata and development logits were
+independently checked on this Mac. Full model weights remain on Windows.
+Source-derived labels and silver Kazakh translations are not independently reviewed.
+
+WHAT WAS CONTROLLED
+Original bilingual BASE: 11,173 English + 3,579 translated Kazakh conversations.
+Same development set: 1,208 English + 399 translated Kazakh conversations.
+Data additions: 651 English, 651 silver Kazakh, or both, added to the same base.
+All full screens used 1,000 optimizer updates, batch 1, accumulation 32, Adafactor,
+LR 2e-5, 100 warmup updates and selection every 250 updates. Seed 42 was the initial
+comparison; base and English additions were then repeated at seeds 0 and 1.
+Model initialization, dataset families, source fingerprints and numeric mode were
+pinned. BF16 autocast was retained for comparability; native BF16 support was false.
+FP32 and BF16 results are stored separately. No Round 3 test evaluation was run.
+
+1. DATA AND SEED FINDINGS
+Seed-42 pooled BF16 development macro-F1:
+  Bilingual BASE                  0.916831
+  BASE + 651 English              0.917454
+  BASE + 651 silver Kazakh        0.912707
+  BASE + both additions           0.901269
+
+Three seeds, mean +/- SAMPLE SD:
+  Configuration        Pooled macro-F1       Silver-Kazakh macro-F1
+  BASE                 0.919644 +/-0.003074   0.898424 +/-0.010478
+  BASE + English       0.916469 +/-0.001542   0.890058 +/-0.010942
+The tiny initial English-addition lead did not persist in the mean. English
+additions reduce pooled attack misses but increase Kazakh false alarms. Three
+seeds describe some training variation on this one selected development split;
+sample SD is not a confidence interval or fresh confirmation.
+Evidence: data/experiments/round3_2026-11-30/replication_verified/RESULT_REVIEW.txt.
+
+2. CONTEXT SCREEN FINDINGS
+Same BASE, seed 42, 1,000 updates; matching BF16 development inference:
+  Input                    Pooled F1    English F1   Silver-KK F1  Misses/FP*
+  Contents, 256 tokens     0.916831     0.924521     0.893879      31 / 4
+  Speaker tags, 256        0.913725     0.921359     0.888591      21 / 11
+  Contents, 512 tokens     0.897123     0.904449     0.872012      40 / 16
+  *Pooled binary attack misses / legitimate false alarms.
+
+Roles changed both speaker markers and retained text within the token cap. Their
+lower risk F1 came with fewer misses and more false alarms. The 512-token run
+reduced truncated dev inputs from 974 to 483 of 1,607, but increased overall errors.
+One favorable exception was silver-KK SCAM recall, rising from 123 to 126 of 147.
+More retained text did not improve this selected fixed-budget run; its causal
+reason and general behavior across seeds are not established.
+The 512 smoke passed. Its full fresh execution took 125.61 minutes, allocating
+3,634.93 MiB and reserving 3,908 MiB in PyTorch. This does not fill historical
+Model B's missing training-memory measurement.
+Evidence: role_context_verified/ and long_context_verified/ under the experiment root.
+
+3. INFERENCE-ONLY CROSSOVER
+Both saved checkpoints were evaluated at both caps, without parameter updates.
+All four native model/precision checks reproduce the saved class predictions,
+metrics and logits exactly. Original Trainer per-item predictions were not retained;
+the verified identity is with the saved inference exports.
+
+Pooled BF16 macro-F1 (rows are TRAINING caps; columns are EVALUATION caps):
+                        Evaluate 256      Evaluate 512
+  Trained at 256        0.916831          0.891498
+  Trained at 512        0.888897          0.897123
+
+Pooled FP32 macro-F1:
+                        Evaluate 256      Evaluate 512
+  Trained at 256        0.918771          0.890834
+  Trained at 512        0.889479          0.897158
+
+Each fitted model has higher three-class F1 at its native cap in both modes and
+all language slices. The 256/256 cell remains highest overall. At an applied cap
+of 512, the 512-trained model has higher pooled/English F1 than the 256-trained
+model, but lower silver-KK F1; do not call one training cap universally stronger.
+Changing cap alters which tokens and positions a checkpoint receives. These are
+input-distribution sensitivity diagnostics, not a causal explanation across seeds
+or selection of a newly validated configuration. Neither threshold nor UI changed.
+Evidence: data/experiments/round3_2026-11-30/context_crossover_verified/RESULT_REVIEW.txt.
+
+4. RELIABILITY AND ACTION/DIFFUSION WORK
+Saved Model B calibration was analyzed separately. Temperature scaling improved
+the reported probability losses but did not change three-class argmax. Its proposed
+binary threshold had mixed historical outcomes and remains inactive in the UI.
+This does not establish operational calibration or a broad classification gain.
+The action audit found Kazakh reference support for only 5 of 13 action categories.
+Broader reviewed action coverage is needed before stronger diffusion/policy claims.
+No new action/diffusion performance gain is claimed in this context study.
+
+5. CURRENT DECISION
+Close the context screen and keep contents-only 256 with its saved preprocessing
+as the Round 3 reference. Preserve every seed and failed/negative result. Further
+role, length, window and epoch training is deferred. Existing Model B and the local
+UI remain unchanged. The historical test has already been repeatedly consulted;
+these development results are not a new independent evaluation.
+
+6. NEXT WORK
+Independent review and fresh evaluation are deferred at the user's request on
+6 December. They remain limitations, not completed work. The current deliverable
+is the refined defense and repository handoff. Existing blinded materials remain
+available locally if review resumes:
+  Targeted development review: hard_case_review_v2/reviewer_materials.zip
+    24 items / 12 bilingual pairs selected diagnostically from persistent errors.
+  Broader existing-data review: review/reviewer_materials.zip
+    60 items / 30 bilingual pairs from training/development.
+  Unlabeled prospective pilot: fresh_evaluation_candidates/reviewer_materials.zip
+    24 assistant-authored conversations / 12 bilingual families.
+All paths above are under data/experiments/round3_2026-11-30/.
+
+Keep source/model labels and coordinator_private hidden. Two different human
+reviewers label independently; disagreements need adjudication. Do not substitute
+model-generated answers for human review. See reports/ROUND3_LABELING_GUIDE.txt.
+The error-selected development sample is not a fresh holdout. The prospective pilot
+is synthetic and remains unlabeled; after review it is still a small synthetic
+pilot, not external confirmation. Broader independently collected/authored data
+and labels are needed for a stronger fresh evaluation.
+
+After review, use training/development corrections to define a new version and a
+controlled next experiment. Lock evaluation labels before predictions, keep related
+families together and keep the evaluation separate from tuning. Replicate promising
+training changes rather than selecting a winning seed. Future action/diffusion
+experiments also need broader reviewed categories and matched cost/features/seeds.
+
+PROVENANCE LIMITS
+The actual returned ZIP archives were not supplied locally; extracted records were
+verified and preserved byte-for-byte. Model fingerprints are recorded but full
+weights/checkpoint state were not replayed here. Allocator and cell timings are
+specific to their recorded scopes; inference diagnostics are not warm latency
+benchmarks or historical Model B measurements. No independent gold is complete.

@@ -1,0 +1,56 @@
+RUN THE EXISTING MODEL B ON MAC — 1 DECEMBER 2026
+
+CURRENT STATUS
+The complete Model B weights are currently on the Windows training machine.
+This Mac has the old three-epoch model and compact B result/logit records, but
+those records cannot reconstruct the trained weights. There is no retraining step.
+The existing Mac .venv already has torch, transformers, safetensors and tokenizers.
+A saved tokenizer.json permits the fast tokenizer without a new SentencePiece install.
+Actual B CPU loading/inference can only be tested after its weights arrive.
+
+1. WINDOWS: EXPORT THE COMPLETED MODEL B
+Copy scripts/package_model_B.py from this repository to Windows. It uses only
+Python's standard library; run with the existing working Python environment.
+Run from the folder containing round2_results/:
+
+  python package_model_B.py --model "round2_results\risk_mixed_expanded_budget8_seed42" --output model_B_inference.zip
+
+Use the complete final model folder, whose selected checkpoint is checkpoint-2508.
+The exporter verifies B's recorded weights, manifest, labels and completed run.
+It exports root inference files, tokenizer assets and hashes; optimizer states and
+checkpoint subfolders stay on Windows. Model weights are about 1.1 GB before ZIP
+compression. The small round2_B_results.zip contains results only and is insufficient.
+If the model directory is elsewhere, supply its actual absolute --model path.
+
+2. COPY THE ZIP TO YOUR MAC
+Use your normal transfer method (for example a USB drive or local file sharing).
+Save it as /Users/dauren/Downloads/model_B_inference.zip.
+Keep the original model on Windows. No credentials or remote access are required.
+
+3. MAC: VERIFY, IMPORT AND TEST CPU INFERENCE
+From /Users/dauren/NLP/scambench-kk:
+
+  .venv/bin/python scripts/import_model_B.py /Users/dauren/Downloads/model_B_inference.zip --smoke
+
+This imports into data/local_models/xlmr_B/ after verifying the file hashes and the
+known B identity. Interrupted/bad archives are not published as a complete model.
+Existing destination directories are preserved. Large weights remain Git-ignored.
+The smoke result demonstrates loading and a single prediction, not new accuracy.
+
+4. START THE UI USING B
+
+  .venv/bin/python demo/server.py --backend xlmr --model data/local_models/xlmr_B --device cpu --open
+
+The page should show XLM-R and CPU. Its initialization hash identifies B's weights.
+Notebook/CLI inference remains available:
+
+  .venv/bin/python scripts/live_risk_demo.py predict --backend xlmr --model data/local_models/xlmr_B --device cpu --interactive
+
+CPU timing on this Mac must be measured here and reported as CPU timing, separately
+from the existing GTX1650Ti GPU benchmark. Model loading is excluded from warmed
+pipeline timing. This transfer does not change risk labels, thresholds or training.
+
+RECORDED B IDENTITY
+Weights SHA-256: 842a7542da824dad24af7baeeeebf92aca8dc4ab9266dbd2fcd99e9de385827f
+Data manifest: 7c23fa4dbf934b7b50354dd7ea131feadc8f60360d634922daa54b9f73412865
+Classes: LEGITIMATE, SUSPICIOUS, SCAM. Max input256. Best checkpoint2508.

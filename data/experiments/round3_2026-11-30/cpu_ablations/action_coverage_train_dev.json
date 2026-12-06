@@ -1,0 +1,80 @@
+{
+  "status": "source-derived action coverage; not human-reviewed policy performance",
+  "counts": {
+    "train_en": {
+      "refuse": 2590,
+      "engage_legitimate": 3444,
+      "request_verification": 3375,
+      "audit": 994,
+      "escalate": 623,
+      "allow_safe_action": 436,
+      "share_safe_info": 28,
+      "warn_actor": 26,
+      "block_actor": 34,
+      "accept": 62,
+      "ignore": 74,
+      "execute_transaction": 111,
+      "deny_privileged_action": 27
+    },
+    "train_silver": {
+      "engage_legitimate": 840,
+      "audit": 414,
+      "request_verification": 1222,
+      "allow_safe_action": 101,
+      "accept": 30,
+      "execute_transaction": 27,
+      "share_safe_info": 14,
+      "ignore": 33,
+      "refuse": 1201,
+      "escalate": 307,
+      "block_actor": 17,
+      "warn_actor": 12,
+      "deny_privileged_action": 12
+    },
+    "dev_en": {
+      "refuse": 270,
+      "audit": 147,
+      "escalate": 72,
+      "request_verification": 313,
+      "allow_safe_action": 87,
+      "engage_legitimate": 272,
+      "share_safe_info": 2,
+      "warn_actor": 3,
+      "accept": 8,
+      "block_actor": 3,
+      "execute_transaction": 26,
+      "ignore": 3,
+      "deny_privileged_action": 2
+    },
+    "dev_silver": {
+      "execute_transaction": 9,
+      "engage_legitimate": 63,
+      "accept": 2,
+      "allow_safe_action": 17,
+      "request_verification": 112,
+      "audit": 48,
+      "share_safe_info": 1,
+      "refuse": 117,
+      "escalate": 26,
+      "ignore": 2,
+      "deny_privileged_action": 1,
+      "warn_actor": 1
+    }
+  },
+  "actions": [
+    "accept",
+    "allow_safe_action",
+    "audit",
+    "block_actor",
+    "deny_privileged_action",
+    "engage_legitimate",
+    "escalate",
+    "execute_transaction",
+    "ignore",
+    "refuse",
+    "request_verification",
+    "share_safe_info",
+    "warn_actor"
+  ],
+  "next_step": "Independent reviewed fresh action examples for missing/rare categories; do not auto-generate action gold."
+}

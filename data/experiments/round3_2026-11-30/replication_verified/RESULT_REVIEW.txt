@@ -1,0 +1,37 @@
+ROUND 3 — VERIFIED SEED REPLICATION
+
+All six retained seeds and both numerical modes verified on development only
+All 46 extracted JSON/log records archived byte-for-byte. No returned ZIP verified.
+All 18 metrics recomputed in each numerical mode for all six retained fitted runs.
+Means and sample SD use seeds 42, 0, 1, retaining every run. These SDs are not confidence intervals.
+
+base / selection_bf16: pooled F1 0.919644 (sample SD 0.003074); silver KK F1 0.898424 (SD 0.010478).
+base / inference_fp32: pooled F1 0.920721 (sample SD 0.002537); silver KK F1 0.899979 (SD 0.009790).
+en_plus / selection_bf16: pooled F1 0.916469 (sample SD 0.001542); silver KK F1 0.890058 (SD 0.010942).
+en_plus / inference_fp32: pooled F1 0.916030 (sample SD 0.001162); silver KK F1 0.888502 (SD 0.010017).
+
+Paired English-addition minus base differences (same seeds; descriptive n=3):
+selection_bf16 / macro_f1: differences +0.000623, -0.004485, -0.005663; mean -0.003175, sample SD 0.003342.
+selection_bf16 / kk_macro_f1: differences +0.008294, -0.010091, -0.023302; mean -0.008366, sample SD 0.015868.
+selection_bf16 / binary_macro_f1: differences +0.008609, +0.001939, -0.000035; mean +0.003504, sample SD 0.004529.
+inference_fp32 / macro_f1: differences -0.001987, -0.005112, -0.006977; mean -0.004692, sample SD 0.002522.
+inference_fp32 / kk_macro_f1: differences +0.001307, -0.010091, -0.025648; mean -0.011477, sample SD 0.013531.
+inference_fp32 / binary_macro_f1: differences +0.007949, +0.001277, -0.000035; mean +0.003064, sample SD 0.004281.
+
+Resume/resources:
+replicate_base_s0: reported final execution segment 148.55 min; resumed=True; allocated 3618.65 MiB, reserved 3846.00 MiB. Not a reconstructed full-run total.
+replicate_en_plus_s0: reported final execution segment 88.59 min; resumed=False; allocated 3618.65 MiB, reserved 3844.00 MiB. Not a reconstructed full-run total.
+replicate_base_s1: reported final execution segment 89.04 min; resumed=False; allocated 3618.65 MiB, reserved 3846.00 MiB. Not a reconstructed full-run total.
+replicate_en_plus_s1: reported final execution segment 88.86 min; resumed=False; allocated 3618.65 MiB, reserved 3844.00 MiB. Not a reconstructed full-run total.
+
+LIMITATIONS
+- The two-arm seed stage followed a four-way development screen and precision audit; this is exploratory development analysis, not a fresh independent confirmation.
+- Three retained seeds per arm provide descriptive means/sample SD, not confidence intervals. No winning seed is selected or discarded.
+- BF16 aggregate reproduction does not establish original Trainer per-item identity, because original Trainer per-item predictions are unavailable.
+- Silver Kazakh labels/meaning remain incompletely reviewed; independent fresh evaluation is pending.
+- Model weights and checkpoint optimizer/RNG/state files remain on Windows; fingerprints and resume metadata are recorded, not independently replayed.
+- A resumed run has final-segment timing/peak memory only; its total-run time and fresh-run numerical equivalence are not established.
+- Delivered helper bytes are verified, but the executed Windows replication-helper SHA was not recorded in returns. The c9ed88 training-runner fingerprint is recorded and verified.
+- No returned result ZIP was supplied or verified; the importer verifies extracted JSON/log files and preserves their bytes.
+- Local training/test corpora are not opened. Training-file fingerprints are checked against the pinned sidecar, manifest and checksum ledger.
+- Reported BF16 autocast is retained for comparison; native BF16 support remains false and no native hardware-speed claim is made.

@@ -1,13 +1,43 @@
-REPOSITORY ORGANIZATION — 29 November 2026
-Current standalone project report and technical documentation: docs/.
-Current timed slides and evidence: data/experiments/round2_2026-11-24/.
-Canonical training/evaluation/inference code: scripts/.
-Local browser interface and frozen authored cases: demo/.
-Portable expanded TF-IDF checkpoint: models/tfidf_expanded/.
-Incoming Windows result records consolidated under data/imports/.
-Original local-only XLM-R weights moved to data/local_models/xlmr_original_3epoch/.
-Historical engineering journal: docs/archive/EXPLANATION.md.
-Executed Windows notebook: notebooks/archive/08_windows_demo_executed.ipynb.
-Generated transfer packages retain local copies but are excluded from Git tracking.
-Metrics, configs, input manifests and negative experiment evidence are preserved.
-Large weights/corpora are not included in a fresh checkout. See technical documentation.
+REPOSITORY ORGANIZATION — 6 December 2026
+
+CURRENT ENTRY POINTS
+README.md introduces the project, demo and evidence limits.
+docs/defense/ScamBench_KK_Defense_2026-12-06.pptx is the refined defense deck.
+reports/defense_2026-12-06/speech.txt follows that deck slide by slide.
+reports/ROUND3_RESULTS_SUMMARY.txt records the completed Round 3 experiments.
+docs/ScamBench_KK_Project_Report.docx and
+docs/ScamBench_KK_Technical_Documentation.docx retain the standalone report/manual
+built on 29 November. The Round 3 summary supplements them.
+
+IMPLEMENTATION AND EVIDENCE
+scripts/ contains canonical data, training, inference, verification and packaging
+code. Historical scripts remain because newer builders and tests import them.
+demo/ contains the local browser interface and frozen authored diagnostic cases.
+models/tfidf_expanded/ contains the portable CPU TF-IDF inference checkpoint.
+notebooks/ contains the original investigation and demo notebooks.
+data/imports/ preserves incoming Windows A/B and diagnostic result records.
+data/experiments/ preserves compact metrics, verification receipts, hashes and
+negative results. Round 3 is under round3_2026-11-30/. Detailed returned Windows
+records stay in local returned/ subdirectories outside Git. Re-import the original
+Windows return to reproduce those checks. Current slide charts use committed
+compact evidence rather than requiring the duplicate raw exports.
+data/translation/ contains the 300 translated reference conversations checked by CI.
+The silver corpus and its source workflow remain available for reproduction.
+
+ARCHIVES AND LOCAL MATERIAL
+docs/archive/ preserves the engineering journal, legacy README and previous timed
+defense at ScamBench_KK_10min_pre_round3.pptx.
+notebooks/archive/08_windows_demo_executed.ipynb is a historical executed notebook.
+data/local_models/ contains local XLM-R weights and is excluded from Git.
+data/local_archive/repository_cleanup_2026-12-06/ preserves generated ZIP packs and
+exact duplicate DOCX copies removed from the public working tree. The public
+cleanup manifest records every original path, byte count and SHA-256.
+Generated transfer packages, superseded analysis copies and private review packages
+are excluded from Git. Their local copies are preserved, not silently discarded.
+
+CURRENT LIMITS
+No new model weights, raw training/test exports or generated transfer bundles are
+included in a fresh checkout. The existing portable TF-IDF demo runs without them.
+Fresh evaluation and independent human review are deferred at the user's request.
+Prepared local review packages remain pending and do not represent completed gold.
+See docs/INDEX.txt and reports/REPRODUCIBILITY.txt for detailed entry points.

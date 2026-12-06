@@ -51,6 +51,11 @@ __pycache__/
 venv/
 .venv/
 
+# Private presentation builds and local JavaScript dependencies.
+.presentation-build/
+.chart-data-*/
+node_modules/
+
 # macOS
 .DS_Store
 
@@ -60,8 +65,41 @@ data/conversation_demo_bundle/
 data/round2_B_diagnostics/
 data/round2_score_export/
 data/local_models/
+data/local_archive/
 data/ui_demo_bundle/
 data/ui_demo_bundle.zip
+data/model_B_transfer_tools.zip
+# Round 3 transfer copies and blinded/private review material stay local.
+data/round3_gpu_bundle/
+data/round3_gpu_bundle.zip
+data/round3_followup_tools/
+data/round3_followup_tools.zip
+data/round3_precision_tools/
+data/round3_precision_tools.zip
+data/round3_replication_tools/
+data/round3_replication_tools.zip
+data/round3_role_context_tools/
+data/round3_role_context_tools.zip
+data/round3_long_context_tools/
+data/round3_long_context_tools.zip
+data/round3_context_crossover_tools/
+data/round3_context_crossover_tools.zip
+data/experiments/round3_2026-11-30/hard_case_review/
+data/experiments/round3_2026-11-30/hard_case_review_v2/
+data/experiments/round3_2026-11-30/review/
+data/experiments/round3_2026-11-30/fresh_evaluation/
+data/experiments/round3_2026-11-30/fresh_evaluation_candidates/
+# Superseded generated analyses remain local; canonical verified evidence is retained.
+data/experiments/round3_2026-11-30/context_crossover_verified_initial/
+data/experiments/round3_2026-11-30/development_fourway_v2/
+data/experiments/round3_2026-11-30/role_token_budget/
+data/experiments/round3_2026-11-30/**/returned/
+# Generated distribution packs duplicate unpacked artifacts and can be rebuilt.
+data/experiments/**/completed_cpu_results.zip
+data/experiments/**/defense_pack.zip
+data/experiments/**/improvement_results.zip
+data/experiments/**/submission_pack.zip
+data/experiments/**/defense_10min_pack.zip
 data/gpu_round2_clean/*
 !data/gpu_round2_clean/manifest.json
 !data/gpu_round2_clean/cleaning_audit.json

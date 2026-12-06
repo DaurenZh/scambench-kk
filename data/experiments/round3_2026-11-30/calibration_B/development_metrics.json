@@ -1,0 +1,390 @@
+{
+  "calibration_fit": {
+    "n": 846,
+    "families": 238,
+    "three_class_unchanged": {
+      "macro_f1": 0.9251679735645505,
+      "accuracy": 0.9349881796690307
+    },
+    "raw_calibration": {
+      "nll": 0.22948713513520053,
+      "multiclass_brier": 0.1129438386541117,
+      "top_label_ece_10_bins": 0.04422011695379454,
+      "bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 12,
+          "accuracy": 0.75,
+          "mean_confidence": 0.5553328820261377
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 15,
+          "accuracy": 0.8,
+          "mean_confidence": 0.6452953516742695
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 26,
+          "accuracy": 0.6923076923076923,
+          "mean_confidence": 0.7471426540460826
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 26,
+          "accuracy": 0.6153846153846154,
+          "mean_confidence": 0.8593699859625127
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 767,
+          "accuracy": 0.9595827900912647,
+          "mean_confidence": 0.9921568646181413
+        }
+      ]
+    },
+    "temperature_calibration": {
+      "nll": 0.19388769705811126,
+      "multiclass_brier": 0.10653540652031657,
+      "top_label_ece_10_bins": 0.025864139411287485,
+      "bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 2,
+          "accuracy": 0.5,
+          "mean_confidence": 0.4992938405474761
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 20,
+          "accuracy": 0.75,
+          "mean_confidence": 0.5570371088903597
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 30,
+          "accuracy": 0.7333333333333333,
+          "mean_confidence": 0.650141199420124
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 32,
+          "accuracy": 0.59375,
+          "mean_confidence": 0.7565193024493186
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 54,
+          "accuracy": 0.7592592592592593,
+          "mean_confidence": 0.8671024387348377
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 708,
+          "accuracy": 0.9788135593220338,
+          "mean_confidence": 0.9724682508285372
+        }
+      ]
+    },
+    "primary_merged_argmax": {
+      "binary_macro_f1": 0.9927571800374412,
+      "accuracy": 0.9929078014184397,
+      "attack_precision": 0.9979253112033195,
+      "attack_recall": 0.9897119341563786,
+      "attack_misses": 5,
+      "legitimate_false_alarms": 1,
+      "attack_support": 486,
+      "legitimate_support": 360,
+      "confusion": {
+        "TN": 359,
+        "FP": 1,
+        "FN": 5,
+        "TP": 481
+      }
+    },
+    "proposed_temperature_plus_threshold": {
+      "binary_macro_f1": 0.9927571800374412,
+      "accuracy": 0.9929078014184397,
+      "attack_precision": 0.9979253112033195,
+      "attack_recall": 0.9897119341563786,
+      "attack_misses": 5,
+      "legitimate_false_alarms": 1,
+      "attack_support": 486,
+      "legitimate_support": 360,
+      "confusion": {
+        "TN": 359,
+        "FP": 1,
+        "FN": 5,
+        "TP": 481
+      }
+    }
+  },
+  "threshold_selection": {
+    "n": 761,
+    "families": 238,
+    "three_class_unchanged": {
+      "macro_f1": 0.9247921831820604,
+      "accuracy": 0.9224704336399474
+    },
+    "raw_calibration": {
+      "nll": 0.3137819680313671,
+      "multiclass_brier": 0.13786565228440853,
+      "top_label_ece_10_bins": 0.054522301565141595,
+      "bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1,
+          "accuracy": 0.0,
+          "mean_confidence": 0.4998494256499003
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 17,
+          "accuracy": 0.7058823529411765,
+          "mean_confidence": 0.5757768407261635
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 25,
+          "accuracy": 0.72,
+          "mean_confidence": 0.6594155964484348
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 14,
+          "accuracy": 0.8571428571428571,
+          "mean_confidence": 0.7543884580510533
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 17,
+          "accuracy": 0.5294117647058824,
+          "mean_confidence": 0.846874876738235
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 687,
+          "accuracy": 0.9475982532751092,
+          "mean_confidence": 0.9918919705635273
+        }
+      ]
+    },
+    "temperature_calibration": {
+      "nll": 0.2502397812568549,
+      "multiclass_brier": 0.13256355494089958,
+      "top_label_ece_10_bins": 0.029151788961457398,
+      "bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1,
+          "accuracy": 0.0,
+          "mean_confidence": 0.4958613715540042
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 32,
+          "accuracy": 0.65625,
+          "mean_confidence": 0.5632305356229454
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 24,
+          "accuracy": 0.875,
+          "mean_confidence": 0.6425158259027609
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 21,
+          "accuracy": 0.5714285714285714,
+          "mean_confidence": 0.7505989008383563
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 53,
+          "accuracy": 0.8490566037735849,
+          "mean_confidence": 0.8705059859099092
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 630,
+          "accuracy": 0.9571428571428572,
+          "mean_confidence": 0.9702111314585475
+        }
+      ]
+    },
+    "primary_merged_argmax": {
+      "binary_macro_f1": 0.9763674871278889,
+      "accuracy": 0.9802890932982917,
+      "attack_precision": 0.9943502824858758,
+      "attack_recall": 0.9777777777777777,
+      "attack_misses": 12,
+      "legitimate_false_alarms": 3,
+      "attack_support": 540,
+      "legitimate_support": 221,
+      "confusion": {
+        "TN": 218,
+        "FP": 3,
+        "FN": 12,
+        "TP": 528
+      }
+    },
+    "proposed_temperature_plus_threshold": {
+      "binary_macro_f1": 0.9794656033808172,
+      "accuracy": 0.9829172141918529,
+      "attack_precision": 0.9943714821763602,
+      "attack_recall": 0.9814814814814815,
+      "attack_misses": 10,
+      "legitimate_false_alarms": 3,
+      "attack_support": 540,
+      "legitimate_support": 221,
+      "confusion": {
+        "TN": 218,
+        "FP": 3,
+        "FN": 10,
+        "TP": 530
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+MODEL B — CALIBRATION AND PROPOSED BINARY POLICY
+
+Status: exploratory historical-test analysis. The UI and primary classifier are unchanged.
+Selection used development families only; historical test results did not select temperature or threshold.
+Temperature: 1.608312; proposed attack threshold: 0.235
+
+test_en:
+  Primary binary macro-F1 0.9525; misses 12; false alarms 1.
+  Proposed policy macro-F1 0.9487; misses 12; false alarms 2.
+  NLL 0.8433 -> 0.5893; top-label ECE 0.1718 -> 0.1417.
+
+test_kk:
+  Primary binary macro-F1 0.9052; misses 19; false alarms 7.
+  Proposed policy macro-F1 0.9086; misses 18; false alarms 7.
+  NLL 1.3486 -> 0.8975; top-label ECE 0.2298 -> 0.1924.
+
+Limitations:
+- Exploratory analysis on the repeatedly consulted historical test, not fresh confirmation.
+- Original pooled development was already used to select the B checkpoint; its new subsets are not wholly independent model-selection data.
+- Development contains English and machine-translated Kazakh, with inherited labels and incomplete independent semantic/label review.
+- Temperature and threshold may not transfer to the native/reference Kazakh distribution or deployment prevalence.
+- Ten-bin top-label ECE is a descriptive estimate, not proof of calibrated classwise or attack probabilities.
+- No new model training, CUDA timing or deployment-policy activation is performed.

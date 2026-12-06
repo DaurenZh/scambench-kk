@@ -1,0 +1,86 @@
+ROUND 3 — INFERENCE-ONLY CONTEXT CROSSOVER
+Prepared 5 December 2026 after the completed 512-token development experiment.
+
+COMPLETED 6 DECEMBER 2026
+The correct return contains all eight model/cap/precision combinations and records
+zero parameter updates. All four native reference checks reproduce the saved
+class predictions, metrics and logits exactly. This compares exported inference
+records; original Trainer per-item predictions were not retained.
+
+Pooled development macro-F1, matching BF16:
+  Saved training cap       Evaluate at 256       Evaluate at 512
+  256                      0.916831              0.891498
+  512                      0.888897              0.897123
+FP32 gives the same ordering: [[0.918771,0.890834],[0.889479,0.897158]].
+Both fitted models have higher three-class F1 at their own training cap in both
+numerical modes and all language slices. The 256/256 cell is highest overall.
+This does not establish a general or causal benefit of matching lengths across
+other models, seeds or data. Some class/error trade-offs differ between cells.
+Verified evidence: data/experiments/round3_2026-11-30/context_crossover_verified/RESULT_REVIEW.txt.
+
+The context screen is closed. Keep contents-only 256 as the Round 3 context
+reference, with its saved preprocessing. Further GPU training is deferred.
+Next priorities are independent label/translation review and a fresh reviewed
+evaluation; no reviewers are currently available. See reports/ROUND3_RESULTS_SUMMARY.txt.
+The remaining instructions describe the completed diagnostic; no rerun is needed.
+
+WHY THIS CHECK
+The 512-token training run fits the 4 GB GPU but has lower development macro-F1 and
+more attack misses and false alarms. Truncation decreased from 974 to 483 of 1,607
+development conversations. More retained text
+did not help under this single-seed fixed-update protocol. This does not identify
+the cause, and more context training is deferred for now.
+
+Use both SAVED models at both input lengths. This changes evaluation length while
+holding each checkpoint fixed, then permits descriptive comparisons between the
+two fitted checkpoints at a common input length.
+
+Saved training configuration       Evaluate at 256          Evaluate at 512
+BASE trained with 256 tokens       Verify native            Cross-length diagnostic
+BASE trained with 512 tokens       Cross-length diagnostic  Verify native
+
+The native BF16 reference F1 values are 0.916831 and 0.897123 respectively. Native
+FP32 values are 0.918771 and 0.897158; retain the modes separately. There are two fitted
+models, not four newly trained models. No optimizer, backward pass or weight update.
+
+CONTROLS AND VERIFICATION
+Use the same pinned original encoder/exporter, contents-only head+tail, batch 1,
+1,208 English plus 399 silver Kazakh development conversations, and recorded
+CUDA/package/precision settings.
+Weights remain FP32 for both explicit FP32 and BF16-autocast forward passes; native
+BF16 acceleration is not claimed. One model is loaded on the GPU at a time.
+
+Pin both models' weight fingerprints, original run metadata, native score exports,
+completed 512-token evidence and source files. Read only development corpora. Training/test
+corpora and optimizer/checkpoint state are unnecessary for this inference check.
+Make a COPY of each saved run's input settings and override only max_length. Never
+rewrite run.json, weights, original exports, tokenizer files or original source.
+Every result explicitly records training_max_length and evaluation_max_length.
+
+First reproduce BOTH native cells in BOTH numerical modes: all 18 aggregate metrics
+and every saved exported class prediction must match. Raw logit differences are
+recorded diagnostically, without claiming bitwise equality or original Trainer
+per-item identity. A mismatch is preserved and stops cross-length interpretation.
+Only after both native references pass, compute the two cross-length cells.
+
+WINDOWS STEPS
+1. Keep the original Windows bundle, existing CUDA environment, full BASE256/BASE512
+   saved models, passed precision audit, completed notebook 18–20 files and exports.
+2. Extract data/round3_context_crossover_tools.zip into that ORIGINAL root.
+3. Open 21_round3_context_crossover.ipynb, select the existing CUDA kernel and run
+   preflight, inference and packaging. No training or installation is required.
+4. Return round3_context_crossover_results.zip, including any retained native mismatch.
+   Full weights stay on Windows. Do not rerun previous training notebooks.
+
+REPORTING AND LIMITS
+Compare pooled/EN/silver-KK macro-F1, SCAM recall, attack misses, false alarms,
+truncation and measured inference cost in each cell and numerical mode. Runtime
+and memory describe this diagnostic, not old Model B latency/training memory.
+No fixed runtime improvement or speed estimate is promised.
+
+Off-diagonal cells are distribution-shift diagnostics. They do not establish a
+better validated configuration, justify choosing test thresholds or demonstrate
+a causal effect of training length across seeds. These are post-screening analyses
+on reused development labels. No winning seed/model is promoted automatically.
+Independent label/translation review and a fresh reviewed evaluation remain pending.
+Do not represent automated diagnostic answers as completed human review.

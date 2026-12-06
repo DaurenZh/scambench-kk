@@ -1,0 +1,36 @@
+ROUND 3 — VERIFIED MAX512 CONTEXT EXPERIMENT
+
+All 24 extracted result records archived byte-for-byte. Actual returned ZIP not independently verified.
+Full 1,000-update BASE seed42 budget and selected checkpoint checked; BF16 aggregates match logged values.
+The passed two-update smoke exercised reported512-token shapes in training and validation. Only maximum length changes from256 to512 for contents-only BASE seed42.
+
+BF16 — existing contents-only max256 BASE -> max512 BASE (one seed):
+Pooled: risk F1 0.916831 -> 0.897123 (-0.019708); binary F1 0.976640 -> 0.962585; attack misses 31 -> 40; false alarms 4 -> 16; SCAM recall 0.8560 -> 0.8480.
+English: risk F1 0.924521 -> 0.904449 (-0.020072); binary F1 0.980143 -> 0.969719; attack misses 22 -> 25; false alarms 1 -> 10; SCAM recall 0.8640 -> 0.8442.
+Silver Kazakh: risk F1 0.893879 -> 0.872012 (-0.021867); binary F1 0.962962 -> 0.935695; attack misses 9 -> 15; false alarms 3 -> 6; SCAM recall 0.8367 -> 0.8571.
+
+FP32 — existing contents-only max256 BASE -> max512 BASE (one seed):
+Pooled: risk F1 0.918771 -> 0.897158 (-0.021613); binary F1 0.977299 -> 0.962585; attack misses 30 -> 40; false alarms 4 -> 16; SCAM recall 0.8580 -> 0.8480.
+English: risk F1 0.925333 -> 0.903717 (-0.021615); binary F1 0.981000 -> 0.968843; attack misses 21 -> 25; false alarms 1 -> 11; SCAM recall 0.8640 -> 0.8442.
+Silver Kazakh: risk F1 0.898544 -> 0.874611 (-0.023933); binary F1 0.962962 -> 0.938916; attack misses 9 -> 15; false alarms 3 -> 5; SCAM recall 0.8435 -> 0.8571.
+
+Truncated development inputs: 974 -> 483 of 1,607.
+Max512-model FP32/BF16 class-prediction flips: 2.
+Observed resource segment: 125.61 min, allocated 3634.93 MiB, reserved 3908.00 MiB.
+
+INTERPRETATION
+Max512 did not improve this single-seed development comparison: pooled/EN/silver-Kazakh three-class F1 and binary F1 are lower, with more pooled misses and false alarms. Exact silver-Kazakh SCAM recall is higher; this does not offset the wider error increase.
+Keep the original contents-only max256 baseline as the current context reference. These observations do not prove that longer context is generally harmful or establish the cause of the optimization difference.
+
+LIMITATIONS
+- One seed selected after development screening; results use the same development set that selected checkpoints. They are exploratory, not independent confirmation or general architectural superiority.
+- Only maximum length changes from256 to512 versus BASE seed42, but matched updates do not match retained tokens, FLOPs, runtime or optimization trajectories. Head+tail still omits middle content beyond the cap.
+- Source risk labels and silver Kazakh meaning remain incompletely reviewed; independent human review and fresh reviewed evaluation remain pending.
+- Matching BF16 reproduces logged aggregate metrics; original Trainer per-item predictions are unavailable, so their per-item identity is not established.
+- Model weights and checkpoint state remain on Windows. Their reported fingerprints are recorded, not independently replayed locally.
+- Delivered/executed stage-helper and frozen-export-helper fingerprints match recorded values; this is metadata/source verification, not a replay or independent hardware attestation.
+- Only extracted development JSON/log files were supplied; the actual returned ZIP was not independently verified.
+- Training-file fingerprints are checked against pinned metadata without opening training/test corpora. No training or GPU inference is performed here.
+- Reported BF16 autocast is preserved; native BF16 support is false and no native-acceleration claim follows.
+- Recorded resource peaks/timing describe the reported execution segment; they do not supply historical Model B training memory or reconstruct earlier resumed segments.
+- The reported smoke input audit confirms512-token shapes in training and validation. Its source-text token lengths are not independently replayed because training corpora are not opened.

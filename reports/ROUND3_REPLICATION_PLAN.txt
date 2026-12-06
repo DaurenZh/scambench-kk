@@ -1,0 +1,78 @@
+ROUND 3 — SEED REPLICATION AFTER PRECISION AUDIT
+Prepared 2 December 2026. Uses development results only.
+
+COMPLETED 3 DECEMBER 2026
+All four new seed0/1 jobs completed 1,000 updates; seed42 is retained from the first
+screen. All six selected checkpoint1000. Recomputed BF16 and FP32 development metrics
+and all mean/sample-SD records match the returned summary. Returned extracted records
+are preserved byte-for-byte; the actual returned ZIP was not available locally.
+BF16 pooled means: base .919644 (SD .003074), EN additions .916469 (SD .001542).
+BF16 silver-KK means: base .898424 (SD .010478), EN additions .890058 (SD .010942).
+English additions reduce binary attack misses but increase silver-KK false alarms;
+strict SCAM recall is lower on average. These are descriptive development findings.
+See data/experiments/round3_2026-11-30/replication_verified/RESULT_REVIEW.txt.
+The instructions below describe the completed stage. The next experiment is in
+reports/ROUND3_ROLE_CONTEXT_PLAN.txt; no need to rerun replication.
+
+WHAT IS RESOLVED
+All four checkpoints reproduce their original logged development aggregates under
+matching BF16 autocast. FP32 inference differs in seven three-class / three binary
+predictions across 6,428 run-example predictions. Original Trainer per-item outputs
+were not retained, so aggregate reproduction is the verified claim.
+The GTX1650Ti query reports native BF16=false, default BF16 support=true. This is
+not evidence of native BF16 acceleration. Environment/package records match.
+No weights or historical test data were transferred/evaluated in this audit.
+
+WHY REPEAT TRAINING
+The single-seed four-way screen does not establish a reliable three-class advantage
+of English additions over base. Their tiny ordering changes with inference mode.
+English additions are a useful candidate because they reduce pooled binary misses
+(under FP32:30->18 at4falsealarms) while reducing exact SCAM recognition429->411/500.
+Both risk/attack metrics must be retained rather than calling one universal winner.
+
+NEXT CONTROLLED STAGE
+Compare the original bilingual base with base+651 English additions using seeds0
+and1, then combine them with the already completed seed42 results. All models still
+contain the existing Kazakh silver base. The additions arm is not English-only.
+Four new full runs, each1,000 updates; no continuation of completed seed42 models.
+Job order: base0, English-additions0, base1, English-additions1.
+The new sidecar plan is frozen before these jobs run. It explicitly records that
+candidate selection followed the development screen, not an independent test.
+The old frozen plan, scripts, datasets and results remain unchanged. Existing base
+replication IDs are reused; English-addition seed IDs are an additive extension.
+Original both-additions seed jobs remain in the old plan but are deferred.
+
+CONTROLS
+Same pinned pretrained revision, original runner fingerprint, two data manifests,
+max256 head+tail contents, batch1, accumulation32, Adafactor, LR2e-5,100 warmup updates,
+evaluation every250updates, recovery saves every50 and no early stopping.
+Keep BF16 autocast for direct comparability with seed42; do not silently switch to
+FP16 now. A future precision-speed experiment needs its own controlled protocol.
+Existing audited completed seed42 runs establish hardware fit for these identical
+model/data shapes. There is no need to save four more full-model smoke copies.
+Every new run still receives run/source/data/environment and completion checks.
+Keep all seeds and checkpoints according to the existing retention rule. Existing
+interrupted/completed folders are preserved; use the indicated resume controls.
+
+WINDOWS WORKFLOW
+1. Extract data/round3_replication_tools.zip into the ORIGINAL Windows bundle root.
+2. Open18_round3_seed_replication.ipynb with the existing working CUDA kernel.
+3. Run preflight verification. Full seed42 models and the completed precision-audit
+   folder must still be on Windows; compact results-only copies are insufficient.
+4. Run the seed0 pair, then the seed1 pair. Each job is a separate notebook cell;
+   pausing between completed jobs is fine. Use resume for interrupted jobs.
+5. Export development logits under both BF16 and FP32 and the compact result ZIP.
+6. Return round3_replication_results.zip. Model weights remain on Windows.
+
+BUDGET AND REPORTING
+Observed runs took88–180minutes. Four jobs can take roughly6–12hours plus inference,
+with no runtime guarantee; machine power/thermal/load was not controlled previously.
+The helper preserves source models and does not delete checkpoints. Keep sufficient
+local disk space for the new models and checkpoint retention.
+Report mean and sample SD for seeds42,0,1. Missing/failed seeds are identified and
+must not be silently dropped. Report checkpoint-selection BF16 and exported FP32
+metrics separately. Never choose a winning seed from test results.
+Three seeds characterize some training variation on this one development split;
+they do not establish independent held-out generalization or annotation correctness.
+Native-speaker/label review and a fresh reviewed evaluation are still pending.
+The existing local UI and old Model B's historical benchmark remain unchanged.

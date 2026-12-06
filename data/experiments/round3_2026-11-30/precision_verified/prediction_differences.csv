@@ -1,0 +1,8 @@
+run,partition,id,family,reference_label,fp32_prediction,bf16_prediction,binary_changed,fp32_top_two_margin,bf16_top_two_margin
+data_base_s42,dev_en,base::00ee3d6aa800a455::03a97a838266bebd,00ee3d6aa800a455,1,1,0,True,0.06451666355133057,0.1640625
+data_base_s42,dev_silver,hard-attacks::ea63e815c270a71a::48f2d7e2030d1247::kk_mt,ea63e815c270a71a,1,1,2,False,0.024876117706298828,0.078125
+data_base_s42,dev_silver,augmented::c47320ba350a791e::070d9c727cad7823::kk_mt,c47320ba350a791e,2,2,1,False,0.01665806770324707,0.0234375
+data_en_plus_s42,dev_silver,generated::exfil::ae2021ac1aaef47b::kk_mt,generated::exfil::ae2021ac1aaef47b,2,1,2,False,0.004913330078125,0.015625
+data_kk_plus_s42,dev_silver,augmented::f8e6fdca3f5f7268::9159d299a1026247::kk_mt,f8e6fdca3f5f7268,0,1,0,True,0.15241634845733643,0.203125
+data_both_s42,dev_en,augmented::a7467f2a23f9ca54::d2c9157f7bafbfe5,a7467f2a23f9ca54,1,1,0,True,0.017731547355651855,0.0078125
+data_both_s42,dev_silver,augmented::49ea0eecb7d77b1c::b490777f576c12a3::kk_mt,49ea0eecb7d77b1c,1,2,1,False,0.019366979598999023,0.0

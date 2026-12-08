@@ -1,6 +1,6 @@
 DEFENSE AND LATEST RESULTS
 defense/ScamBench_KK_Defense_2026-12-06.pptx — refined project defense including verified Round 3 results.
-../reports/defense_2026-12-06/speech.txt — connected speech in the same slide order.
+../reports/defense_2026-12-06/speech.md — connected speech in the same slide order.
 ../reports/ROUND3_RESULTS_SUMMARY.txt — controlled data, seed, context and inference findings with limits.
 
 PROJECT DOCUMENTATION

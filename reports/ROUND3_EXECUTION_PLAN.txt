@@ -4,7 +4,7 @@ No human judgments or new evaluation labels have been fabricated. The review
 materials remain local for possible future use; no review run is required now.
 The current handoff is repository cleanup and the refined project defense:
   docs/defense/ScamBench_KK_Defense_2026-12-06.pptx
-  reports/defense_2026-12-06/speech.txt
+  reports/defense_2026-12-06/speech.md
   reports/defense_2026-12-06/Q_AND_A.txt
 These include the completed context/crossover findings. The missing independent
 evaluation remains a limitation. Dated research priorities below are history.

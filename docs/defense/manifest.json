@@ -10,17 +10,17 @@
       "bytes": 261341,
       "sha256": "39fb3c1975243fba8bef7c06a3a659e9676e05176cf7f5c909369afadff5eb13"
     },
-    "reports/defense_2026-12-06/speech.txt": {
-      "bytes": 15922,
-      "sha256": "95c7149161e45987cebe5279f3029358f65f9e807f22d98d31b1e4475902e87c"
-    },
     "reports/defense_2026-12-06/slide_script.json": {
       "bytes": 47862,
       "sha256": "deeb6ec81deaac52248afb02adb69d8078b6c50c52d071ddeb8f6811ad2a57f8"
     },
     "reports/defense_2026-12-06/Q_AND_A.txt": {
-      "bytes": 11382,
-      "sha256": "fc9f6cdcd78cc97bd2b8264b36e8ce536554059ad0ae2dac83ef75be42e67207"
+      "bytes": 11387,
+      "sha256": "2ace3206a0bad2bc1c1497c706d24484d883732b9ded2376163ebf78e76a64c6"
+    },
+    "reports/defense_2026-12-06/speech.md": {
+      "bytes": 16365,
+      "sha256": "0dbabfe0bbc7da77b2a4b23da53633ea94a6e844c5c402e252e27c48bb06b4b5"
     }
   },
   "runtime": "@oai/artifact-tool2.8.194",

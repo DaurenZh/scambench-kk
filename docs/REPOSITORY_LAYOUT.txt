@@ -3,7 +3,7 @@ REPOSITORY ORGANIZATION — 6 December 2026
 CURRENT ENTRY POINTS
 README.md introduces the project, demo and evidence limits.
 docs/defense/ScamBench_KK_Defense_2026-12-06.pptx is the refined defense deck.
-reports/defense_2026-12-06/speech.txt follows that deck slide by slide.
+reports/defense_2026-12-06/speech.md follows that deck slide by slide.
 reports/ROUND3_RESULTS_SUMMARY.txt records the completed Round 3 experiments.
 docs/ScamBench_KK_Project_Report.docx and
 docs/ScamBench_KK_Technical_Documentation.docx retain the standalone report/manual

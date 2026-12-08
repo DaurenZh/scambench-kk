@@ -60,7 +60,7 @@
         "status": "Current handoff: repository cleanup and refined defense; human review and fresh evaluation deferred at user request",
         "gpu_run_required_now": false,
         "presentation": "docs/defense/ScamBench_KK_Defense_2026-12-06.pptx",
-        "speech": "reports/defense_2026-12-06/speech.txt",
+        "speech": "reports/defense_2026-12-06/speech.md",
         "review_guide_for_future": "reports/ROUND3_LABELING_GUIDE.txt"
       },
       "current_reference": "data_base_s42",

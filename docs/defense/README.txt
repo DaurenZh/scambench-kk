@@ -5,7 +5,7 @@ Use slides 1–13 for the planned 10-minute defense. Slides 14–19 are technica
 backups for questions. The rehearsal budget includes 40 seconds of live UI use;
 actual spoken duration needs rehearsal.
 
-Matching speech: reports/defense_2026-12-06/speech.txt
+Matching speech: reports/defense_2026-12-06/speech.md
 Slide content, timing and exact narration: reports/defense_2026-12-06/slide_script.json
 Defense questions: reports/defense_2026-12-06/Q_AND_A.txt
 Latest experiment summary: reports/ROUND3_RESULTS_SUMMARY.txt

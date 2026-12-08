@@ -183,4 +183,4 @@ Historical metrics: data/experiments/round2_2026-11-24/xlmr_B_verified/ and
   data/experiments/round2_2026-11-24/defense_evidence/.
 Round 3: reports/ROUND3_RESULTS_SUMMARY.txt and the *_verified directories under
   data/experiments/round3_2026-11-30/.
-Speech/slide agreement: slide_script.json speaker_notes exactly match speech.txt SAY.
+Speech/slide agreement: slide_script.json speaker_notes exactly match speech.md narration.

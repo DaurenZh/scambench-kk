@@ -10,7 +10,7 @@ The [Round 3 summary](reports/ROUND3_RESULTS_SUMMARY.txt) records completed data
 
 The [inference-only crossover](data/experiments/round3_2026-11-30/context_crossover_verified/RESULT_REVIEW.txt) reproduced all native references. Each saved model had higher three-class F1 at its original input cap; 256-trained → 256-evaluated remained highest. Contents-only 256 remains the Round 3 reference. Further training, independent label/translation review and fresh evaluation are deferred. These development findings do not replace the historical test results below.
 
-The current defense includes the complete project and Round 3: **[presentation](docs/defense/ScamBench_KK_Defense_2026-12-06.pptx)**, **[connected 10-minute speech](reports/defense_2026-12-06/speech.txt)** and [defense Q&A](reports/defense_2026-12-06/Q_AND_A.txt).
+The current defense includes the complete project and Round 3: **[presentation](docs/defense/ScamBench_KK_Defense_2026-12-06.pptx)**, **[connected 10-minute speech](reports/defense_2026-12-06/speech.md)** and [defense Q&A](reports/defense_2026-12-06/Q_AND_A.txt).
 
 ## Run the local demo
 
@@ -79,7 +79,7 @@ The UI reuses the existing inference code. It runs on loopback, holds the conver
 
 ## Report, documentation and defense
 
-- **[Refined presentation](docs/defense/ScamBench_KK_Defense_2026-12-06.pptx)** and **[connected speech](reports/defense_2026-12-06/speech.txt)** — 13 main slides, a 10-minute rehearsal plan and six technical backups.
+- **[Refined presentation](docs/defense/ScamBench_KK_Defense_2026-12-06.pptx)** and **[connected speech](reports/defense_2026-12-06/speech.md)** — 13 main slides, a 10-minute rehearsal plan and six technical backups.
 - **[Round 3 supplement](reports/ROUND3_RESULTS_SUMMARY.txt)** — controlled data, seed, context and inference findings through 6 December.
 - **[Project report](docs/ScamBench_KK_Project_Report.docx)** and **[technical documentation](docs/ScamBench_KK_Technical_Documentation.docx)** — the detailed baseline/Model B report and implementation reference from 29 November. Read the Round 3 supplement for subsequent experiments.
 - [Defense Q&A](reports/defense_2026-12-06/Q_AND_A.txt), [slide script](reports/defense_2026-12-06/slide_script.json) and [previous deck](docs/archive/ScamBench_KK_10min_pre_round3.pptx).

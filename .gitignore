@@ -65,6 +65,8 @@ data/conversation_demo_bundle/
 data/round2_B_diagnostics/
 data/round2_score_export/
 data/local_models/
+# Downloaded inference weights are local and exceed GitHub's file size limit.
+data/model_B_inference/
 data/local_archive/
 data/ui_demo_bundle/
 data/ui_demo_bundle.zip
